@@ -67,9 +67,14 @@ def main():
     bad = check()
     if bad:
         sys.exit("Not built:\n" + "\n".join(bad))
+    # Kodi can go on using an old list of versions for a day. If the zip it names is gone, it says "Update failed".
+    released = {p.relative_to(OUT): p.read_bytes() for a in IDS for p in (OUT / a).glob(f"{a}-*.zip*")}
     if OUT.exists():
         shutil.rmtree(OUT)
     zips = {addon: pack(addon) for addon in IDS}
+    for name, data in released.items():
+        if not (OUT / name).exists():
+            (OUT / name).write_bytes(data)
     entries = "\n".join(re.sub(r"<\?xml.*?\?>\s*", "", (SRC / a / "addon.xml").read_text(encoding="utf-8")).strip() for a in IDS)
     listing = OUT / "addons.xml"
     listing.write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<addons>\n{entries}\n</addons>\n', encoding="utf-8", newline="\n")
