@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Player controls. The title, times and progress bar behind them are in DialogSeekBar.xml, so they also show when
+     you pause or skip. Timers.xml hides the controls after 4 seconds without a key press. -->
+<window>
+	<onload condition="!Player.PauseEnabled">SetFocus(603)</onload>
+	<defaultcontrol always="true">602</defaultcontrol>
+	<depth>DepthOSD</depth>
+	<controls>
+		<control type="button">
+			<description>background close area</description>
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>820</height>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<include condition="System.Platform.Windows">TouchBackOSDButton</include>
+		<control type="group" id="200">
+			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings) | Window.IsVisible(PVROSDChannels) | Window.IsVisible(pvrchannelguide)]</visible>
+			<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+			<animation effect="fade" time="150">VisibleChange</animation>
+			<control type="label">
+				<left>660</left>
+				<top>972</top>
+				<width>600</width>
+				<height>64</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>hazza_meta</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$VAR[HazzaPlayerHelp]</label>
+				<visible>!VideoPlayer.Content(livetv)</visible>
+			</control>
+			<control type="grouplist" id="201">
+				<left>80</left>
+				<top>972</top>
+				<width>880</width>
+				<height>64</height>
+				<itemgap>10</itemgap>
+				<orientation>horizontal</orientation>
+				<onup condition="Player.SeekEnabled">87</onup>
+				<ondown>noop</ondown>
+				<onleft>70048</onleft>
+				<onright>202</onright>
+				<control type="radiobutton" id="600">
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="osd/fullscreen/buttons/previous.png" />
+						<param name="width" value="64" />
+					</include>
+					<label></label>
+					<onclick>PlayerControl(Previous)</onclick>
+					<visible>Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1)</visible>
+				</control>
+				<control type="radiobutton" id="601">
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="osd/fullscreen/buttons/rewind.png" />
+						<param name="width" value="104" />
+					</include>
+					<label>$NUMBER[10]</label>
+					<onclick>Seek(-10)</onclick>
+					<visible>Player.SeekEnabled</visible>
+				</control>
+				<control type="radiobutton" id="602">
+					<!-- One button that shows Play while paused, so it never loses focus -->
+					<textureradioonfocus>osd/fullscreen/buttons/play.png</textureradioonfocus>
+					<textureradioonnofocus>osd/fullscreen/buttons/play.png</textureradioonnofocus>
+					<selected>!Player.Playing</selected>
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="osd/fullscreen/buttons/pause.png" />
+						<param name="width" value="64" />
+					</include>
+					<label></label>
+					<onclick>PlayerControl(Play)</onclick>
+					<visible>Player.PauseEnabled</visible>
+				</control>
+				<control type="radiobutton" id="606">
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="osd/fullscreen/buttons/forward.png" />
+						<param name="width" value="104" />
+					</include>
+					<label>$NUMBER[10]</label>
+					<onclick>Seek(10)</onclick>
+					<visible>Player.SeekEnabled</visible>
+				</control>
+				<control type="radiobutton" id="607">
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="osd/fullscreen/buttons/next.png" />
+						<param name="width" value="64" />
+					</include>
+					<label></label>
+					<onclick>PlayerControl(Next)</onclick>
+					<visible>Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | PVR.IsTimeShift</visible>
+				</control>
+				<control type="radiobutton" id="603">
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="osd/fullscreen/buttons/stop.png" />
+						<param name="width" value="64" />
+					</include>
+					<label></label>
+					<onclick>PlayerControl(Stop)</onclick>
+				</control>
+				<control type="radiobutton" id="608">
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="osd/fullscreen/buttons/record.png" />
+						<param name="width" value="64" />
+					</include>
+					<label></label>
+					<onclick>PVR.ToggleRecordPlayingChannel</onclick>
+					<visible>PVR.CanRecordPlayingChannel + VideoPlayer.Content(livetv)</visible>
+				</control>
+			</control>
+			<control type="grouplist" id="202">
+				<right>80</right>
+				<top>972</top>
+				<width>880</width>
+				<height>64</height>
+				<itemgap>10</itemgap>
+				<orientation>horizontal</orientation>
+				<onup condition="Player.SeekEnabled">87</onup>
+				<ondown>noop</ondown>
+				<align>right</align>
+				<onleft>603</onleft>
+				<onright>201</onright>
+				<control type="radiobutton" id="804">
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="osd/fullscreen/buttons/home.png" />
+						<param name="width" value="64" />
+					</include>
+					<label></label>
+					<onclick>PlayerControl(ShowVideoMenu)</onclick>
+					<visible>VideoPlayer.HasMenu</visible>
+				</control>
+				<control type="radiobutton" id="70040">
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="osd/fullscreen/buttons/channels.png" />
+						<param name="width" value="64" />
+					</include>
+					<label></label>
+					<onclick>Dialog.Close(VideoOSD)</onclick>
+					<onclick>ActivateWindow(PVROSDChannels)</onclick>
+					<visible>VideoPlayer.Content(livetv)</visible>
+				</control>
+				<control type="radiobutton" id="70041">
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="osd/fullscreen/buttons/guide.png" />
+						<param name="width" value="64" />
+					</include>
+					<label></label>
+					<onclick>Dialog.Close(VideoOSD)</onclick>
+					<onclick>ActivateWindow(pvrchannelguide)</onclick>
+					<visible>VideoPlayer.Content(livetv) + VideoPlayer.HasEPG</visible>
+				</control>
+				<control type="radiobutton" id="70043">
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="osd/fullscreen/buttons/information.png" />
+						<param name="width" value="64" />
+					</include>
+					<label></label>
+					<onclick>Info</onclick>
+				</control>
+				<control type="radiobutton" id="70046">
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="osd/fullscreen/buttons/settings-subtitle.png" />
+						<param name="width" value="64" />
+					</include>
+					<label></label>
+					<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+				</control>
+				<control type="radiobutton" id="70049">
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="hazza/audio.png" />
+						<param name="width" value="64" />
+					</include>
+					<label></label>
+					<onclick>ActivateWindow(osdaudiosettings)</onclick>
+				</control>
+				<control type="radiobutton" id="70048">
+					<include content="HazzaPlayerButton">
+						<param name="icon" value="osd/fullscreen/buttons/settings.png" />
+						<param name="width" value="64" />
+					</include>
+					<label></label>
+					<onclick>SetProperty(settingslist_content,osd,home)</onclick>
+					<onclick>SetProperty(settingslist_header,$LOCALIZE[5],home)</onclick>
+					<onclick>ActivateWindow(1101)</onclick>
+				</control>
+			</control>
+			<control type="button" id="87">
+				<include>HiddenObject</include>
+				<onup>200</onup>
+				<ondown>200</ondown>
+				<onleft>StepBack</onleft>
+				<onright>StepForward</onright>
+				<onclick>PlayerControl(Play)</onclick>
+				<visible>Player.SeekEnabled</visible>
+			</control>
+			<control type="slider" id="88">
+				<left>200</left>
+				<top>912</top>
+				<width>1520</width>
+				<height>26</height>
+				<texturesliderbar colordiffuse="00FFFFFF">hazza/dot.png</texturesliderbar>
+				<textureslidernib colordiffuse="accent">hazza/dot.png</textureslidernib>
+				<textureslidernibfocus colordiffuse="white">hazza/dot.png</textureslidernibfocus>
+				<info>Player.Progress</info>
+				<onup>200</onup>
+				<ondown>200</ondown>
+				<action>seek</action>
+				<visible>Player.SeekEnabled + !Control.HasFocus(87) + !VideoPlayer.Content(livetv)</visible>
+			</control>
+			<control type="slider">
+				<left>200</left>
+				<top>912</top>
+				<width>1520</width>
+				<height>26</height>
+				<texturesliderbar colordiffuse="00FFFFFF">hazza/dot.png</texturesliderbar>
+				<textureslidernib colordiffuse="white">hazza/dot.png</textureslidernib>
+				<textureslidernibfocus colordiffuse="white">hazza/dot.png</textureslidernibfocus>
+				<info>Player.Progress</info>
+				<onup>200</onup>
+				<ondown>200</ondown>
+				<action>seek</action>
+				<visible>Player.SeekEnabled + Control.HasFocus(87) + !VideoPlayer.Content(livetv)</visible>
+			</control>
+		</control>
+	</controls>
+</window>

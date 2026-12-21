@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.hazza" version="0.4.0" name="Hazza" provider-name="Harry">
+	<requires>
+		<import addon="xbmc.gui" version="5.17.0"/>
+		<import addon="script.hazza.helper" version="0.4.0"/>
+		<import addon="plugin.video.themoviedb.helper" version="5.4.16"/>
+		<import addon="plugin.video.youtube" version="7.0.0"/>
+	</requires>
+	<extension point="xbmc.gui.skin" debugging="false">
+		<res width="1920" height="1200" aspect="16:10" default="false" folder="xml" />
+		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
+		<summary lang="en_GB">A fast, row-based skin for films and TV</summary>
+		<description lang="en_GB">Hazza puts films and TV first: Home, Movies, TV, Favourites, Years and Search in one simple layout. Based on Estuary by phil65 and Ichabod Fletchman (Team Kodi).</description>
+		<disclaimer lang="en_GB">Hazza hosts no content. Film and TV information comes from TMDb through the TMDb Helper add-on.</disclaimer>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.png</fanart>
+		</assets>
+	</extension>
+</addon>

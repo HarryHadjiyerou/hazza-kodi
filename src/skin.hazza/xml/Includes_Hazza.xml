@@ -1,0 +1,869 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<expression name="HazzaLite">String.IsEqual(Window(home).Property(Hazza.Profile),lite)</expression>
+	<expression name="HazzaMouse">System.Platform.Windows</expression>
+	<expression name="HazzaRows10">!String.IsEqual(Skin.String(Hazza.Rows),8)</expression>
+	<expression name="HazzaRows12">!String.IsEqual(Skin.String(Hazza.Rows),8) + !String.IsEqual(Skin.String(Hazza.Rows),10)</expression>
+	<variable name="HazzaRowCount">
+		<value condition="$EXP[HazzaRows12]">12</value>
+		<value condition="$EXP[HazzaRows10]">10</value>
+		<value>8</value>
+	</variable>
+
+	<!-- Hero panel -->
+	<include name="HazzaHeroParts">
+		<control type="image">
+			<left>640</left>
+			<top>0</top>
+			<width>1280</width>
+			<height>720</height>
+			<aspectratio aligny="top">scale</aspectratio>
+			<fadetime>200</fadetime>
+			<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(fanart)]</texture>
+			<visible>!Container($PARAM[id]).Scrolling</visible>
+			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+		</control>
+		<control type="image">
+			<left>640</left>
+			<top>0</top>
+			<width>800</width>
+			<height>722</height>
+			<texture>hazza/scrim_left.png</texture>
+		</control>
+		<control type="image">
+			<left>640</left>
+			<top>300</top>
+			<width>1280</width>
+			<height>422</height>
+			<texture>hazza/scrim_bottom.png</texture>
+		</control>
+		<control type="image">
+			<left>80</left>
+			<top>$PARAM[logo_top]</top>
+			<width>620</width>
+			<height>$PARAM[logo_height]</height>
+			<aspectratio align="left" aligny="bottom">keep</aspectratio>
+			<fadetime>150</fadetime>
+			<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(clearlogo)]</texture>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>$PARAM[logo_top]</top>
+			<width>1000</width>
+			<height>$PARAM[logo_height]</height>
+			<aligny>bottom</aligny>
+			<font>hazza_hero</font>
+			<label>$INFO[Container($PARAM[id]).ListItem.Title]</label>
+			<visible>String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo))</visible>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>$PARAM[meta_top]</top>
+			<width>1000</width>
+			<height>32</height>
+			<font>hazza_meta</font>
+			<textcolor>text_secondary</textcolor>
+			<label>$INFO[Container($PARAM[id]).ListItem.Year]$INFO[Container($PARAM[id]).ListItem.Rating,   •   ]$INFO[Container($PARAM[id]).ListItem.Duration(mins),   •   , min]$INFO[Container($PARAM[id]).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container($PARAM[id]).ListItem.Mpaa,   •   ]$INFO[Container($PARAM[id]).ListItem.Genre,   •   ]</label>
+		</control>
+		<control type="textbox">
+			<left>80</left>
+			<top>$PARAM[plot_top]</top>
+			<width>900</width>
+			<height>$PARAM[plot_height]</height>
+			<font>hazza_body</font>
+			<textcolor>text_primary</textcolor>
+			<label>$INFO[Container($PARAM[id]).ListItem.Plot]</label>
+		</control>
+	</include>
+	<include name="HazzaHero">
+		<control type="group">
+			<visible>$PARAM[when]</visible>
+			<include content="HazzaHeroParts">
+				<param name="id" value="$PARAM[id]" />
+				<param name="logo_top" value="136" />
+				<param name="logo_height" value="150" />
+				<param name="meta_top" value="308" />
+				<param name="plot_top" value="348" />
+				<param name="plot_height" value="100" />
+			</include>
+		</control>
+	</include>
+	<include name="HazzaHeroCompact">
+		<control type="group">
+			<visible>$PARAM[when]</visible>
+			<include content="HazzaHeroParts">
+				<param name="id" value="$PARAM[id]" />
+				<param name="logo_top" value="262" />
+				<param name="logo_height" value="90" />
+				<param name="meta_top" value="364" />
+				<param name="plot_top" value="402" />
+				<param name="plot_height" value="37" />
+			</include>
+		</control>
+	</include>
+
+	<!-- Rows -->
+	<include name="HazzaRowCommon">
+		<control type="group">
+			<top>$PARAM[top]</top>
+			<animation effect="fade" start="100" end="0" time="150" condition="Integer.IsGreater($PARAM[prop],$PARAM[row])">Conditional</animation>
+			<control type="label">
+				<left>80</left>
+				<top>-6</top>
+				<width>1400</width>
+				<height>40</height>
+				<font>hazza_header</font>
+				<textcolor>text_primary</textcolor>
+				<label>$PARAM[label]</label>
+				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+			</control>
+			<control type="group">
+				<visible>$PARAM[near]</visible>
+				<control type="image">
+					<left>80</left>
+					<top>50</top>
+					<width>1760</width>
+					<height>$PARAM[card_height]</height>
+					<texture colordiffuse="66181818">hazza/white.png</texture>
+					<visible>Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems,0)</visible>
+				</control>
+				<control type="list" id="$PARAM[id]">
+					<left>56</left>
+					<top>30</top>
+					<width>1864</width>
+					<height>$PARAM[list_height]</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">200</scrolltime>
+					<onup condition="$PARAM[up_if]">$PARAM[up]</onup>
+					<onup condition="![$PARAM[up_if]]">$PARAM[up_else]</onup>
+					<ondown condition="$PARAM[down_if]">$PARAM[down]</ondown>
+					<ondown condition="![$PARAM[down_if]]">$PARAM[down_else]</ondown>
+					<onleft>noop</onleft>
+					<onright>noop</onright>
+					<onback>SetFocus($PARAM[nav])</onback>
+					<onback>SetProperty($PARAM[rowname],$PARAM[first],home)</onback>
+					<onfocus>SetProperty($PARAM[rowname],$PARAM[row],home)</onfocus>
+					<onfocus>SetProperty(Hazza.List,$PARAM[id],home)</onfocus>
+					<onclick>Action(Info)</onclick>
+					<itemlayout width="$PARAM[item_width]" height="$PARAM[list_height]">
+						<include content="$PARAM[card]" />
+					</itemlayout>
+					<focusedlayout width="$PARAM[item_width]" height="$PARAM[list_height]">
+						<control type="group">
+							<animation effect="zoom" start="100" end="106" time="150" tween="cubic" easing="out" center="$PARAM[center]">Focus</animation>
+							<animation effect="zoom" start="106" end="100" time="150" tween="cubic" easing="out" center="$PARAM[center]">UnFocus</animation>
+							<include content="$PARAM[card]" />
+							<control type="image">
+								<left>21</left>
+								<top>17</top>
+								<width>$PARAM[ring_width]</width>
+								<height>$PARAM[ring_height]</height>
+								<texture border="4" infill="false" colordiffuse="focus_ring">hazza/ring.png</texture>
+								<visible>Control.HasFocus($PARAM[id])</visible>
+							</control>
+						</control>
+					</focusedlayout>
+					<content limit="200">$PARAM[path]</content>
+				</control>
+				<include content="HazzaArrow">
+					<param name="id" value="$PARAM[id]1" />
+					<param name="list" value="$PARAM[id]" />
+					<param name="left" value="8" />
+					<param name="height" value="$PARAM[card_height]" />
+					<param name="angle" value="180" />
+					<param name="move" value="-3" />
+					<param name="when" value="Integer.IsEqual($PARAM[prop],$PARAM[row]) + Container($PARAM[id]).HasPrevious" />
+				</include>
+				<include content="HazzaArrow">
+					<param name="id" value="$PARAM[id]2" />
+					<param name="list" value="$PARAM[id]" />
+					<param name="left" value="1856" />
+					<param name="height" value="$PARAM[card_height]" />
+					<param name="angle" value="0" />
+					<param name="move" value="3" />
+					<param name="when" value="Integer.IsEqual($PARAM[prop],$PARAM[row]) + Container($PARAM[id]).HasNext" />
+				</include>
+			</control>
+		</control>
+	</include>
+	<include name="HazzaRow_poster">
+		<include content="HazzaRowCommon">
+			<param name="id" value="$PARAM[id]" />
+			<param name="top" value="$PARAM[top]" />
+			<param name="label" value="$PARAM[label]" />
+			<param name="path" value="$PARAM[path]" />
+			<param name="near" value="$PARAM[near]" />
+			<param name="row" value="$PARAM[row]" />
+			<param name="prop" value="$PARAM[prop]" />
+			<param name="rowname" value="$PARAM[rowname]" />
+			<param name="nav" value="$PARAM[nav]" />
+			<param name="up" value="$PARAM[up]" />
+			<param name="down" value="$PARAM[down]" />
+			<param name="up_if" value="$PARAM[up_if]" />
+			<param name="up_else" value="$PARAM[up_else]" />
+			<param name="down_if" value="$PARAM[down_if]" />
+			<param name="down_else" value="$PARAM[down_else]" />
+			<param name="first" value="$PARAM[first]" />
+			<param name="card" value="HazzaCard_poster" />
+			<param name="card_height" value="330" />
+			<param name="list_height" value="370" />
+			<param name="item_width" value="240" />
+			<param name="center" value="134,185" />
+			<param name="ring_width" value="226" />
+			<param name="ring_height" value="336" />
+		</include>
+	</include>
+	<include name="HazzaRow_large">
+		<include content="HazzaRowCommon">
+			<param name="id" value="$PARAM[id]" />
+			<param name="top" value="$PARAM[top]" />
+			<param name="label" value="$PARAM[label]" />
+			<param name="path" value="$PARAM[path]" />
+			<param name="near" value="$PARAM[near]" />
+			<param name="row" value="$PARAM[row]" />
+			<param name="prop" value="$PARAM[prop]" />
+			<param name="rowname" value="$PARAM[rowname]" />
+			<param name="nav" value="$PARAM[nav]" />
+			<param name="up" value="$PARAM[up]" />
+			<param name="down" value="$PARAM[down]" />
+			<param name="up_if" value="$PARAM[up_if]" />
+			<param name="up_else" value="$PARAM[up_else]" />
+			<param name="down_if" value="$PARAM[down_if]" />
+			<param name="down_else" value="$PARAM[down_else]" />
+			<param name="first" value="$PARAM[first]" />
+			<param name="card" value="HazzaCard_large" />
+			<param name="card_height" value="292" />
+			<param name="list_height" value="332" />
+			<param name="item_width" value="540" />
+			<param name="center" value="284,166" />
+			<param name="ring_width" value="526" />
+			<param name="ring_height" value="298" />
+		</include>
+	</include>
+
+	<!-- Cards -->
+	<include name="HazzaCard_poster">
+		<control type="image">
+			<left>24</left>
+			<top>20</top>
+			<width>220</width>
+			<height>330</height>
+			<texture colordiffuse="bg_raised">hazza/white.png</texture>
+		</control>
+		<control type="textbox">
+			<left>36</left>
+			<top>40</top>
+			<width>196</width>
+			<height>290</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>hazza_meta</font>
+			<textcolor>text_secondary</textcolor>
+			<label>$INFO[ListItem.Label]</label>
+			<visible>String.IsEmpty(ListItem.Art(poster))</visible>
+		</control>
+		<control type="image">
+			<left>24</left>
+			<top>20</top>
+			<width>220</width>
+			<height>330</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>150</fadetime>
+			<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+		</control>
+		<include content="HazzaProgress">
+			<param name="top" value="344" />
+			<param name="width" value="220" />
+		</include>
+	</include>
+	<include name="HazzaCard_large">
+		<control type="image">
+			<left>24</left>
+			<top>20</top>
+			<width>520</width>
+			<height>292</height>
+			<texture colordiffuse="bg_raised">hazza/white.png</texture>
+		</control>
+		<control type="image">
+			<left>24</left>
+			<top>20</top>
+			<width>520</width>
+			<height>292</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>150</fadetime>
+			<texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+		</control>
+		<control type="image">
+			<left>24</left>
+			<top>150</top>
+			<width>520</width>
+			<height>162</height>
+			<texture>hazza/scrim_bottom.png</texture>
+		</control>
+		<control type="image">
+			<left>44</left>
+			<top>206</top>
+			<width>280</width>
+			<height>90</height>
+			<aspectratio align="left" aligny="bottom">keep</aspectratio>
+			<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+		</control>
+		<control type="label">
+			<left>44</left>
+			<top>256</top>
+			<width>480</width>
+			<height>40</height>
+			<font>hazza_header</font>
+			<label>$INFO[ListItem.Label]</label>
+			<visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
+		</control>
+		<control type="label">
+			<left>344</left>
+			<top>262</top>
+			<width>184</width>
+			<height>34</height>
+			<align>right</align>
+			<font>hazza_button</font>
+			<label>$INFO[ListItem.Season,S]$INFO[ListItem.Episode, E]</label>
+			<visible>String.IsEqual(ListItem.DBType,episode)</visible>
+		</control>
+		<include content="HazzaProgress">
+			<param name="top" value="306" />
+			<param name="width" value="520" />
+		</include>
+	</include>
+	<include name="HazzaProgress">
+		<control type="progress">
+			<left>24</left>
+			<top>$PARAM[top]</top>
+			<width>$PARAM[width]</width>
+			<height>6</height>
+			<texturebg colordiffuse="99808080">hazza/white.png</texturebg>
+			<lefttexture />
+			<midtexture colordiffuse="accent">hazza/white.png</midtexture>
+			<righttexture />
+			<info>ListItem.PercentPlayed</info>
+			<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+		</control>
+		<!-- Red Light gives its progress as a property -->
+		<control type="progress">
+			<left>24</left>
+			<top>$PARAM[top]</top>
+			<width>$PARAM[width]</width>
+			<height>6</height>
+			<texturebg colordiffuse="99808080">hazza/white.png</texturebg>
+			<lefttexture />
+			<midtexture colordiffuse="accent">hazza/white.png</midtexture>
+			<righttexture />
+			<info>ListItem.Property(WatchedProgress)</info>
+			<visible>Integer.IsGreater(ListItem.Property(WatchedProgress),0) + !Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+		</control>
+	</include>
+
+	<!-- Mouse helpers, shown on Windows only -->
+	<include name="HazzaArrow">
+		<param name="top">50</param>
+		<definition>
+		<control type="group">
+			<visible>$EXP[HazzaMouse]</visible>
+			<visible>$PARAM[when]</visible>
+			<left>$PARAM[left]</left>
+			<top>$PARAM[top]</top>
+			<width>56</width>
+			<height>$PARAM[height]</height>
+			<control type="button" id="$PARAM[id]">
+				<width>56</width>
+				<height>$PARAM[height]</height>
+				<label />
+				<texturefocus colordiffuse="CC181818">hazza/white.png</texturefocus>
+				<texturenofocus colordiffuse="66181818">hazza/white.png</texturenofocus>
+				<onclick>Control.Move($PARAM[list],$PARAM[move])</onclick>
+				<onclick>SetFocus($PARAM[list])</onclick>
+				<onup>$PARAM[list]</onup>
+				<ondown>$PARAM[list]</ondown>
+				<onleft>$PARAM[list]</onleft>
+				<onright>$PARAM[list]</onright>
+				<onback>$PARAM[list]</onback>
+			</control>
+			<control type="image">
+				<left>12</left>
+				<centertop>50%</centertop>
+				<width>32</width>
+				<height>32</height>
+				<texture>overlays/arrowright.png</texture>
+				<animation effect="rotate" end="$PARAM[angle]" center="auto" time="0" condition="true">Conditional</animation>
+			</control>
+		</control>
+		</definition>
+	</include>
+	<include name="HazzaMouseGuard">
+		<control type="group">
+			<visible>$EXP[HazzaMouse] + $PARAM[more]</visible>
+			<control type="button" id="$PARAM[id]">
+				<left>0</left>
+				<top>$PARAM[top]</top>
+				<width>1920</width>
+				<height>$PARAM[height]</height>
+				<label />
+				<texturefocus />
+				<texturenofocus />
+				<onup>$PARAM[group]</onup>
+				<ondown>$PARAM[group]</ondown>
+				<onleft>$PARAM[group]</onleft>
+				<onright>$PARAM[group]</onright>
+				<onback>SetFocus($PARAM[nav])</onback>
+				<onback>SetProperty($PARAM[rowname],$PARAM[first],home)</onback>
+				<nested />
+			</control>
+			<control type="image">
+				<left>944</left>
+				<top>$PARAM[icon_top]</top>
+				<width>32</width>
+				<height>32</height>
+				<texture>overlays/arrowright.png</texture>
+				<animation effect="rotate" end="$PARAM[angle]" center="auto" time="0" condition="true">Conditional</animation>
+				<visible>Control.HasFocus($PARAM[id])</visible>
+			</control>
+		</control>
+	</include>
+
+	<!-- Top navigation -->
+	<include name="HazzaNavDown">
+		<ondown condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),1)">SetFocus(5101)</ondown>
+		<ondown condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + !Integer.IsEqual(Window(home).Property(Hazza.Row.home),1)">SetFocus(5100)</ondown>
+		<ondown condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),1)">SetFocus(5201)</ondown>
+		<ondown condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + !Integer.IsEqual(Window(home).Property(Hazza.Row.movies),1)">SetFocus(5200)</ondown>
+		<ondown condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),1)">SetFocus(5301)</ondown>
+		<ondown condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + !Integer.IsEqual(Window(home).Property(Hazza.Row.tv),1)">SetFocus(5300)</ondown>
+		<ondown condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + $EXP[HazzaFavMovies]">SetFocus(5401)</ondown>
+		<ondown condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + !$EXP[HazzaFavMovies] + $EXP[HazzaFavTV]">SetFocus(5402)</ondown>
+		<ondown condition="String.IsEqual(Window(home).Property(Hazza.Tab),years)">SetFocus(5551)</ondown>
+		<ondown condition="String.IsEqual(Window(home).Property(Hazza.Tab),search)">SetFocus(5651)</ondown>
+	</include>
+	<include name="HazzaNavTab">
+		<control type="button" id="$PARAM[id]">
+			<left>$PARAM[left]</left>
+			<top>0</top>
+			<width>$PARAM[width]</width>
+			<height>64</height>
+			<font>hazza_header</font>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label>$PARAM[label]</label>
+			<textcolor>text_secondary</textcolor>
+			<focusedcolor>text_primary</focusedcolor>
+			<texturefocus colordiffuse="33FFFFFF">hazza/white.png</texturefocus>
+			<texturenofocus />
+			<onclick>SetProperty(Hazza.Row.$PARAM[tab],$PARAM[first],home)</onclick>
+			<onclick>SetProperty(Hazza.Tab,$PARAM[tab],home)</onclick>
+			<onup>noop</onup>
+			<include>HazzaNavDown</include>
+			<onleft>$PARAM[prev]</onleft>
+			<onright>$PARAM[next]</onright>
+			<onback>SetProperty(Hazza.Row.home,1,home)</onback>
+			<onback>SetProperty(Hazza.Tab,home,home)</onback>
+			<onback>SetFocus(9001)</onback>
+		</control>
+		<control type="image">
+			<left>$PARAM[left]</left>
+			<top>62</top>
+			<width>$PARAM[width]</width>
+			<height>4</height>
+			<texture colordiffuse="accent">hazza/white.png</texture>
+			<visible>String.IsEqual(Window(home).Property(Hazza.Tab),$PARAM[tab])</visible>
+		</control>
+	</include>
+	<include name="HazzaNavIcon">
+		<control type="button" id="$PARAM[id]">
+			<left>$PARAM[left]</left>
+			<top>0</top>
+			<width>64</width>
+			<height>64</height>
+			<label />
+			<texturefocus colordiffuse="33FFFFFF">hazza/white.png</texturefocus>
+			<texturenofocus />
+			<nested />
+			<onup>noop</onup>
+			<include>HazzaNavDown</include>
+			<onleft>$PARAM[prev]</onleft>
+			<onright>$PARAM[next]</onright>
+			<onback>SetProperty(Hazza.Row.home,1,home)</onback>
+			<onback>SetProperty(Hazza.Tab,home,home)</onback>
+			<onback>SetFocus(9001)</onback>
+		</control>
+		<control type="image">
+			<left>$PARAM[left]</left>
+			<top>0</top>
+			<width>64</width>
+			<height>64</height>
+			<bordersize>$PARAM[border]</bordersize>
+			<aspectratio>keep</aspectratio>
+			<texture>$PARAM[icon]</texture>
+		</control>
+	</include>
+
+	<!-- Player -->
+	<include name="HazzaPlayerButton">
+		<definition>
+			<width>$PARAM[width]</width>
+			<height>64</height>
+			<font>hazza_button</font>
+			<textoffsetx>14</textoffsetx>
+			<align>right</align>
+			<aligny>center</aligny>
+			<textcolor>text_primary</textcolor>
+			<focusedcolor>text_primary</focusedcolor>
+			<texturefocus colordiffuse="accent">hazza/white.png</texturefocus>
+			<texturenofocus />
+			<radioposx>4</radioposx>
+			<radioposy>4</radioposy>
+			<radiowidth>56</radiowidth>
+			<radioheight>56</radioheight>
+			<textureradioonfocus>$PARAM[icon]</textureradioonfocus>
+			<textureradioonnofocus>$PARAM[icon]</textureradioonnofocus>
+			<textureradioofffocus>$PARAM[icon]</textureradioofffocus>
+			<textureradiooffnofocus>$PARAM[icon]</textureradiooffnofocus>
+		</definition>
+	</include>
+	<variable name="HazzaPlayerTitle">
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>
+		<value condition="!String.IsEmpty(VideoPlayer.Title)">$INFO[VideoPlayer.Title]</value>
+		<value>$INFO[Player.Title]</value>
+	</variable>
+	<variable name="HazzaPlayerSubtitle">
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Season,S]$INFO[VideoPlayer.Episode, E]$INFO[VideoPlayer.Title,   •   ]</value>
+		<value>$INFO[VideoPlayer.Year]</value>
+	</variable>
+	<variable name="HazzaPlayerRight">
+		<value condition="!String.IsEmpty(Player.SeekNumeric)">Go to $INFO[Player.SeekNumeric(hh:mm:ss)]</value>
+		<value condition="Player.Seeking">Skipping to $INFO[Player.SeekTime]</value>
+		<value condition="Player.Forwarding | Player.Rewinding">$INFO[Player.PlaySpeed,Speed ,×]</value>
+		<value condition="Player.Paused">Paused</value>
+		<value>$INFO[Player.FinishTime,Ends at ]</value>
+	</variable>
+	<variable name="HazzaPlayerHelp">
+		<value condition="Control.HasFocus(87)">Left and Right to skip</value>
+		<value condition="Control.HasFocus(600)">Previous</value>
+		<value condition="Control.HasFocus(601)">Back 10 seconds</value>
+		<value condition="Control.HasFocus(602) + Player.Playing">Pause</value>
+		<value condition="Control.HasFocus(602)">Play</value>
+		<value condition="Control.HasFocus(606)">Forward 10 seconds</value>
+		<value condition="Control.HasFocus(607)">Next</value>
+		<value condition="Control.HasFocus(603)">Stop</value>
+		<value condition="Control.HasFocus(804)">Disc menu</value>
+		<value condition="Control.HasFocus(70043)">About this title</value>
+		<value condition="Control.HasFocus(70046)">Subtitles</value>
+		<value condition="Control.HasFocus(70049)">Audio</value>
+		<value condition="Control.HasFocus(70048)">More settings</value>
+	</variable>
+
+	<!-- Extra controls that only some tabs have -->
+	<include name="HazzaExtras_home">
+		<control type="group" />
+	</include>
+	<include name="HazzaExtras_movies">
+		<control type="group" />
+	</include>
+	<include name="HazzaExtras_tv">
+		<control type="group" />
+	</include>
+	<include name="HazzaExtras_favourites">
+		<control type="textbox">
+			<left>80</left>
+			<top>300</top>
+			<width>1000</width>
+			<height>120</height>
+			<font>hazza_header</font>
+			<textcolor>text_secondary</textcolor>
+			<label>Nothing here yet. Open a title and choose + to Favourites.</label>
+			<visible>!$EXP[HazzaFavMovies] + !$EXP[HazzaFavTV]</visible>
+		</control>
+	</include>
+	<include name="HazzaChip">
+		<control type="image">
+			<left>4</left>
+			<top>4</top>
+			<width>$PARAM[width]</width>
+			<height>48</height>
+			<texture colordiffuse="$PARAM[colour]">hazza/white.png</texture>
+		</control>
+		<control type="label">
+			<left>4</left>
+			<top>4</top>
+			<width>$PARAM[width]</width>
+			<height>48</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>hazza_meta</font>
+			<textcolor>$PARAM[text]</textcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="image">
+			<left>4</left>
+			<top>48</top>
+			<width>$PARAM[width]</width>
+			<height>4</height>
+			<texture colordiffuse="accent">hazza/white.png</texture>
+			<visible>$PARAM[active]</visible>
+		</control>
+	</include>
+	<include name="HazzaChipList">
+		<control type="list" id="$PARAM[id]">
+			<left>76</left>
+			<top>$PARAM[top]</top>
+			<width>1764</width>
+			<height>56</height>
+			<orientation>horizontal</orientation>
+			<scrolltime>200</scrolltime>
+			<onup>$PARAM[up]</onup>
+			<ondown>$PARAM[down]</ondown>
+			<onleft>noop</onleft>
+			<onright>noop</onright>
+			<onback>SetFocus(9005)</onback>
+			<itemlayout width="$PARAM[step]" height="56">
+				<include content="HazzaChip">
+					<param name="width" value="$PARAM[width]" />
+					<param name="colour" value="bg_raised" />
+					<param name="text" value="text_secondary" />
+					<param name="active" value="$PARAM[active]" />
+				</include>
+			</itemlayout>
+			<focusedlayout width="$PARAM[step]" height="56">
+				<control type="group">
+					<visible>!Control.HasFocus($PARAM[id])</visible>
+					<include content="HazzaChip">
+						<param name="width" value="$PARAM[width]" />
+						<param name="colour" value="bg_raised" />
+						<param name="text" value="text_secondary" />
+						<param name="active" value="$PARAM[active]" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>Control.HasFocus($PARAM[id])</visible>
+					<include content="HazzaChip">
+						<param name="width" value="$PARAM[width]" />
+						<param name="colour" value="text_primary" />
+						<param name="text" value="bg" />
+						<param name="active" value="$PARAM[active]" />
+					</include>
+				</control>
+			</focusedlayout>
+			<include content="$PARAM[items]" />
+		</control>
+	</include>
+	<include name="HazzaExtras_years">
+		<include content="HazzaChipList">
+			<param name="id" value="5551" />
+			<param name="top" value="126" />
+			<param name="step" value="140" />
+			<param name="width" value="128" />
+			<param name="up" value="9005" />
+			<param name="down" value="5552" />
+			<param name="active" value="String.IsEqual(ListItem.Property(decade),Window(home).Property(Hazza.Decade))" />
+			<param name="items" value="HazzaDecadeItems" />
+		</include>
+		<include content="HazzaChipList">
+			<param name="id" value="5552" />
+			<param name="top" value="188" />
+			<param name="step" value="116" />
+			<param name="width" value="104" />
+			<param name="up" value="5551" />
+			<param name="down" value="5501" />
+			<param name="active" value="String.IsEqual(ListItem.Label,Window(home).Property(Hazza.Year))" />
+			<param name="items" value="HazzaYearItems" />
+		</include>
+	</include>
+	<include name="HazzaExtras_search">
+		<control type="button" id="5651">
+			<left>80</left>
+			<top>150</top>
+			<width>900</width>
+			<height>64</height>
+			<font>hazza_header</font>
+			<textoffsetx>24</textoffsetx>
+			<aligny>center</aligny>
+			<label fallback="Search for a film or show">$INFO[Skin.String(Hazza.Search),Search:  ]</label>
+			<textcolor>text_secondary</textcolor>
+			<focusedcolor>bg</focusedcolor>
+			<texturefocus colordiffuse="text_primary">hazza/white.png</texturefocus>
+			<texturenofocus colordiffuse="bg_raised">hazza/white.png</texturenofocus>
+			<onclick>SetProperty(Hazza.Row.search,1,home)</onclick>
+			<onclick>Skin.SetString(Hazza.Search)</onclick>
+			<onclick>ClearProperty(Hazza.More.5601,home)</onclick>
+			<onclick>ClearProperty(Hazza.More.5602,home)</onclick>
+			<onclick>ClearProperty(Hazza.MoreRow,home)</onclick>
+			<onup>9006</onup>
+			<ondown condition="Integer.IsGreater(Container(5601).NumItems,0)">SetFocus(5601)</ondown>
+			<ondown condition="Integer.IsEqual(Container(5601).NumItems,0)">SetFocus(5602)</ondown>
+			<onleft>noop</onleft>
+			<onright>noop</onright>
+			<onback>SetFocus(9006)</onback>
+		</control>
+	</include>
+	<variable name="HazzaEpisodeOf">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle,,   •   ]</value>
+	</variable>
+	<variable name="HazzaPlayLabel">
+		<value condition="ListItem.IsResumable | Integer.IsGreater(ListItem.Property(WatchedProgress),0)">Resume</value>
+		<value>Play</value>
+	</variable>
+	<variable name="HazzaMoreLabel">
+		<value condition="!String.IsEmpty(Window(home).Property(Hazza.InfoMore))">Episodes</value>
+		<value>More like this</value>
+	</variable>
+	<variable name="HazzaSeasonsPath">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://plugin.video.themoviedb.helper/?info=seasons&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;fanarttv=true&amp;nextpage=false&amp;widget=true</value>
+	</variable>
+	<variable name="HazzaEpisodesPath">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;season=$INFO[Window(home).Property(Hazza.Season)]&amp;fanarttv=true&amp;nextpage=false&amp;widget=true</value>
+	</variable>
+	<variable name="HazzaMorePath">
+		<value condition="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.MoreLike)]</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.UniqueID(tmdb)) + !String.IsEmpty(Window(home).Property(Hazza.InfoMore))">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.MoreLike)]</value>
+	</variable>
+	<variable name="HazzaHelperStatus">
+		<value condition="System.AddonIsEnabled(script.hazza.helper)">$INFO[System.AddonVersion(script.hazza.helper)]</value>
+		<value>not installed</value>
+	</variable>
+	<variable name="HazzaTmdbStatus">
+		<value condition="System.AddonIsEnabled(plugin.video.themoviedb.helper)">$INFO[System.AddonVersion(plugin.video.themoviedb.helper)]</value>
+		<value>not installed</value>
+	</variable>
+	<variable name="HazzaLimit_movie">
+		<value condition="String.IsEmpty(Window(home).Property(redlight.autoplay.movie_size_max)) | String.IsEqual(Window(home).Property(redlight.autoplay.movie_size_max),0)">no limit</value>
+		<value>$INFO[Window(home).Property(redlight.autoplay.movie_size_max)] MB</value>
+	</variable>
+	<variable name="HazzaLimit_episode">
+		<value condition="String.IsEmpty(Window(home).Property(redlight.autoplay.episode_size_max)) | String.IsEqual(Window(home).Property(redlight.autoplay.episode_size_max),0)">no limit</value>
+		<value>$INFO[Window(home).Property(redlight.autoplay.episode_size_max)] MB</value>
+	</variable>
+	<variable name="HazzaRedlightStatus">
+		<value condition="System.AddonIsEnabled(plugin.video.redlight)">$INFO[System.AddonVersion(plugin.video.redlight)]</value>
+		<value>not installed</value>
+	</variable>
+
+	<!-- Favourites. The helper keeps Hazza.Fav up to date (;movie:603;tvshow:1396;); the title page sets Hazza.This (;movie:603;) -->
+	<expression name="HazzaFavMovies">String.Contains(Window(home).Property(Hazza.Fav),;movie:)</expression>
+	<expression name="HazzaFavTV">String.Contains(Window(home).Property(Hazza.Fav),;tvshow:)</expression>
+	<expression name="HazzaIsFav">!String.IsEmpty(Window(home).Property(Hazza.This)) + String.Contains(Window(home).Property(Hazza.Fav),Window(home).Property(Hazza.This))</expression>
+	<variable name="HazzaFirstFav">
+		<value condition="!$EXP[HazzaFavMovies] + $EXP[HazzaFavTV]">2</value>
+		<value>1</value>
+	</variable>
+	<variable name="HazzaFavText">
+		<value condition="$EXP[HazzaIsFav]">text_primary</value>
+		<value>bg</value>
+	</variable>
+
+	<!-- Title page and settings buttons -->
+	<include name="HazzaTitleButton">
+		<control type="button" id="$PARAM[id]">
+			<width min="130" max="380">auto</width>
+			<height>54</height>
+			<font>hazza_button</font>
+			<textoffsetx>26</textoffsetx>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label>$PARAM[label]</label>
+			<textcolor>text_primary</textcolor>
+			<focusedcolor>bg</focusedcolor>
+			<texturefocus colordiffuse="text_primary">hazza/white.png</texturefocus>
+			<texturenofocus colordiffuse="CC333333">hazza/white.png</texturenofocus>
+			<ondown condition="[String.IsEqual(ListItem.DBType,movie) | !String.IsEmpty(Window(home).Property(Hazza.InfoMore))] + String.IsEmpty(Window(home).Property(Hazza.MoreSeen))">SetFocus(5901,0,absolute)</ondown>
+			<ondown condition="[String.IsEqual(ListItem.DBType,movie) | !String.IsEmpty(Window(home).Property(Hazza.InfoMore))] + !String.IsEmpty(Window(home).Property(Hazza.MoreSeen))">SetFocus(5901)</ondown>
+			<ondown condition="String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(Window(home).Property(Hazza.InfoMore))">SetFocus(5801)</ondown>
+			<nested />
+			<visible>$PARAM[when]</visible>
+		</control>
+	</include>
+	<!-- A toggle button because only its images can differ by state. Fixed width, so its neighbours stay put. -->
+	<include name="HazzaFavouriteButton">
+		<control type="togglebutton" id="461">
+			<width>308</width>
+			<height>54</height>
+			<font>hazza_button</font>
+			<textoffsetx>26</textoffsetx>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label>+ to Favourites</label>
+			<altlabel>Added to Favourites</altlabel>
+			<usealttexture>$EXP[HazzaIsFav]</usealttexture>
+			<textcolor>text_primary</textcolor>
+			<focusedcolor>$VAR[HazzaFavText]</focusedcolor>
+			<texturefocus colordiffuse="text_primary">hazza/white.png</texturefocus>
+			<texturenofocus colordiffuse="CC333333">hazza/white.png</texturenofocus>
+			<alttexturefocus border="4">hazza/red_focus.png</alttexturefocus>
+			<alttexturenofocus colordiffuse="accent">hazza/white.png</alttexturenofocus>
+			<ondown condition="[String.IsEqual(ListItem.DBType,movie) | !String.IsEmpty(Window(home).Property(Hazza.InfoMore))] + String.IsEmpty(Window(home).Property(Hazza.MoreSeen))">SetFocus(5901,0,absolute)</ondown>
+			<ondown condition="[String.IsEqual(ListItem.DBType,movie) | !String.IsEmpty(Window(home).Property(Hazza.InfoMore))] + !String.IsEmpty(Window(home).Property(Hazza.MoreSeen))">SetFocus(5901)</ondown>
+			<ondown condition="String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(Window(home).Property(Hazza.InfoMore))">SetFocus(5801)</ondown>
+			<onclick>RunScript(script.hazza.helper,favourite)</onclick>
+			<visible>System.AddonIsEnabled(plugin.video.redlight) + !String.IsEmpty(ListItem.UniqueID(tmdb)) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]</visible>
+		</control>
+	</include>
+	<include name="HazzaSettingButton">
+		<width>1100</width>
+		<height>70</height>
+		<font>hazza_header</font>
+		<textoffsetx>24</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus colordiffuse="button_focus">hazza/white.png</texturefocus>
+		<texturenofocus colordiffuse="bg_raised">hazza/white.png</texturenofocus>
+	</include>
+	<include name="HazzaCard_episode">
+		<control type="image">
+			<left>24</left>
+			<top>20</top>
+			<width>376</width>
+			<height>212</height>
+			<texture colordiffuse="bg_raised">hazza/white.png</texture>
+		</control>
+		<control type="image">
+			<left>24</left>
+			<top>20</top>
+			<width>376</width>
+			<height>212</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>150</fadetime>
+			<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+		</control>
+		<control type="image">
+			<left>360</left>
+			<top>28</top>
+			<width>32</width>
+			<height>32</height>
+			<texture colordiffuse="text_primary">overlays/watched/OverlayWatched.png</texture>
+			<visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
+		</control>
+		<include content="HazzaProgress">
+			<param name="top" value="226" />
+			<param name="width" value="376" />
+		</include>
+		<control type="label">
+			<left>24</left>
+			<top>244</top>
+			<width>376</width>
+			<height>32</height>
+			<font>hazza_meta</font>
+			<label>$INFO[ListItem.Episode,,. ]$INFO[ListItem.Title]</label>
+		</control>
+		<control type="label">
+			<left>24</left>
+			<top>276</top>
+			<width>376</width>
+			<height>28</height>
+			<font>hazza_caption</font>
+			<textcolor>text_secondary</textcolor>
+			<label>$INFO[ListItem.Duration(mins),, min]</label>
+		</control>
+		<control type="textbox">
+			<left>24</left>
+			<top>308</top>
+			<width>376</width>
+			<height>98</height>
+			<font>hazza_caption</font>
+			<textcolor>text_secondary</textcolor>
+			<label>$INFO[ListItem.Plot]</label>
+		</control>
+	</include>
+</includes>

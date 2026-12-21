@@ -1,0 +1,14 @@
+Hazza skin for Kodi
+
+Hazza is a modified version of Estuary by phil65 and Ichabod Fletchman (Team Kodi),
+taken from the Kodi 21.3 "Omega" release and changed from December 2026 onwards.
+
+Code: GNU General Public License (GPL), Version 2.0
+  https://www.gnu.org/licenses/gpl-2.0
+Artwork: Creative Commons Attribution-ShareAlike 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/
+The Hazza logo and textures in media/hazza are original and shared under the same
+CC BY-SA 4.0 licence.
+
+Fonts: Inter, SIL Open Font License 1.1 (fonts/inter_OFL.txt). The other fonts come
+with Estuary; their licences are in the fonts folder.

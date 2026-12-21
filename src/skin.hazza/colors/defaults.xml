@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+	<color name="bg">FF0B0B0B</color>
+	<color name="bg_raised">FF181818</color>
+	<color name="text_primary">FFFFFFFF</color>
+	<color name="text_secondary">FFB3B3B3</color>
+	<color name="text_muted">FF808080</color>
+	<color name="accent">FFE50914</color>
+	<color name="focus_ring">FFFFFFFF</color>
+	<!-- Names used by the Estuary windows, mapped to the Hazza palette -->
+	<color name="primary_background">FF0B0B0B</color>
+	<color name="secondary_background">FF101010</color>
+	<color name="dialog_tint">FF181818</color>
+	<color name="background">FF0B0B0B</color>
+	<color name="bg_image">FF202020</color>
+	<color name="bg_overlay">30FFFFFF</color>
+	<color name="black">FF000000</color>
+	<color name="white">FFFFFFFF</color>
+	<color name="grey">FFB3B3B3</color>
+	<color name="blue">FFFFFFFF</color>
+	<color name="red">FFE50914</color>
+	<color name="button_focus">FFE50914</color>
+	<color name="button_alt_focus">80E50914</color>
+	<color name="text_shadow">00000000</color>
+	<color name="border_alpha">60FFFFFF</color>
+	<color name="disabled">40FFFFFF</color>
+	<color name="selected">FFE50914</color>
+	<color name="invalid">FFFF0000</color>
+</colors>

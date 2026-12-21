@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Installed by Hazza Helper. Holding OK or Enter on a film or episode opens Red Light's source list.
+     On anything else, or in another skin, the helper opens the usual context menu.
+     Esc on Home works like Back. -->
+<keymap>
+	<Home>
+		<keyboard>
+			<escape>Back</escape>
+			<return mod="longpress">RunScript(script.hazza.helper,hold)</return>
+			<enter mod="longpress">RunScript(script.hazza.helper,hold)</enter>
+		</keyboard>
+	</Home>
+	<MovieInformation>
+		<keyboard>
+			<return mod="longpress">RunScript(script.hazza.helper,hold)</return>
+			<enter mod="longpress">RunScript(script.hazza.helper,hold)</enter>
+		</keyboard>
+	</MovieInformation>
+</keymap>

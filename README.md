@@ -1,0 +1,45 @@
+# Hazza for Kodi
+
+A fast, simple skin for films and TV. Home, Movies, TV, Favourites, Years and Search, with rows that change each time Kodi starts. For Kodi 21 (Omega) on Fire TV and Windows.
+
+## Install it on a Fire TV
+
+You need Kodi 21 and Red Light, already set up.
+
+1. **Allow it.** In Kodi, go to Settings › System › Add-ons and turn on **Unknown sources**.
+2. **Add the address.** Go to Settings › File manager › **Add source**. Choose **None**, type this address, name it `hazza` and press OK:
+
+   ```
+   https://harryhadjiyerou.github.io/hazza-kodi/
+   ```
+
+3. **Install the repository.** Go to Settings › Add-ons › **Install from zip file** › **hazza** and choose `repository.hazza-1.0.0.zip`.
+4. **Install the skin.** Go to **Install from repository** › **Hazza Repository** › **Look and feel** › **Skin** › **Hazza** › **Install**. Kodi also installs what it needs: Hazza Helper, TMDb Helper and YouTube.
+5. **Switch to it.** Answer **Yes** when Kodi asks to keep the skin.
+6. **Restart Kodi.** This finishes the setup.
+7. **Set the size limits.** In Hazza, choose the cog, then Interface › Skin › **Configure skin**. Set the largest film to `15000` (15 GB) and the largest TV episode to `10000` (10 GB). Until you do, Red Light can pick a file of any size.
+
+Kodi updates Hazza by itself after that.
+
+## Using it
+
+- **OK** on a title opens its page. **Play** starts the best source within your size limit.
+- **Hold OK** on a film or episode to choose the source yourself.
+- **Back** in a row returns to the tabs at the top.
+- Keep scrolling right and a row loads more titles, up to 200.
+
+## Good to know
+
+- Red Light's own windows, such as its source list, keep their own look.
+- Favourites and Continue Watching come from Red Light on that device, so each device has its own.
+- Rows are chosen when Kodi starts, so a new row can take a moment to load the first time.
+- Clicks while you move around are Kodi's own. To silence them, go to Settings › System › Audio and set **Play GUI sounds** to **Never**.
+- Hazza hosts no films or TV. Titles and artwork come from TMDb, through the TMDb Helper add-on.
+
+## Making changes
+
+Edit the files in `src/`, raise the version in that add-on's `addon.xml`, then run `python tools/build.py`. It writes the site in `docs/`, which GitHub Pages serves. The rows are listed in `tools/gen_rows.py`.
+
+## Licences
+
+Hazza is based on Estuary by phil65 and Ichabod Fletchman (Team Kodi). Code is GPL 2.0 and artwork is CC BY-SA 4.0. The Inter font is under the SIL Open Font License. See [LICENSE.txt](src/skin.hazza/LICENSE.txt).

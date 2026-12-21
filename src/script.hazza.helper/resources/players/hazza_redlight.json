@@ -1,0 +1,11 @@
+{
+    "name": "Red Light",
+    "plugin": "plugin.video.redlight",
+    "priority": 1,
+    "assert": {
+        "play_movie": ["tmdb"],
+        "play_episode": ["tmdb", "season", "episode"]
+    },
+    "play_movie": "executebuiltin://RunPlugin(plugin://plugin.video.redlight/?mode=playback.media&media_type=movie&tmdb_id={tmdb}&autoplay=true)",
+    "play_episode": "executebuiltin://RunPlugin(plugin://plugin.video.redlight/?mode=playback.media&media_type=episode&tmdb_id={tmdb}&season={season}&episode={episode}&autoplay=true)"
+}

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="false">9000</defaultcontrol>
+	<backgroundcolor>bg</backgroundcolor>
+	<onload condition="String.IsEqual(Skin.String(Hazza.Profile),lite) | [String.IsEmpty(Skin.String(Hazza.Profile)) + System.Platform.Android]">SetProperty(Hazza.Profile,lite,home)</onload>
+	<onload condition="String.IsEqual(Skin.String(Hazza.Profile),standard) | [String.IsEmpty(Skin.String(Hazza.Profile)) + !System.Platform.Android]">SetProperty(Hazza.Profile,standard,home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Row.home))">SetProperty(Hazza.Row.home,1,home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Row.movies))">SetProperty(Hazza.Row.movies,1,home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Row.tv))">SetProperty(Hazza.Row.tv,1,home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Row.favourites))">SetProperty(Hazza.Row.favourites,1,home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Row.years))">SetProperty(Hazza.Row.years,1,home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Row.search))">SetProperty(Hazza.Row.search,1,home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Decade))">SetProperty(Hazza.Decade,$VAR[HazzaThisDecade],home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Year))">SetProperty(Hazza.Year,$INFO[System.Date(yyyy)],home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Tab))">SetProperty(Hazza.Tab,home,home)</onload>
+	<!-- The rows the helper picked last time. Read once per visit, so they never change under you. -->
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.3.Path))">SetProperty(Hazza.Home.3.Title,"$INFO[Skin.String(Hazza.Home.3.Title)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.3.Path))">SetProperty(Hazza.Home.3.Path,"$INFO[Skin.String(Hazza.Home.3.Path)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.4.Path))">SetProperty(Hazza.Home.4.Title,"$INFO[Skin.String(Hazza.Home.4.Title)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.4.Path))">SetProperty(Hazza.Home.4.Path,"$INFO[Skin.String(Hazza.Home.4.Path)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.5.Path))">SetProperty(Hazza.Home.5.Title,"$INFO[Skin.String(Hazza.Home.5.Title)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.5.Path))">SetProperty(Hazza.Home.5.Path,"$INFO[Skin.String(Hazza.Home.5.Path)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.6.Path))">SetProperty(Hazza.Home.6.Title,"$INFO[Skin.String(Hazza.Home.6.Title)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.6.Path))">SetProperty(Hazza.Home.6.Path,"$INFO[Skin.String(Hazza.Home.6.Path)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.7.Path))">SetProperty(Hazza.Home.7.Title,"$INFO[Skin.String(Hazza.Home.7.Title)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.7.Path))">SetProperty(Hazza.Home.7.Path,"$INFO[Skin.String(Hazza.Home.7.Path)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.8.Path))">SetProperty(Hazza.Home.8.Title,"$INFO[Skin.String(Hazza.Home.8.Title)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.8.Path))">SetProperty(Hazza.Home.8.Path,"$INFO[Skin.String(Hazza.Home.8.Path)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.9.Path))">SetProperty(Hazza.Home.9.Title,"$INFO[Skin.String(Hazza.Home.9.Title)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.9.Path))">SetProperty(Hazza.Home.9.Path,"$INFO[Skin.String(Hazza.Home.9.Path)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.10.Path))">SetProperty(Hazza.Home.10.Title,"$INFO[Skin.String(Hazza.Home.10.Title)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.10.Path))">SetProperty(Hazza.Home.10.Path,"$INFO[Skin.String(Hazza.Home.10.Path)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.11.Path))">SetProperty(Hazza.Home.11.Title,"$INFO[Skin.String(Hazza.Home.11.Title)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.11.Path))">SetProperty(Hazza.Home.11.Path,"$INFO[Skin.String(Hazza.Home.11.Path)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.12.Path))">SetProperty(Hazza.Home.12.Title,"$INFO[Skin.String(Hazza.Home.12.Title)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Home.12.Path))">SetProperty(Hazza.Home.12.Path,"$INFO[Skin.String(Hazza.Home.12.Path)]",home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Page.movies))">SetProperty(Hazza.Page.movies,$INFO[Skin.String(Hazza.Page.movies)],home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + String.IsEmpty(Skin.String(Hazza.Page.movies))">SetProperty(Hazza.Page.movies,1,home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Page.tv))">SetProperty(Hazza.Page.tv,$INFO[Skin.String(Hazza.Page.tv)],home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + String.IsEmpty(Skin.String(Hazza.Page.tv))">SetProperty(Hazza.Page.tv,1,home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Page.rated_movies))">SetProperty(Hazza.Page.rated_movies,$INFO[Skin.String(Hazza.Page.rated_movies)],home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + String.IsEmpty(Skin.String(Hazza.Page.rated_movies))">SetProperty(Hazza.Page.rated_movies,1,home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + !String.IsEmpty(Skin.String(Hazza.Page.rated_tv))">SetProperty(Hazza.Page.rated_tv,$INFO[Skin.String(Hazza.Page.rated_tv)],home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Visit)) + String.IsEmpty(Skin.String(Hazza.Page.rated_tv))">SetProperty(Hazza.Page.rated_tv,1,home)</onload>
+	<onload>SetProperty(Hazza.Visit,1,home)</onload>
+	<controls>
+		<control type="image">
+			<include>FullScreenDimensions</include>
+			<texture colordiffuse="bg">hazza/white.png</texture>
+		</control>
+		<include>HazzaTab_home</include>
+		<include>HazzaTab_movies</include>
+		<include>HazzaTab_tv</include>
+		<include>HazzaTab_favourites</include>
+		<include>HazzaTab_years</include>
+		<include>HazzaTab_search</include>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>150</height>
+			<texture>hazza/scrim_top.png</texture>
+		</control>
+		<control type="group" id="9000">
+			<top>32</top>
+			<height>66</height>
+			<defaultcontrol>9001</defaultcontrol>
+			<control type="image">
+				<left>80</left>
+				<top>8</top>
+				<width>40</width>
+				<height>48</height>
+				<aspectratio>keep</aspectratio>
+				<texture>hazza/logo.png</texture>
+			</control>
+			<include content="HazzaNavTab">
+				<param name="id" value="9001" />
+				<param name="tab" value="home" />
+				<param name="first" value="1" />
+				<param name="label" value="Home" />
+				<param name="left" value="160" />
+				<param name="width" value="130" />
+				<param name="prev" value="9008" />
+				<param name="next" value="9002" />
+			</include>
+			<include content="HazzaNavTab">
+				<param name="id" value="9002" />
+				<param name="tab" value="movies" />
+				<param name="first" value="1" />
+				<param name="label" value="Movies" />
+				<param name="left" value="298" />
+				<param name="width" value="146" />
+				<param name="prev" value="9001" />
+				<param name="next" value="9003" />
+			</include>
+			<include content="HazzaNavTab">
+				<param name="id" value="9003" />
+				<param name="tab" value="tv" />
+				<param name="first" value="1" />
+				<param name="label" value="TV" />
+				<param name="left" value="452" />
+				<param name="width" value="90" />
+				<param name="prev" value="9002" />
+				<param name="next" value="9004" />
+			</include>
+			<include content="HazzaNavTab">
+				<param name="id" value="9004" />
+				<param name="tab" value="favourites" />
+				<param name="first" value="$VAR[HazzaFirstFav]" />
+				<param name="label" value="Favourites" />
+				<param name="left" value="550" />
+				<param name="width" value="196" />
+				<param name="prev" value="9003" />
+				<param name="next" value="9005" />
+			</include>
+			<include content="HazzaNavTab">
+				<param name="id" value="9005" />
+				<param name="tab" value="years" />
+				<param name="first" value="1" />
+				<param name="label" value="Years" />
+				<param name="left" value="754" />
+				<param name="width" value="126" />
+				<param name="prev" value="9004" />
+				<param name="next" value="9006" />
+			</include>
+			<include content="HazzaNavIcon">
+				<param name="id" value="9006" />
+				<param name="left" value="1624" />
+				<param name="icon" value="icons/search.png" />
+				<param name="border" value="14" />
+				<param name="prev" value="9005" />
+				<param name="next" value="9007" />
+				<onclick>SetProperty(Hazza.Tab,search,home)</onclick>
+				<onclick>SetProperty(Hazza.Row.search,1,home)</onclick>
+				<onclick>Skin.SetString(Hazza.Search)</onclick>
+				<onclick>ClearProperty(Hazza.More.5601,home)</onclick>
+				<onclick>ClearProperty(Hazza.More.5602,home)</onclick>
+				<onclick>ClearProperty(Hazza.MoreRow,home)</onclick>
+			</include>
+			<include content="HazzaNavIcon">
+				<param name="id" value="9007" />
+				<param name="left" value="1700" />
+				<param name="icon" value="icons/sidemenu/addons.png" />
+				<param name="border" value="0" />
+				<param name="prev" value="9006" />
+				<param name="next" value="9008" />
+				<onclick>ActivateWindow(videos,addons://sources/video/,return)</onclick>
+			</include>
+			<include content="HazzaNavIcon">
+				<param name="id" value="9008" />
+				<param name="left" value="1776" />
+				<param name="icon" value="icons/settings.png" />
+				<param name="border" value="14" />
+				<param name="prev" value="9007" />
+				<param name="next" value="9001" />
+				<onclick>ActivateWindow(settings)</onclick>
+			</include>
+			<control type="image">
+				<left>1624</left>
+				<top>62</top>
+				<width>64</width>
+				<height>4</height>
+				<texture colordiffuse="accent">hazza/white.png</texture>
+				<visible>String.IsEqual(Window(home).Property(Hazza.Tab),search)</visible>
+			</control>
+		</control>
+	</controls>
+</window>

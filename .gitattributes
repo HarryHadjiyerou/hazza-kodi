@@ -1,0 +1,2 @@
+# Keep every byte as built: Kodi checks the files in docs/ against their hashes
+* -text

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addons>
+<addon id="repository.hazza" version="1.0.0" name="Hazza Repository" provider-name="Harry">
+	<extension point="xbmc.addon.repository" name="Hazza Repository">
+		<dir>
+			<info compressed="false">https://harryhadjiyerou.github.io/hazza-kodi/addons.xml</info>
+			<checksum verify="sha256">https://harryhadjiyerou.github.io/hazza-kodi/addons.xml.sha256</checksum>
+			<datadir zip="true">https://harryhadjiyerou.github.io/hazza-kodi/</datadir>
+			<hashes>sha256</hashes>
+		</dir>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<license>GPL-2.0-or-later</license>
+		<summary lang="en_GB">Installs and updates the Hazza skin</summary>
+		<description lang="en_GB">Install this once. Kodi then gets the Hazza skin, its helper and their updates from here.</description>
+		<assets>
+			<icon>icon.png</icon>
+		</assets>
+	</extension>
+</addon>
+<addon id="script.hazza.helper" version="0.4.0" name="Hazza Helper" provider-name="Harry">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1"/>
+		<import addon="plugin.video.themoviedb.helper" version="5.4.16"/>
+	</requires>
+	<extension point="xbmc.service" library="service.py" start="login"/>
+	<extension point="xbmc.python.script" library="default.py"/>
+	<extension point="xbmc.python.pluginsource" library="plugin.py">
+		<provides>video</provides>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<license>GPL-2.0-or-later</license>
+		<summary lang="en_GB">Small helper for the Hazza skin</summary>
+		<description lang="en_GB">Plays films and episodes through Red Light, opens its source list when you hold OK, keeps Favourites up to date, suggests titles based on them and picks fresh rows for Home. Nothing keeps running in the background.</description>
+		<assets>
+			<icon>icon.png</icon>
+		</assets>
+	</extension>
+</addon>
+<addon id="skin.hazza" version="0.4.0" name="Hazza" provider-name="Harry">
+	<requires>
+		<import addon="xbmc.gui" version="5.17.0"/>
+		<import addon="script.hazza.helper" version="0.4.0"/>
+		<import addon="plugin.video.themoviedb.helper" version="5.4.16"/>
+		<import addon="plugin.video.youtube" version="7.0.0"/>
+	</requires>
+	<extension point="xbmc.gui.skin" debugging="false">
+		<res width="1920" height="1200" aspect="16:10" default="false" folder="xml" />
+		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
+		<summary lang="en_GB">A fast, row-based skin for films and TV</summary>
+		<description lang="en_GB">Hazza puts films and TV first: Home, Movies, TV, Favourites, Years and Search in one simple layout. Based on Estuary by phil65 and Ichabod Fletchman (Team Kodi).</description>
+		<disclaimer lang="en_GB">Hazza hosts no content. Film and TV information comes from TMDb through the TMDb Helper add-on.</disclaimer>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.png</fanart>
+		</assets>
+	</extension>
+</addon>
+</addons>

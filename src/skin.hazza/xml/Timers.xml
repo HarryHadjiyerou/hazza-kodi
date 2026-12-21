@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<timers>
+    <timer>
+        <name>hazza_more</name>
+        <description>Loads the next 20 titles when you are within five titles of the end of a Home row. Not a clock: it fires once and stops. Only one row is long at a time, so the row that was long before goes back to 20. A row that has no more to give never reaches the next mark, and 10 pages is the most.</description>
+        <start>Window.IsActive(home) + String.IsEqual(System.CurrentControlID,Window(home).Property(Hazza.List)) + [[!String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,15)] | [String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),2) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,35)] | [String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),3) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,55)] | [String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),4) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,75)] | [String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),5) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,95)] | [String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),6) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,115)] | [String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),7) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,135)] | [String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),8) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,155)] | [String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),9) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,175)]]</start>
+        <stop>true</stop>
+        <onstart condition="!String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List))">ClearProperty(Hazza.More.$INFO[Window(home).Property(Hazza.MoreRow)],home)</onstart>
+        <onstart condition="!String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List))">SetProperty(Hazza.More.$INFO[Window(home).Property(Hazza.List)],2,home)</onstart>
+        <onstart condition="!String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List))">SetProperty(Hazza.MorePages,2,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),2) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,35)">SetProperty(Hazza.More.$INFO[Window(home).Property(Hazza.List)],3,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),2) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,35)">SetProperty(Hazza.MorePages,3,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),3) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,55)">SetProperty(Hazza.More.$INFO[Window(home).Property(Hazza.List)],4,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),3) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,55)">SetProperty(Hazza.MorePages,4,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),4) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,75)">SetProperty(Hazza.More.$INFO[Window(home).Property(Hazza.List)],5,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),4) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,75)">SetProperty(Hazza.MorePages,5,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),5) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,95)">SetProperty(Hazza.More.$INFO[Window(home).Property(Hazza.List)],6,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),5) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,95)">SetProperty(Hazza.MorePages,6,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),6) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,115)">SetProperty(Hazza.More.$INFO[Window(home).Property(Hazza.List)],7,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),6) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,115)">SetProperty(Hazza.MorePages,7,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),7) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,135)">SetProperty(Hazza.More.$INFO[Window(home).Property(Hazza.List)],8,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),7) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,135)">SetProperty(Hazza.MorePages,8,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),8) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,155)">SetProperty(Hazza.More.$INFO[Window(home).Property(Hazza.List)],9,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),8) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,155)">SetProperty(Hazza.MorePages,9,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),9) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,175)">SetProperty(Hazza.More.$INFO[Window(home).Property(Hazza.List)],10,home)</onstart>
+        <onstart condition="String.IsEqual(Window(home).Property(Hazza.MoreRow),Window(home).Property(Hazza.List)) + String.IsEqual(Window(home).Property(Hazza.MorePages),9) + Integer.IsGreaterOrEqual(ListItem.CurrentItem,175)">SetProperty(Hazza.MorePages,10,home)</onstart>
+        <onstart>SetProperty(Hazza.MoreRow,$INFO[Window(home).Property(Hazza.List)],home)</onstart>
+    </timer>
+    <timer>
+        <name>hazza_more_like</name>
+        <description>The same for "More like this" on the title page, once: TMDb rarely has more than 40</description>
+        <start>Window.IsActive(movieinformation) + Control.HasFocus(5901) + String.IsEmpty(Window(home).Property(Hazza.MoreLike)) + Integer.IsGreaterOrEqual(Container(5901).NumItems,15) + Integer.IsGreaterOrEqual(Container(5901).CurrentItem,15)</start>
+        <stop>true</stop>
+        <onstart>SetProperty(Hazza.MoreLike,2,home)</onstart>
+    </timer>
+    <timer>
+        <name>autoclosevideoosd</name>
+        <description>Hides the player controls after 4 seconds without a key press, unless paused</description>
+        <start reset="true">Window.IsActive(videoosd) + Player.Playing + !String.IsEqual(window(home).Property(settingslist_content),osd) + !Window.IsActive(osdsubtitlesettings) + !Window.IsActive(osdaudiosettings) + !Window.IsActive(osdvideosettings) + !Window.IsActive(OSDCMSSettings)</start>
+        <reset>Window.IsActive(videoosd) + !System.IdleTime(1) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd), 1) | String.IsEqual(window(home).Property(settingslist_content),osd) | Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings) | Window.IsActive(OSDCMSSettings)</reset>
+        <stop>!Window.IsActive(videoosd) | Player.Paused | String.IsEmpty(Skin.String(OSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd), 4) | !String.IsEmpty(Skin.String(OSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd),Skin.Numeric(OSDAutoCloseTime))</stop>
+        <onstop condition="!Player.Paused">Dialog.Close(videoosd)</onstop>
+    </timer>
+    <timer>
+        <name>1109_topbaroverlay</name>
+        <description>A timer that is activated when the topbaroverlay is loaded and stops automatically after 5 seconds (or playback is resumed)</description>
+        <start reset="true">[Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(playerprocessinfo)] | [Window.IsActive(1109) + [Player.Seeking | Player.Forwarding | Player.Rewinding | Player.HasPerformedSeek(1)]]</start>
+        <reset>Player.Seeking | Player.Forwarding | Player.Rewinding | Player.HasPerformedSeek(1)</reset>
+        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(1109_topbaroverlay),5) | Player.Playing</stop>
+    </timer>
+</timers>

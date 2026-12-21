@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hazza settings: Settings › Interface › Skin › Configure skin -->
+<window>
+	<defaultcontrol always="true">700</defaultcontrol>
+	<backgroundcolor>bg</backgroundcolor>
+	<controls>
+		<control type="image">
+			<include>FullScreenDimensions</include>
+			<texture colordiffuse="bg">hazza/white.png</texture>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>150</top>
+			<width>1200</width>
+			<height>80</height>
+			<font>hazza_hero</font>
+			<label>Hazza settings</label>
+		</control>
+		<control type="grouplist" id="700">
+			<left>80</left>
+			<top>280</top>
+			<width>1100</width>
+			<height>740</height>
+			<itemgap>8</itemgap>
+			<onup>700</onup>
+			<ondown>700</ondown>
+			<control type="radiobutton" id="701">
+				<include>HazzaSettingButton</include>
+				<label>Performance: Auto (Lite on Fire TV, Standard on Windows)</label>
+				<onclick>Skin.Reset(Hazza.Profile)</onclick>
+				<onclick condition="System.Platform.Android">SetProperty(Hazza.Profile,lite,home)</onclick>
+				<onclick condition="!System.Platform.Android">SetProperty(Hazza.Profile,standard,home)</onclick>
+				<selected>String.IsEmpty(Skin.String(Hazza.Profile))</selected>
+			</control>
+			<control type="radiobutton" id="702">
+				<include>HazzaSettingButton</include>
+				<label>Performance: Lite (loads fewer rows ahead)</label>
+				<onclick>Skin.SetString(Hazza.Profile,lite)</onclick>
+				<onclick>SetProperty(Hazza.Profile,lite,home)</onclick>
+				<selected>String.IsEqual(Skin.String(Hazza.Profile),lite)</selected>
+			</control>
+			<control type="radiobutton" id="703">
+				<include>HazzaSettingButton</include>
+				<label>Performance: Standard</label>
+				<onclick>Skin.SetString(Hazza.Profile,standard)</onclick>
+				<onclick>SetProperty(Hazza.Profile,standard,home)</onclick>
+				<selected>String.IsEqual(Skin.String(Hazza.Profile),standard)</selected>
+			</control>
+			<control type="button" id="704">
+				<include>HazzaSettingButton</include>
+				<label>Largest film to autoplay: $VAR[HazzaLimit_movie]</label>
+				<onclick>RunPlugin(plugin://plugin.video.redlight/?mode=settings_manager.set_numeric&amp;setting_id=autoplay.movie_size_max)</onclick>
+				<visible>System.AddonIsEnabled(plugin.video.redlight)</visible>
+			</control>
+			<control type="button" id="705">
+				<include>HazzaSettingButton</include>
+				<label>Largest TV episode to autoplay: $VAR[HazzaLimit_episode]</label>
+				<onclick>RunPlugin(plugin://plugin.video.redlight/?mode=settings_manager.set_numeric&amp;setting_id=autoplay.episode_size_max)</onclick>
+				<visible>System.AddonIsEnabled(plugin.video.redlight)</visible>
+			</control>
+			<control type="button" id="706">
+				<include>HazzaSettingButton</include>
+				<label>Rows on Home, Movies and TV: $VAR[HazzaRowCount]</label>
+				<onclick condition="String.IsEqual(Skin.String(Hazza.Rows),8)">Skin.SetString(Hazza.Rows,10)</onclick>
+				<onclick condition="String.IsEqual(Skin.String(Hazza.Rows),10)">Skin.SetString(Hazza.Rows,12)</onclick>
+				<onclick condition="!String.IsEqual(Skin.String(Hazza.Rows),8) + !String.IsEqual(Skin.String(Hazza.Rows),10)">Skin.SetString(Hazza.Rows,8)</onclick>
+				<onclick>SetProperty(Hazza.Row.home,1,home)</onclick>
+				<onclick>SetProperty(Hazza.Row.movies,1,home)</onclick>
+				<onclick>SetProperty(Hazza.Row.tv,1,home)</onclick>
+			</control>
+			<control type="button" id="707">
+				<include>HazzaSettingButton</include>
+				<label>Put new rows on Home now</label>
+				<onclick>RunScript(script.hazza.helper,reroll)</onclick>
+			</control>
+		</control>
+		<control type="textbox">
+			<left>1240</left>
+			<top>290</top>
+			<width>600</width>
+			<height>700</height>
+			<font>hazza_meta</font>
+			<textcolor>text_secondary</textcolor>
+			<label>Size limits are Red Light's own settings, in MB: 15000 is 15 GB, 0 is no limit.[CR][CR]Home picks different rows each time Kodi starts.[CR][CR]Hazza version: $INFO[System.AddonVersion(skin.hazza)][CR]Active profile: $INFO[Window(home).Property(Hazza.Profile)][CR]Hazza Helper: $VAR[HazzaHelperStatus][CR]TMDb Helper: $VAR[HazzaTmdbStatus][CR]Red Light: $VAR[HazzaRedlightStatus]</label>
+		</control>
+		<include content="TopBar">
+			<param name="breadcrumbs_label" value="" />
+		</include>
+	</controls>
+</window>

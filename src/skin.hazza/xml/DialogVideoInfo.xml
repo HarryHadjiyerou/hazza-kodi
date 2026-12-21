@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Title page. 5010 plays through Red Light (hold it to choose a source). Kodi itself drives 8 (play, for anything Red Light can't play) and 11 (trailer). -->
+<window>
+	<defaultcontrol always="true">5000</defaultcontrol>
+	<onload>SetProperty(Hazza.Season,1,home)</onload>
+	<onload>ClearProperty(Hazza.InfoMore,home)</onload>
+	<onload>ClearProperty(Hazza.MoreSeen,home)</onload>
+	<onload>ClearProperty(Hazza.MoreLike,home)</onload>
+	<onload>SetProperty(Hazza.This,;$INFO[ListItem.DBType]:$INFO[ListItem.UniqueID(tmdb)];,home)</onload>
+	<onunload>ClearProperty(Hazza.InfoMore,home)</onunload>
+	<onunload>SetProperty(Hazza.Trailer,"$INFO[ListItem.Trailer]",home)</onunload>
+	<controls>
+		<control type="group">
+			<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+			<control type="image">
+				<include>FullScreenDimensions</include>
+				<texture colordiffuse="bg">hazza/white.png</texture>
+			</control>
+			<control type="image">
+				<left>640</left>
+				<top>0</top>
+				<width>1280</width>
+				<height>720</height>
+				<aspectratio aligny="top">scale</aspectratio>
+				<fadetime>200</fadetime>
+				<texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+			</control>
+			<control type="image">
+				<left>640</left>
+				<top>0</top>
+				<width>800</width>
+				<height>722</height>
+				<texture>hazza/scrim_left.png</texture>
+			</control>
+			<control type="image">
+				<left>640</left>
+				<top>260</top>
+				<width>1280</width>
+				<height>462</height>
+				<texture>hazza/scrim_bottom.png</texture>
+			</control>
+			<control type="image">
+				<left>80</left>
+				<top>120</top>
+				<width>620</width>
+				<height>150</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>120</top>
+				<width>1100</width>
+				<height>150</height>
+				<aligny>bottom</aligny>
+				<font>hazza_hero</font>
+				<label>$INFO[ListItem.Title]</label>
+				<visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>290</top>
+				<width>1200</width>
+				<height>32</height>
+				<font>hazza_meta</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$VAR[HazzaEpisodeOf]$INFO[ListItem.Year]$INFO[ListItem.Rating,   •   ]$INFO[ListItem.Duration(mins),   •   , min]$INFO[ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[ListItem.Mpaa,   •   ]$INFO[ListItem.Genre,   •   ]</label>
+			</control>
+			<control type="textbox">
+				<left>80</left>
+				<top>332</top>
+				<width>960</width>
+				<height>131</height>
+				<font>hazza_body</font>
+				<textcolor>text_primary</textcolor>
+				<label>$INFO[ListItem.Plot]</label>
+				<autoscroll delay="6000" time="3000" repeat="8000">!System.Platform.Android</autoscroll>
+			</control>
+
+			<control type="grouplist" id="5000">
+				<defaultcontrol always="true">5010</defaultcontrol>
+				<left>80</left>
+				<top>488</top>
+				<width>1760</width>
+				<height>54</height>
+				<orientation>horizontal</orientation>
+				<itemgap>14</itemgap>
+				<onup>9100</onup>
+				<onleft>noop</onleft>
+				<onright>noop</onright>
+				<include content="HazzaTitleButton">
+					<param name="id" value="5010" />
+					<param name="label" value="$VAR[HazzaPlayLabel]" />
+					<param name="when" value="System.AddonIsEnabled(plugin.video.redlight) + !String.IsEmpty(ListItem.UniqueID(tmdb)) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)]" />
+					<onclick>RunScript(script.hazza.helper,play)</onclick>
+				</include>
+				<include content="HazzaTitleButton">
+					<param name="id" value="8" />
+					<param name="label" value="$VAR[HazzaPlayLabel]" />
+					<param name="when" value="!String.IsEqual(ListItem.DBType,tvshow) + !String.IsEqual(ListItem.DBType,season) + ![System.AddonIsEnabled(plugin.video.redlight) + !String.IsEmpty(ListItem.UniqueID(tmdb)) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)]]" />
+				</include>
+				<include content="HazzaTitleButton">
+					<param name="id" value="11" />
+					<param name="label" value="Play trailer" />
+					<param name="when" value="!String.IsEmpty(ListItem.Trailer)" />
+				</include>
+				<include>HazzaFavouriteButton</include>
+				<include content="HazzaTitleButton">
+					<param name="id" value="464" />
+					<param name="label" value="Select source" />
+					<param name="when" value="System.AddonIsEnabled(plugin.video.redlight) + !String.IsEmpty(ListItem.UniqueID(tmdb)) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)]" />
+					<onclick>RunScript(script.hazza.helper,sources)</onclick>
+				</include>
+				<include content="HazzaTitleButton">
+					<param name="id" value="463" />
+					<param name="label" value="$VAR[HazzaMoreLabel]" />
+					<param name="when" value="String.IsEqual(ListItem.DBType,tvshow)" />
+					<onclick condition="String.IsEmpty(Window(home).Property(Hazza.InfoMore))">SetProperty(Hazza.InfoMore,1,home)</onclick>
+					<onclick condition="!String.IsEmpty(Window(home).Property(Hazza.InfoMore))">ClearProperty(Hazza.InfoMore,home)</onclick>
+				</include>
+			</control>
+
+			<!-- TV: seasons, then that season's episodes -->
+			<control type="group">
+				<visible>String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(Window(home).Property(Hazza.InfoMore))</visible>
+				<control type="list" id="5801">
+					<left>76</left>
+					<top>580</top>
+					<width>1764</width>
+					<height>56</height>
+					<orientation>horizontal</orientation>
+					<scrolltime>200</scrolltime>
+					<onup>5000</onup>
+					<ondown>5802</ondown>
+					<onleft>noop</onleft>
+					<onright>noop</onright>
+					<onclick condition="Integer.IsGreaterOrEqual(ListItem.Season,0) + !String.IsEmpty(ListItem.Season)">SetProperty(Hazza.Season,$INFO[ListItem.Season],home)</onclick>
+					<itemlayout width="176" height="56">
+						<include content="HazzaChip">
+							<param name="width" value="164" />
+							<param name="colour" value="bg_raised" />
+							<param name="text" value="text_secondary" />
+							<param name="active" value="String.IsEqual(ListItem.Season,Window(home).Property(Hazza.Season))" />
+						</include>
+					</itemlayout>
+					<focusedlayout width="176" height="56">
+						<control type="group">
+							<visible>!Control.HasFocus(5801)</visible>
+							<include content="HazzaChip">
+								<param name="width" value="164" />
+								<param name="colour" value="bg_raised" />
+								<param name="text" value="text_secondary" />
+								<param name="active" value="String.IsEqual(ListItem.Season,Window(home).Property(Hazza.Season))" />
+							</include>
+						</control>
+						<control type="group">
+							<visible>Control.HasFocus(5801)</visible>
+							<include content="HazzaChip">
+								<param name="width" value="164" />
+								<param name="colour" value="text_primary" />
+								<param name="text" value="bg" />
+								<param name="active" value="String.IsEqual(ListItem.Season,Window(home).Property(Hazza.Season))" />
+							</include>
+						</control>
+					</focusedlayout>
+					<content>$VAR[HazzaSeasonsPath]</content>
+				</control>
+				<control type="list" id="5802">
+					<left>56</left>
+					<top>646</top>
+					<width>1864</width>
+					<height>434</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">200</scrolltime>
+					<onup>5801</onup>
+					<ondown>noop</ondown>
+					<onleft>noop</onleft>
+					<onright>noop</onright>
+					<onclick>RunScript(script.hazza.helper,play,5802)</onclick>
+					<itemlayout width="400" height="434">
+						<include>HazzaCard_episode</include>
+					</itemlayout>
+					<focusedlayout width="400" height="434">
+						<include>HazzaCard_episode</include>
+						<control type="image">
+							<left>21</left>
+							<top>17</top>
+							<width>382</width>
+							<height>218</height>
+							<texture border="4" infill="false" colordiffuse="focus_ring">hazza/ring.png</texture>
+							<visible>Control.HasFocus(5802)</visible>
+						</control>
+					</focusedlayout>
+					<content>$VAR[HazzaEpisodesPath]</content>
+				</control>
+				<include content="HazzaArrow">
+					<param name="id" value="58021" />
+					<param name="list" value="5802" />
+					<param name="left" value="8" />
+					<param name="top" value="666" />
+					<param name="height" value="212" />
+					<param name="angle" value="180" />
+					<param name="move" value="-3" />
+					<param name="when" value="Container(5802).HasPrevious" />
+				</include>
+				<include content="HazzaArrow">
+					<param name="id" value="58022" />
+					<param name="list" value="5802" />
+					<param name="left" value="1856" />
+					<param name="top" value="666" />
+					<param name="height" value="212" />
+					<param name="angle" value="0" />
+					<param name="move" value="3" />
+					<param name="when" value="Container(5802).HasNext" />
+				</include>
+			</control>
+
+			<!-- Films, and TV when asked for: more like this -->
+			<control type="group">
+				<visible>String.IsEqual(ListItem.DBType,movie) | !String.IsEmpty(Window(home).Property(Hazza.InfoMore))</visible>
+				<control type="group">
+					<!-- Slightly faded until you move down to it -->
+					<animation effect="fade" start="100" end="55" time="200" condition="![Control.HasFocus(5901) | Control.HasFocus(59011) | Control.HasFocus(59012)]">Conditional</animation>
+					<control type="label">
+						<left>80</left>
+						<top>586</top>
+						<width>1000</width>
+						<height>40</height>
+						<font>hazza_header</font>
+						<label>More like this</label>
+						<visible>Integer.IsGreater(Container(5901).NumItems,0) | Container(5901).IsUpdating</visible>
+					</control>
+					<control type="list" id="5901">
+						<left>56</left>
+						<top>616</top>
+						<width>1864</width>
+						<height>370</height>
+						<orientation>horizontal</orientation>
+						<scrolltime tween="cubic" easing="out">200</scrolltime>
+						<onup>5000</onup>
+						<ondown>noop</ondown>
+						<onleft>noop</onleft>
+						<onright>noop</onright>
+						<onfocus>SetProperty(Hazza.MoreSeen,1,home)</onfocus>
+						<onclick>RunScript(script.hazza.helper,open_title,5901)</onclick>
+						<itemlayout width="240" height="370">
+							<include>HazzaCard_poster</include>
+						</itemlayout>
+						<focusedlayout width="240" height="370">
+							<include>HazzaCard_poster</include>
+							<control type="image">
+								<left>21</left>
+								<top>17</top>
+								<width>226</width>
+								<height>336</height>
+								<texture border="4" infill="false" colordiffuse="focus_ring">hazza/ring.png</texture>
+								<visible>Control.HasFocus(5901)</visible>
+							</control>
+						</focusedlayout>
+						<content limit="200">$VAR[HazzaMorePath]</content>
+					</control>
+				</control>
+				<include content="HazzaArrow">
+					<param name="id" value="59011" />
+					<param name="list" value="5901" />
+					<param name="left" value="8" />
+					<param name="top" value="636" />
+					<param name="height" value="330" />
+					<param name="angle" value="180" />
+					<param name="move" value="-3" />
+					<param name="when" value="Container(5901).HasPrevious" />
+				</include>
+				<include content="HazzaArrow">
+					<param name="id" value="59012" />
+					<param name="list" value="5901" />
+					<param name="left" value="1856" />
+					<param name="top" value="636" />
+					<param name="height" value="330" />
+					<param name="angle" value="0" />
+					<param name="move" value="3" />
+					<param name="when" value="Container(5901).HasNext" />
+				</include>
+			</control>
+
+			<!-- A mouse has no Back key -->
+			<control type="group">
+				<visible>$EXP[HazzaMouse]</visible>
+				<control type="button" id="9100">
+					<left>80</left>
+					<top>32</top>
+					<width>150</width>
+					<height>56</height>
+					<font>hazza_meta</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<label>‹  Back</label>
+					<textcolor>text_primary</textcolor>
+					<focusedcolor>bg</focusedcolor>
+					<texturefocus colordiffuse="text_primary">hazza/white.png</texturefocus>
+					<texturenofocus colordiffuse="99181818">hazza/white.png</texturenofocus>
+					<onclick>Dialog.Close(movieinformation)</onclick>
+					<onup>noop</onup>
+					<ondown>5000</ondown>
+					<onleft>noop</onleft>
+					<onright>noop</onright>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>
