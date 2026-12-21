@@ -77,11 +77,14 @@ def main():
     digest(listing)
     first = shutil.copy(zips["repository.hazza"], OUT)
     name = Path(first).name
-    # Kodi's file manager reads the links on this page as files
+    # Kodi's file manager reads the links on this page as files. It also remembers the list and treats
+    # any file missing from it as not there, so the repository's index files must be listed too.
+    # Without them, opening the repository after browsing here says "Could not connect to repository".
+    links = "<br>\n".join(f'<a href="{n}">{n}</a>' for n in (name, "addons.xml", "addons.xml.sha256"))
     (OUT / "index.html").write_text(
         '<!DOCTYPE html>\n<html lang="en-GB">\n<head><meta charset="utf-8"><title>Hazza for Kodi</title></head>\n<body>\n'
         f'<h1>Hazza for Kodi</h1>\n<p>In Kodi, add this page\'s address as a source, then install this zip:</p>\n'
-        f'<a href="{name}">{name}</a>\n</body>\n</html>\n', encoding="utf-8", newline="\n")
+        f'{links}\n</body>\n</html>\n', encoding="utf-8", newline="\n")
     (OUT / ".nojekyll").touch()
 
 
