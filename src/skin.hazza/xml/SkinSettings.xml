@@ -65,8 +65,8 @@
 				<onclick condition="String.IsEqual(Skin.String(Hazza.Rows),10)">Skin.SetString(Hazza.Rows,12)</onclick>
 				<onclick condition="!String.IsEqual(Skin.String(Hazza.Rows),8) + !String.IsEqual(Skin.String(Hazza.Rows),10)">Skin.SetString(Hazza.Rows,8)</onclick>
 				<onclick>SetProperty(Hazza.Row.home,1,home)</onclick>
-				<onclick>SetProperty(Hazza.Row.movies,1,home)</onclick>
-				<onclick>SetProperty(Hazza.Row.tv,1,home)</onclick>
+				<onclick condition="!String.IsEmpty(Window(home).Property(Hazza.Row.movies))">SetProperty(Hazza.Row.movies,1,home)</onclick>
+				<onclick condition="!String.IsEmpty(Window(home).Property(Hazza.Row.tv))">SetProperty(Hazza.Row.tv,1,home)</onclick>
 			</control>
 			<control type="button" id="707">
 				<include>HazzaSettingButton</include>

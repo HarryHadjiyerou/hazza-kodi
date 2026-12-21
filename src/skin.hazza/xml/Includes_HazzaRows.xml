@@ -6,195 +6,422 @@
 		<value>Trending Films</value>
 	</variable>
 	<variable name="HazzaPath_5101">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),2) + !String.IsEmpty(Skin.String(Hazza.Continue))">plugin://plugin.video.redlight/?mode=build_continue_watching</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),2)">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5101)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),2)] | Integer.IsGreater(Container(5101).NumItems,0)] + !String.IsEmpty(Skin.String(Hazza.Continue))">plugin://plugin.video.redlight/?mode=build_continue_watching</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),2)] | Integer.IsGreater(Container(5101).NumItems,0)]">plugin://script.hazza.helper/row/?info=trending_week&amp;tmdb_type=movie&amp;length=$INFO[Window(home).Property(Hazza.More.5101)]</value>
 	</variable>
 	<variable name="HazzaPath_5102">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),3)">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5102)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),3)] | Integer.IsGreater(Container(5102).NumItems,0)]">plugin://script.hazza.helper/row/?info=trending_week&amp;tmdb_type=tv&amp;length=$INFO[Window(home).Property(Hazza.More.5102)]</value>
 	</variable>
 	<variable name="HazzaLabel_5103">
 		<value condition="!String.IsEmpty(Window(home).Property(Hazza.Home.3.Path))">$INFO[Window(home).Property(Hazza.Home.3.Title)]</value>
 		<value>Critically Acclaimed</value>
 	</variable>
 	<variable name="HazzaPath_5103">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),1)]] + !String.IsEmpty(Window(home).Property(Hazza.Home.3.Path))">$INFO[Window(home).Property(Hazza.Home.3.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5103)]</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),1)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;vote_average.gte=7.5&amp;vote_count.gte=2000&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5103)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),1)]]] | Integer.IsGreater(Container(5103).NumItems,0)] + !String.IsEmpty(Window(home).Property(Hazza.Home.3.Path))">$INFO[Window(home).Property(Hazza.Home.3.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5103)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),1)]]] | Integer.IsGreater(Container(5103).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;vote_average.gte=7.5&amp;vote_count.gte=2000&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5103)]</value>
 	</variable>
 	<variable name="HazzaLabel_5104">
 		<value condition="!String.IsEmpty(Window(home).Property(Hazza.Home.4.Path))">$INFO[Window(home).Property(Hazza.Home.4.Title)]</value>
 		<value>Popular TV</value>
 	</variable>
 	<variable name="HazzaPath_5104">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2)]] + !String.IsEmpty(Window(home).Property(Hazza.Home.4.Path))">$INFO[Window(home).Property(Hazza.Home.4.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5104)]</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;vote_average.gte=7&amp;vote_count.gte=500&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5104)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2)]]] | Integer.IsGreater(Container(5104).NumItems,0)] + !String.IsEmpty(Window(home).Property(Hazza.Home.4.Path))">$INFO[Window(home).Property(Hazza.Home.4.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5104)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2)]]] | Integer.IsGreater(Container(5104).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;vote_average.gte=7&amp;vote_count.gte=500&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5104)]</value>
 	</variable>
 	<variable name="HazzaLabel_5105">
 		<value condition="!String.IsEmpty(Window(home).Property(Hazza.Home.5.Path))">$INFO[Window(home).Property(Hazza.Home.5.Title)]</value>
 		<value>Hidden Gems</value>
 	</variable>
 	<variable name="HazzaPath_5105">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3)]] + !String.IsEmpty(Window(home).Property(Hazza.Home.5.Path))">$INFO[Window(home).Property(Hazza.Home.5.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5105)]</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;vote_average.gte=7&amp;vote_count.gte=200&amp;vote_count.lte=2000&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5105)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3)]]] | Integer.IsGreater(Container(5105).NumItems,0)] + !String.IsEmpty(Window(home).Property(Hazza.Home.5.Path))">$INFO[Window(home).Property(Hazza.Home.5.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5105)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3)]]] | Integer.IsGreater(Container(5105).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;vote_average.gte=7&amp;vote_count.gte=200&amp;vote_count.lte=2000&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5105)]</value>
 	</variable>
 	<variable name="HazzaLabel_5106">
 		<value condition="!String.IsEmpty(Window(home).Property(Hazza.Home.6.Path))">$INFO[Window(home).Property(Hazza.Home.6.Title)]</value>
 		<value>Action</value>
 	</variable>
 	<variable name="HazzaPath_5106">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4)]] + !String.IsEmpty(Window(home).Property(Hazza.Home.6.Path))">$INFO[Window(home).Property(Hazza.Home.6.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5106)]</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_genres=28&amp;with_id=True&amp;vote_count.gte=200&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5106)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4)]]] | Integer.IsGreater(Container(5106).NumItems,0)] + !String.IsEmpty(Window(home).Property(Hazza.Home.6.Path))">$INFO[Window(home).Property(Hazza.Home.6.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5106)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4)]]] | Integer.IsGreater(Container(5106).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;with_genres=28&amp;with_id=True&amp;vote_count.gte=200&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5106)]</value>
 	</variable>
 	<variable name="HazzaLabel_5107">
 		<value condition="!String.IsEmpty(Window(home).Property(Hazza.Home.7.Path))">$INFO[Window(home).Property(Hazza.Home.7.Title)]</value>
 		<value>Comedy TV</value>
 	</variable>
 	<variable name="HazzaPath_5107">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5)]] + !String.IsEmpty(Window(home).Property(Hazza.Home.7.Path))">$INFO[Window(home).Property(Hazza.Home.7.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5107)]</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_genres=35&amp;with_id=True&amp;vote_count.gte=200&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5107)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5)]]] | Integer.IsGreater(Container(5107).NumItems,0)] + !String.IsEmpty(Window(home).Property(Hazza.Home.7.Path))">$INFO[Window(home).Property(Hazza.Home.7.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5107)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5)]]] | Integer.IsGreater(Container(5107).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;with_genres=35&amp;with_id=True&amp;vote_count.gte=200&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5107)]</value>
 	</variable>
 	<variable name="HazzaLabel_5108">
 		<value condition="!String.IsEmpty(Window(home).Property(Hazza.Home.8.Path))">$INFO[Window(home).Property(Hazza.Home.8.Title)]</value>
 		<value>Best of the 1990s</value>
 	</variable>
 	<variable name="HazzaPath_5108">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6)]] + !String.IsEmpty(Window(home).Property(Hazza.Home.8.Path))">$INFO[Window(home).Property(Hazza.Home.8.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5108)]</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;primary_release_date.gte=1990-01-01&amp;primary_release_date.lte=1999-12-31&amp;vote_average.gte=7&amp;vote_count.gte=1000&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5108)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6)]]] | Integer.IsGreater(Container(5108).NumItems,0)] + !String.IsEmpty(Window(home).Property(Hazza.Home.8.Path))">$INFO[Window(home).Property(Hazza.Home.8.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5108)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6)]]] | Integer.IsGreater(Container(5108).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;primary_release_date.gte=1990-01-01&amp;primary_release_date.lte=1999-12-31&amp;vote_average.gte=7&amp;vote_count.gte=1000&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5108)]</value>
 	</variable>
 	<variable name="HazzaLabel_5109">
 		<value condition="!String.IsEmpty(Window(home).Property(Hazza.Home.9.Path))">$INFO[Window(home).Property(Hazza.Home.9.Title)]</value>
 		<value>Thrillers</value>
 	</variable>
 	<variable name="HazzaPath_5109">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7)]] + $EXP[HazzaRows10] + !String.IsEmpty(Window(home).Property(Hazza.Home.9.Path))">$INFO[Window(home).Property(Hazza.Home.9.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5109)]</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7)]] + $EXP[HazzaRows10]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_genres=53&amp;with_id=True&amp;vote_count.gte=200&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5109)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7)]] + $EXP[HazzaRows10]] | Integer.IsGreater(Container(5109).NumItems,0)] + !String.IsEmpty(Window(home).Property(Hazza.Home.9.Path))">$INFO[Window(home).Property(Hazza.Home.9.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5109)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7)]] + $EXP[HazzaRows10]] | Integer.IsGreater(Container(5109).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;with_genres=53&amp;with_id=True&amp;vote_count.gte=200&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5109)]</value>
 	</variable>
 	<variable name="HazzaLabel_5110">
 		<value condition="!String.IsEmpty(Window(home).Property(Hazza.Home.10.Path))">$INFO[Window(home).Property(Hazza.Home.10.Title)]</value>
 		<value>Crime TV</value>
 	</variable>
 	<variable name="HazzaPath_5110">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8)]] + $EXP[HazzaRows10] + !String.IsEmpty(Window(home).Property(Hazza.Home.10.Path))">$INFO[Window(home).Property(Hazza.Home.10.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5110)]</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8)]] + $EXP[HazzaRows10]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_genres=80&amp;with_id=True&amp;vote_count.gte=200&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5110)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8)]] + $EXP[HazzaRows10]] | Integer.IsGreater(Container(5110).NumItems,0)] + !String.IsEmpty(Window(home).Property(Hazza.Home.10.Path))">$INFO[Window(home).Property(Hazza.Home.10.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5110)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8)]] + $EXP[HazzaRows10]] | Integer.IsGreater(Container(5110).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;with_genres=80&amp;with_id=True&amp;vote_count.gte=200&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5110)]</value>
 	</variable>
 	<variable name="HazzaLabel_5111">
 		<value condition="!String.IsEmpty(Window(home).Property(Hazza.Home.11.Path))">$INFO[Window(home).Property(Hazza.Home.11.Title)]</value>
 		<value>Science Fiction</value>
 	</variable>
 	<variable name="HazzaPath_5111">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9)]] + $EXP[HazzaRows12] + !String.IsEmpty(Window(home).Property(Hazza.Home.11.Path))">$INFO[Window(home).Property(Hazza.Home.11.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5111)]</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9)]] + $EXP[HazzaRows12]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_genres=878&amp;with_id=True&amp;vote_count.gte=200&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5111)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9)]] + $EXP[HazzaRows12]] | Integer.IsGreater(Container(5111).NumItems,0)] + !String.IsEmpty(Window(home).Property(Hazza.Home.11.Path))">$INFO[Window(home).Property(Hazza.Home.11.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5111)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9)]] + $EXP[HazzaRows12]] | Integer.IsGreater(Container(5111).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;with_genres=878&amp;with_id=True&amp;vote_count.gte=200&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5111)]</value>
 	</variable>
 	<variable name="HazzaLabel_5112">
 		<value condition="!String.IsEmpty(Window(home).Property(Hazza.Home.12.Path))">$INFO[Window(home).Property(Hazza.Home.12.Title)]</value>
 		<value>Drama TV</value>
 	</variable>
 	<variable name="HazzaPath_5112">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10)]] + $EXP[HazzaRows12] + !String.IsEmpty(Window(home).Property(Hazza.Home.12.Path))">$INFO[Window(home).Property(Hazza.Home.12.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5112)]</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10)]] + $EXP[HazzaRows12]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_genres=18&amp;with_id=True&amp;vote_count.gte=200&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5112)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10)]] + $EXP[HazzaRows12]] | Integer.IsGreater(Container(5112).NumItems,0)] + !String.IsEmpty(Window(home).Property(Hazza.Home.12.Path))">$INFO[Window(home).Property(Hazza.Home.12.Path)]&amp;length=$INFO[Window(home).Property(Hazza.More.5112)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10)]] + $EXP[HazzaRows12]] | Integer.IsGreater(Container(5112).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;with_genres=18&amp;with_id=True&amp;vote_count.gte=200&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5112)]</value>
 	</variable>
 	<variable name="HazzaLabel_5201">
 		<value condition="!String.IsEmpty(Skin.String(Hazza.Films))">Continue Watching</value>
 		<value>Trending Films</value>
 	</variable>
 	<variable name="HazzaPath_5201">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),2) + !String.IsEmpty(Skin.String(Hazza.Films))">plugin://plugin.video.redlight/?mode=build_movie_list&amp;action=in_progress_movies</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),2)">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5201)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),2)] | Integer.IsGreater(Container(5201).NumItems,0)] + !String.IsEmpty(Skin.String(Hazza.Films))">plugin://plugin.video.redlight/?mode=build_movie_list&amp;action=in_progress_movies</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),2)] | Integer.IsGreater(Container(5201).NumItems,0)]">plugin://script.hazza.helper/row/?info=trending_week&amp;tmdb_type=movie&amp;length=$INFO[Window(home).Property(Hazza.More.5201)]</value>
 	</variable>
 	<variable name="HazzaPath_5202">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),3)">plugin://plugin.video.themoviedb.helper/?info=trending_day&amp;tmdb_type=movie&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5202)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),3)] | Integer.IsGreater(Container(5202).NumItems,0)]">plugin://script.hazza.helper/row/?info=trending_day&amp;tmdb_type=movie&amp;length=$INFO[Window(home).Property(Hazza.More.5202)]</value>
 	</variable>
 	<variable name="HazzaPath_5203">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),1)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;vote_average.gte=6.5&amp;vote_count.gte=500&amp;page=$INFO[Window(home).Property(Hazza.Page.rated_movies)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5203)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),1)]]] | Integer.IsGreater(Container(5203).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;vote_average.gte=6.5&amp;vote_count.gte=500&amp;page=$INFO[Window(home).Property(Hazza.Page.rated_movies)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5203)]</value>
 	</variable>
 	<variable name="HazzaPath_5204">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),2)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_genres=28&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5204)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),2)]]] | Integer.IsGreater(Container(5204).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;with_genres=28&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5204)]</value>
 	</variable>
 	<variable name="HazzaPath_5205">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),3)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_genres=35&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5205)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),3)]]] | Integer.IsGreater(Container(5205).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;with_genres=35&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5205)]</value>
 	</variable>
 	<variable name="HazzaPath_5206">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),4)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_genres=18&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5206)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),4)]]] | Integer.IsGreater(Container(5206).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;with_genres=18&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5206)]</value>
 	</variable>
 	<variable name="HazzaPath_5207">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),5)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_genres=53&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5207)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),5)]]] | Integer.IsGreater(Container(5207).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;with_genres=53&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5207)]</value>
 	</variable>
 	<variable name="HazzaPath_5208">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),6)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_genres=878&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5208)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),6)]]] | Integer.IsGreater(Container(5208).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;with_genres=878&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5208)]</value>
 	</variable>
 	<variable name="HazzaPath_5209">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),7)]] + $EXP[HazzaRows10]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_genres=27&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5209)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),7)]] + $EXP[HazzaRows10]] | Integer.IsGreater(Container(5209).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;with_genres=27&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5209)]</value>
 	</variable>
 	<variable name="HazzaPath_5210">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),8)]] + $EXP[HazzaRows10]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_genres=80&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5210)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),8)]] + $EXP[HazzaRows10]] | Integer.IsGreater(Container(5210).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;with_genres=80&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5210)]</value>
 	</variable>
 	<variable name="HazzaPath_5211">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),9)]] + $EXP[HazzaRows12]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_genres=16&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5211)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),9)]] + $EXP[HazzaRows12]] | Integer.IsGreater(Container(5211).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;with_genres=16&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5211)]</value>
 	</variable>
 	<variable name="HazzaPath_5212">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),10)]] + $EXP[HazzaRows12]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;with_genres=99&amp;with_id=True&amp;vote_count.gte=50&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5212)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),10)]] + $EXP[HazzaRows12]] | Integer.IsGreater(Container(5212).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;with_genres=99&amp;with_id=True&amp;vote_count.gte=50&amp;page=$INFO[Window(home).Property(Hazza.Page.movies)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5212)]</value>
 	</variable>
 	<variable name="HazzaLabel_5301">
 		<value condition="!String.IsEmpty(Skin.String(Hazza.NextUp))">Next Up</value>
 		<value>Trending TV</value>
 	</variable>
 	<variable name="HazzaPath_5301">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),2) + !String.IsEmpty(Skin.String(Hazza.NextUp))">plugin://plugin.video.redlight/?mode=build_next_episode</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),2)">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5301)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),2)] | Integer.IsGreater(Container(5301).NumItems,0)] + !String.IsEmpty(Skin.String(Hazza.NextUp))">plugin://plugin.video.redlight/?mode=build_next_episode</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),2)] | Integer.IsGreater(Container(5301).NumItems,0)]">plugin://script.hazza.helper/row/?info=trending_week&amp;tmdb_type=tv&amp;length=$INFO[Window(home).Property(Hazza.More.5301)]</value>
 	</variable>
 	<variable name="HazzaPath_5302">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),3)">plugin://plugin.video.themoviedb.helper/?info=trending_day&amp;tmdb_type=tv&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5302)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),3)] | Integer.IsGreater(Container(5302).NumItems,0)]">plugin://script.hazza.helper/row/?info=trending_day&amp;tmdb_type=tv&amp;length=$INFO[Window(home).Property(Hazza.More.5302)]</value>
 	</variable>
 	<variable name="HazzaPath_5303">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),1)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;vote_average.gte=6.5&amp;vote_count.gte=300&amp;page=$INFO[Window(home).Property(Hazza.Page.rated_tv)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5303)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),1)]]] | Integer.IsGreater(Container(5303).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;vote_average.gte=6.5&amp;vote_count.gte=300&amp;page=$INFO[Window(home).Property(Hazza.Page.rated_tv)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5303)]</value>
 	</variable>
 	<variable name="HazzaPath_5304">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),2)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_genres=10759&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5304)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),2)]]] | Integer.IsGreater(Container(5304).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;with_genres=10759&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5304)]</value>
 	</variable>
 	<variable name="HazzaPath_5305">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),3)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_genres=35&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5305)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),3)]]] | Integer.IsGreater(Container(5305).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;with_genres=35&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5305)]</value>
 	</variable>
 	<variable name="HazzaPath_5306">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),4)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_genres=18&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5306)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),4)]]] | Integer.IsGreater(Container(5306).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;with_genres=18&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5306)]</value>
 	</variable>
 	<variable name="HazzaPath_5307">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),5)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_genres=80&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5307)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),5)]]] | Integer.IsGreater(Container(5307).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;with_genres=80&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5307)]</value>
 	</variable>
 	<variable name="HazzaPath_5308">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),6)]]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_genres=10765&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5308)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),6)]]] | Integer.IsGreater(Container(5308).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;with_genres=10765&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5308)]</value>
 	</variable>
 	<variable name="HazzaPath_5309">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),7)]] + $EXP[HazzaRows10]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_genres=16&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5309)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),7)]] + $EXP[HazzaRows10]] | Integer.IsGreater(Container(5309).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;with_genres=16&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5309)]</value>
 	</variable>
 	<variable name="HazzaPath_5310">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),8)]] + $EXP[HazzaRows10]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_genres=99&amp;with_id=True&amp;vote_count.gte=20&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5310)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),8)]] + $EXP[HazzaRows10]] | Integer.IsGreater(Container(5310).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;with_genres=99&amp;with_id=True&amp;vote_count.gte=20&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5310)]</value>
 	</variable>
 	<variable name="HazzaPath_5311">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),9)]] + $EXP[HazzaRows12]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_genres=9648&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5311)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),9)]] + $EXP[HazzaRows12]] | Integer.IsGreater(Container(5311).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;with_genres=9648&amp;with_id=True&amp;vote_count.gte=200&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5311)]</value>
 	</variable>
 	<variable name="HazzaPath_5312">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),10)]] + $EXP[HazzaRows12]">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_genres=10751&amp;with_id=True&amp;vote_count.gte=100&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5312)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),10)]] + $EXP[HazzaRows12]] | Integer.IsGreater(Container(5312).NumItems,0)]">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;with_genres=10751&amp;with_id=True&amp;vote_count.gte=100&amp;page=$INFO[Window(home).Property(Hazza.Page.tv)]&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5312)]</value>
 	</variable>
 	<variable name="HazzaPath_5401">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsGreater(Window(home).Property(Hazza.Row.favourites),0)">plugin://plugin.video.redlight/?mode=build_movie_list&amp;action=favorites_movies</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.favourites),0)] | Integer.IsGreater(Container(5401).NumItems,0)]">plugin://script.hazza.helper/?info=favourites&amp;kind=movie&amp;v=$INFO[Window(home).Property(Hazza.FavKey)]&amp;length=$INFO[Window(home).Property(Hazza.More.5401)]</value>
 	</variable>
 	<variable name="HazzaPath_5402">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsGreater(Window(home).Property(Hazza.Row.favourites),0)">plugin://plugin.video.redlight/?mode=build_tvshow_list&amp;action=favorites_tvshows</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.favourites),0)] | Integer.IsGreater(Container(5402).NumItems,0)]">plugin://script.hazza.helper/?info=favourites&amp;kind=tvshow&amp;v=$INFO[Window(home).Property(Hazza.FavKey)]&amp;length=$INFO[Window(home).Property(Hazza.More.5402)]</value>
 	</variable>
 	<variable name="HazzaPath_5403">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsGreater(Window(home).Property(Hazza.Row.favourites),0)">plugin://script.hazza.helper/?info=based_on_faves&amp;length=$INFO[Window(home).Property(Hazza.More.5403)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.favourites),0)] | Integer.IsGreater(Container(5403).NumItems,0)]">plugin://script.hazza.helper/?info=based_on_faves&amp;v=$INFO[Window(home).Property(Hazza.FavKey)]&amp;length=$INFO[Window(home).Property(Hazza.More.5403)]</value>
 	</variable>
 	<variable name="HazzaPath_5501">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.years),2) + !String.IsEmpty(Window(home).Property(Hazza.Year))">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;primary_release_year=$INFO[Window(home).Property(Hazza.Year)]&amp;vote_count.gte=20&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5501)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.years),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.years),2) + !String.IsEmpty(Window(home).Property(Hazza.Year))] | Integer.IsGreater(Container(5501).NumItems,0)] + !String.IsEmpty(Window(home).Property(Hazza.Year))">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=movie&amp;primary_release_year=$INFO[Window(home).Property(Hazza.Year)]&amp;vote_count.gte=20&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5501)]</value>
 	</variable>
 	<variable name="HazzaPath_5502">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.years),3) + !String.IsEmpty(Window(home).Property(Hazza.Year))">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;first_air_date_year=$INFO[Window(home).Property(Hazza.Year)]&amp;vote_count.gte=5&amp;sort_by=popularity.desc&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5502)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.years),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.years),3) + !String.IsEmpty(Window(home).Property(Hazza.Year))] | Integer.IsGreater(Container(5502).NumItems,0)] + !String.IsEmpty(Window(home).Property(Hazza.Year))">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;first_air_date_year=$INFO[Window(home).Property(Hazza.Year)]&amp;vote_count.gte=5&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5502)]</value>
 	</variable>
 	<variable name="HazzaPath_5601">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),2) + !String.IsEmpty(Skin.String(Hazza.Search))">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=movie&amp;query=$INFO[Skin.String(Hazza.Search)]&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5601)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.search),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),2) + !String.IsEmpty(Skin.String(Hazza.Search))] | Integer.IsGreater(Container(5601).NumItems,0)] + !String.IsEmpty(Skin.String(Hazza.Search))">plugin://script.hazza.helper/row/?info=search&amp;tmdb_type=movie&amp;query=$INFO[Skin.String(Hazza.Search)]&amp;length=$INFO[Window(home).Property(Hazza.More.5601)]</value>
 	</variable>
 	<variable name="HazzaPath_5602">
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),3) + !String.IsEmpty(Skin.String(Hazza.Search))">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=tv&amp;query=$INFO[Skin.String(Hazza.Search)]&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.More.5602)]</value>
+		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.search),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),3) + !String.IsEmpty(Skin.String(Hazza.Search))] | Integer.IsGreater(Container(5602).NumItems,0)] + !String.IsEmpty(Skin.String(Hazza.Search))">plugin://script.hazza.helper/row/?info=search&amp;tmdb_type=tv&amp;query=$INFO[Skin.String(Hazza.Search)]&amp;length=$INFO[Window(home).Property(Hazza.More.5602)]</value>
 	</variable>
+	<variable name="HazzaHeroFanart">
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),1)">$INFO[Container(5101).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),2)">$INFO[Container(5102).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),3)">$INFO[Container(5103).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),4)">$INFO[Container(5104).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),5)">$INFO[Container(5105).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),6)">$INFO[Container(5106).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),7)">$INFO[Container(5107).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),8)">$INFO[Container(5108).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),9)">$INFO[Container(5109).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),10)">$INFO[Container(5110).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),11)">$INFO[Container(5111).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),12)">$INFO[Container(5112).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),1)">$INFO[Container(5201).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),2)">$INFO[Container(5202).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),3)">$INFO[Container(5203).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),4)">$INFO[Container(5204).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),5)">$INFO[Container(5205).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),6)">$INFO[Container(5206).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),7)">$INFO[Container(5207).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),8)">$INFO[Container(5208).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),9)">$INFO[Container(5209).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),10)">$INFO[Container(5210).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),11)">$INFO[Container(5211).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),12)">$INFO[Container(5212).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),1)">$INFO[Container(5301).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),2)">$INFO[Container(5302).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),3)">$INFO[Container(5303).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),4)">$INFO[Container(5304).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),5)">$INFO[Container(5305).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),6)">$INFO[Container(5306).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),7)">$INFO[Container(5307).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),8)">$INFO[Container(5308).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),9)">$INFO[Container(5309).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),10)">$INFO[Container(5310).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),11)">$INFO[Container(5311).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),12)">$INFO[Container(5312).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),1)">$INFO[Container(5401).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),2)">$INFO[Container(5402).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),3)">$INFO[Container(5403).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),1)">$INFO[Container(5501).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),2)">$INFO[Container(5502).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),1)">$INFO[Container(5601).ListItem.Art(fanart)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),2)">$INFO[Container(5602).ListItem.Art(fanart)]</value>
+	</variable>
+	<variable name="HazzaHeroLogo">
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),1)">$INFO[Container(5101).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),2)">$INFO[Container(5102).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),3)">$INFO[Container(5103).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),4)">$INFO[Container(5104).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),5)">$INFO[Container(5105).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),6)">$INFO[Container(5106).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),7)">$INFO[Container(5107).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),8)">$INFO[Container(5108).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),9)">$INFO[Container(5109).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),10)">$INFO[Container(5110).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),11)">$INFO[Container(5111).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),12)">$INFO[Container(5112).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),1)">$INFO[Container(5201).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),2)">$INFO[Container(5202).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),3)">$INFO[Container(5203).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),4)">$INFO[Container(5204).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),5)">$INFO[Container(5205).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),6)">$INFO[Container(5206).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),7)">$INFO[Container(5207).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),8)">$INFO[Container(5208).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),9)">$INFO[Container(5209).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),10)">$INFO[Container(5210).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),11)">$INFO[Container(5211).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),12)">$INFO[Container(5212).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),1)">$INFO[Container(5301).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),2)">$INFO[Container(5302).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),3)">$INFO[Container(5303).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),4)">$INFO[Container(5304).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),5)">$INFO[Container(5305).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),6)">$INFO[Container(5306).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),7)">$INFO[Container(5307).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),8)">$INFO[Container(5308).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),9)">$INFO[Container(5309).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),10)">$INFO[Container(5310).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),11)">$INFO[Container(5311).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),12)">$INFO[Container(5312).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),1)">$INFO[Container(5401).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),2)">$INFO[Container(5402).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),3)">$INFO[Container(5403).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),1)">$INFO[Container(5501).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),2)">$INFO[Container(5502).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),1)">$INFO[Container(5601).ListItem.Art(clearlogo)]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),2)">$INFO[Container(5602).ListItem.Art(clearlogo)]</value>
+	</variable>
+	<variable name="HazzaHeroTitle">
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),1)">$INFO[Container(5101).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),2)">$INFO[Container(5102).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),3)">$INFO[Container(5103).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),4)">$INFO[Container(5104).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),5)">$INFO[Container(5105).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),6)">$INFO[Container(5106).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),7)">$INFO[Container(5107).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),8)">$INFO[Container(5108).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),9)">$INFO[Container(5109).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),10)">$INFO[Container(5110).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),11)">$INFO[Container(5111).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),12)">$INFO[Container(5112).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),1)">$INFO[Container(5201).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),2)">$INFO[Container(5202).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),3)">$INFO[Container(5203).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),4)">$INFO[Container(5204).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),5)">$INFO[Container(5205).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),6)">$INFO[Container(5206).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),7)">$INFO[Container(5207).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),8)">$INFO[Container(5208).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),9)">$INFO[Container(5209).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),10)">$INFO[Container(5210).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),11)">$INFO[Container(5211).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),12)">$INFO[Container(5212).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),1)">$INFO[Container(5301).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),2)">$INFO[Container(5302).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),3)">$INFO[Container(5303).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),4)">$INFO[Container(5304).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),5)">$INFO[Container(5305).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),6)">$INFO[Container(5306).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),7)">$INFO[Container(5307).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),8)">$INFO[Container(5308).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),9)">$INFO[Container(5309).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),10)">$INFO[Container(5310).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),11)">$INFO[Container(5311).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),12)">$INFO[Container(5312).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),1)">$INFO[Container(5401).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),2)">$INFO[Container(5402).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),3)">$INFO[Container(5403).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),1)">$INFO[Container(5501).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),2)">$INFO[Container(5502).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),1)">$INFO[Container(5601).ListItem.Title]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),2)">$INFO[Container(5602).ListItem.Title]</value>
+	</variable>
+	<variable name="HazzaHeroPlot">
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),1)">$INFO[Container(5101).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),2)">$INFO[Container(5102).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),3)">$INFO[Container(5103).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),4)">$INFO[Container(5104).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),5)">$INFO[Container(5105).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),6)">$INFO[Container(5106).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),7)">$INFO[Container(5107).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),8)">$INFO[Container(5108).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),9)">$INFO[Container(5109).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),10)">$INFO[Container(5110).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),11)">$INFO[Container(5111).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),12)">$INFO[Container(5112).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),1)">$INFO[Container(5201).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),2)">$INFO[Container(5202).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),3)">$INFO[Container(5203).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),4)">$INFO[Container(5204).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),5)">$INFO[Container(5205).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),6)">$INFO[Container(5206).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),7)">$INFO[Container(5207).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),8)">$INFO[Container(5208).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),9)">$INFO[Container(5209).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),10)">$INFO[Container(5210).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),11)">$INFO[Container(5211).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),12)">$INFO[Container(5212).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),1)">$INFO[Container(5301).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),2)">$INFO[Container(5302).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),3)">$INFO[Container(5303).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),4)">$INFO[Container(5304).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),5)">$INFO[Container(5305).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),6)">$INFO[Container(5306).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),7)">$INFO[Container(5307).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),8)">$INFO[Container(5308).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),9)">$INFO[Container(5309).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),10)">$INFO[Container(5310).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),11)">$INFO[Container(5311).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),12)">$INFO[Container(5312).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),1)">$INFO[Container(5401).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),2)">$INFO[Container(5402).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),3)">$INFO[Container(5403).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),1)">$INFO[Container(5501).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),2)">$INFO[Container(5502).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),1)">$INFO[Container(5601).ListItem.Plot]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),2)">$INFO[Container(5602).ListItem.Plot]</value>
+	</variable>
+	<variable name="HazzaHeroMeta">
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),1)">$INFO[Container(5101).ListItem.Year]$INFO[Container(5101).ListItem.Rating,   •   ]$INFO[Container(5101).ListItem.Duration(mins),   •   , min]$INFO[Container(5101).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5101).ListItem.Mpaa,   •   ]$INFO[Container(5101).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),2)">$INFO[Container(5102).ListItem.Year]$INFO[Container(5102).ListItem.Rating,   •   ]$INFO[Container(5102).ListItem.Duration(mins),   •   , min]$INFO[Container(5102).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5102).ListItem.Mpaa,   •   ]$INFO[Container(5102).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),3)">$INFO[Container(5103).ListItem.Year]$INFO[Container(5103).ListItem.Rating,   •   ]$INFO[Container(5103).ListItem.Duration(mins),   •   , min]$INFO[Container(5103).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5103).ListItem.Mpaa,   •   ]$INFO[Container(5103).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),4)">$INFO[Container(5104).ListItem.Year]$INFO[Container(5104).ListItem.Rating,   •   ]$INFO[Container(5104).ListItem.Duration(mins),   •   , min]$INFO[Container(5104).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5104).ListItem.Mpaa,   •   ]$INFO[Container(5104).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),5)">$INFO[Container(5105).ListItem.Year]$INFO[Container(5105).ListItem.Rating,   •   ]$INFO[Container(5105).ListItem.Duration(mins),   •   , min]$INFO[Container(5105).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5105).ListItem.Mpaa,   •   ]$INFO[Container(5105).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),6)">$INFO[Container(5106).ListItem.Year]$INFO[Container(5106).ListItem.Rating,   •   ]$INFO[Container(5106).ListItem.Duration(mins),   •   , min]$INFO[Container(5106).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5106).ListItem.Mpaa,   •   ]$INFO[Container(5106).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),7)">$INFO[Container(5107).ListItem.Year]$INFO[Container(5107).ListItem.Rating,   •   ]$INFO[Container(5107).ListItem.Duration(mins),   •   , min]$INFO[Container(5107).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5107).ListItem.Mpaa,   •   ]$INFO[Container(5107).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),8)">$INFO[Container(5108).ListItem.Year]$INFO[Container(5108).ListItem.Rating,   •   ]$INFO[Container(5108).ListItem.Duration(mins),   •   , min]$INFO[Container(5108).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5108).ListItem.Mpaa,   •   ]$INFO[Container(5108).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),9)">$INFO[Container(5109).ListItem.Year]$INFO[Container(5109).ListItem.Rating,   •   ]$INFO[Container(5109).ListItem.Duration(mins),   •   , min]$INFO[Container(5109).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5109).ListItem.Mpaa,   •   ]$INFO[Container(5109).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),10)">$INFO[Container(5110).ListItem.Year]$INFO[Container(5110).ListItem.Rating,   •   ]$INFO[Container(5110).ListItem.Duration(mins),   •   , min]$INFO[Container(5110).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5110).ListItem.Mpaa,   •   ]$INFO[Container(5110).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),11)">$INFO[Container(5111).ListItem.Year]$INFO[Container(5111).ListItem.Rating,   •   ]$INFO[Container(5111).ListItem.Duration(mins),   •   , min]$INFO[Container(5111).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5111).ListItem.Mpaa,   •   ]$INFO[Container(5111).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),12)">$INFO[Container(5112).ListItem.Year]$INFO[Container(5112).ListItem.Rating,   •   ]$INFO[Container(5112).ListItem.Duration(mins),   •   , min]$INFO[Container(5112).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5112).ListItem.Mpaa,   •   ]$INFO[Container(5112).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),1)">$INFO[Container(5201).ListItem.Year]$INFO[Container(5201).ListItem.Rating,   •   ]$INFO[Container(5201).ListItem.Duration(mins),   •   , min]$INFO[Container(5201).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5201).ListItem.Mpaa,   •   ]$INFO[Container(5201).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),2)">$INFO[Container(5202).ListItem.Year]$INFO[Container(5202).ListItem.Rating,   •   ]$INFO[Container(5202).ListItem.Duration(mins),   •   , min]$INFO[Container(5202).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5202).ListItem.Mpaa,   •   ]$INFO[Container(5202).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),3)">$INFO[Container(5203).ListItem.Year]$INFO[Container(5203).ListItem.Rating,   •   ]$INFO[Container(5203).ListItem.Duration(mins),   •   , min]$INFO[Container(5203).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5203).ListItem.Mpaa,   •   ]$INFO[Container(5203).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),4)">$INFO[Container(5204).ListItem.Year]$INFO[Container(5204).ListItem.Rating,   •   ]$INFO[Container(5204).ListItem.Duration(mins),   •   , min]$INFO[Container(5204).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5204).ListItem.Mpaa,   •   ]$INFO[Container(5204).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),5)">$INFO[Container(5205).ListItem.Year]$INFO[Container(5205).ListItem.Rating,   •   ]$INFO[Container(5205).ListItem.Duration(mins),   •   , min]$INFO[Container(5205).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5205).ListItem.Mpaa,   •   ]$INFO[Container(5205).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),6)">$INFO[Container(5206).ListItem.Year]$INFO[Container(5206).ListItem.Rating,   •   ]$INFO[Container(5206).ListItem.Duration(mins),   •   , min]$INFO[Container(5206).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5206).ListItem.Mpaa,   •   ]$INFO[Container(5206).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),7)">$INFO[Container(5207).ListItem.Year]$INFO[Container(5207).ListItem.Rating,   •   ]$INFO[Container(5207).ListItem.Duration(mins),   •   , min]$INFO[Container(5207).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5207).ListItem.Mpaa,   •   ]$INFO[Container(5207).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),8)">$INFO[Container(5208).ListItem.Year]$INFO[Container(5208).ListItem.Rating,   •   ]$INFO[Container(5208).ListItem.Duration(mins),   •   , min]$INFO[Container(5208).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5208).ListItem.Mpaa,   •   ]$INFO[Container(5208).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),9)">$INFO[Container(5209).ListItem.Year]$INFO[Container(5209).ListItem.Rating,   •   ]$INFO[Container(5209).ListItem.Duration(mins),   •   , min]$INFO[Container(5209).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5209).ListItem.Mpaa,   •   ]$INFO[Container(5209).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),10)">$INFO[Container(5210).ListItem.Year]$INFO[Container(5210).ListItem.Rating,   •   ]$INFO[Container(5210).ListItem.Duration(mins),   •   , min]$INFO[Container(5210).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5210).ListItem.Mpaa,   •   ]$INFO[Container(5210).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),11)">$INFO[Container(5211).ListItem.Year]$INFO[Container(5211).ListItem.Rating,   •   ]$INFO[Container(5211).ListItem.Duration(mins),   •   , min]$INFO[Container(5211).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5211).ListItem.Mpaa,   •   ]$INFO[Container(5211).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),12)">$INFO[Container(5212).ListItem.Year]$INFO[Container(5212).ListItem.Rating,   •   ]$INFO[Container(5212).ListItem.Duration(mins),   •   , min]$INFO[Container(5212).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5212).ListItem.Mpaa,   •   ]$INFO[Container(5212).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),1)">$INFO[Container(5301).ListItem.Year]$INFO[Container(5301).ListItem.Rating,   •   ]$INFO[Container(5301).ListItem.Duration(mins),   •   , min]$INFO[Container(5301).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5301).ListItem.Mpaa,   •   ]$INFO[Container(5301).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),2)">$INFO[Container(5302).ListItem.Year]$INFO[Container(5302).ListItem.Rating,   •   ]$INFO[Container(5302).ListItem.Duration(mins),   •   , min]$INFO[Container(5302).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5302).ListItem.Mpaa,   •   ]$INFO[Container(5302).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),3)">$INFO[Container(5303).ListItem.Year]$INFO[Container(5303).ListItem.Rating,   •   ]$INFO[Container(5303).ListItem.Duration(mins),   •   , min]$INFO[Container(5303).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5303).ListItem.Mpaa,   •   ]$INFO[Container(5303).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),4)">$INFO[Container(5304).ListItem.Year]$INFO[Container(5304).ListItem.Rating,   •   ]$INFO[Container(5304).ListItem.Duration(mins),   •   , min]$INFO[Container(5304).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5304).ListItem.Mpaa,   •   ]$INFO[Container(5304).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),5)">$INFO[Container(5305).ListItem.Year]$INFO[Container(5305).ListItem.Rating,   •   ]$INFO[Container(5305).ListItem.Duration(mins),   •   , min]$INFO[Container(5305).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5305).ListItem.Mpaa,   •   ]$INFO[Container(5305).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),6)">$INFO[Container(5306).ListItem.Year]$INFO[Container(5306).ListItem.Rating,   •   ]$INFO[Container(5306).ListItem.Duration(mins),   •   , min]$INFO[Container(5306).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5306).ListItem.Mpaa,   •   ]$INFO[Container(5306).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),7)">$INFO[Container(5307).ListItem.Year]$INFO[Container(5307).ListItem.Rating,   •   ]$INFO[Container(5307).ListItem.Duration(mins),   •   , min]$INFO[Container(5307).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5307).ListItem.Mpaa,   •   ]$INFO[Container(5307).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),8)">$INFO[Container(5308).ListItem.Year]$INFO[Container(5308).ListItem.Rating,   •   ]$INFO[Container(5308).ListItem.Duration(mins),   •   , min]$INFO[Container(5308).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5308).ListItem.Mpaa,   •   ]$INFO[Container(5308).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),9)">$INFO[Container(5309).ListItem.Year]$INFO[Container(5309).ListItem.Rating,   •   ]$INFO[Container(5309).ListItem.Duration(mins),   •   , min]$INFO[Container(5309).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5309).ListItem.Mpaa,   •   ]$INFO[Container(5309).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),10)">$INFO[Container(5310).ListItem.Year]$INFO[Container(5310).ListItem.Rating,   •   ]$INFO[Container(5310).ListItem.Duration(mins),   •   , min]$INFO[Container(5310).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5310).ListItem.Mpaa,   •   ]$INFO[Container(5310).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),11)">$INFO[Container(5311).ListItem.Year]$INFO[Container(5311).ListItem.Rating,   •   ]$INFO[Container(5311).ListItem.Duration(mins),   •   , min]$INFO[Container(5311).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5311).ListItem.Mpaa,   •   ]$INFO[Container(5311).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),12)">$INFO[Container(5312).ListItem.Year]$INFO[Container(5312).ListItem.Rating,   •   ]$INFO[Container(5312).ListItem.Duration(mins),   •   , min]$INFO[Container(5312).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5312).ListItem.Mpaa,   •   ]$INFO[Container(5312).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),1)">$INFO[Container(5401).ListItem.Year]$INFO[Container(5401).ListItem.Rating,   •   ]$INFO[Container(5401).ListItem.Duration(mins),   •   , min]$INFO[Container(5401).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5401).ListItem.Mpaa,   •   ]$INFO[Container(5401).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),2)">$INFO[Container(5402).ListItem.Year]$INFO[Container(5402).ListItem.Rating,   •   ]$INFO[Container(5402).ListItem.Duration(mins),   •   , min]$INFO[Container(5402).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5402).ListItem.Mpaa,   •   ]$INFO[Container(5402).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),3)">$INFO[Container(5403).ListItem.Year]$INFO[Container(5403).ListItem.Rating,   •   ]$INFO[Container(5403).ListItem.Duration(mins),   •   , min]$INFO[Container(5403).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5403).ListItem.Mpaa,   •   ]$INFO[Container(5403).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),1)">$INFO[Container(5501).ListItem.Year]$INFO[Container(5501).ListItem.Rating,   •   ]$INFO[Container(5501).ListItem.Duration(mins),   •   , min]$INFO[Container(5501).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5501).ListItem.Mpaa,   •   ]$INFO[Container(5501).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),2)">$INFO[Container(5502).ListItem.Year]$INFO[Container(5502).ListItem.Rating,   •   ]$INFO[Container(5502).ListItem.Duration(mins),   •   , min]$INFO[Container(5502).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5502).ListItem.Mpaa,   •   ]$INFO[Container(5502).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),1)">$INFO[Container(5601).ListItem.Year]$INFO[Container(5601).ListItem.Rating,   •   ]$INFO[Container(5601).ListItem.Duration(mins),   •   , min]$INFO[Container(5601).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5601).ListItem.Mpaa,   •   ]$INFO[Container(5601).ListItem.Genre,   •   ]</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),2)">$INFO[Container(5602).ListItem.Year]$INFO[Container(5602).ListItem.Rating,   •   ]$INFO[Container(5602).ListItem.Duration(mins),   •   , min]$INFO[Container(5602).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5602).ListItem.Mpaa,   •   ]$INFO[Container(5602).ListItem.Genre,   •   ]</value>
+	</variable>
+	<expression name="HazzaHeroMoving">[String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),1) + Container(5101).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),2) + Container(5102).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),3) + Container(5103).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),4) + Container(5104).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),5) + Container(5105).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),6) + Container(5106).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),7) + Container(5107).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),8) + Container(5108).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),9) + Container(5109).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),10) + Container(5110).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),11) + Container(5111).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),12) + Container(5112).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),1) + Container(5201).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),2) + Container(5202).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),3) + Container(5203).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),4) + Container(5204).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),5) + Container(5205).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),6) + Container(5206).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),7) + Container(5207).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),8) + Container(5208).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),9) + Container(5209).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),10) + Container(5210).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),11) + Container(5211).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),12) + Container(5212).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),1) + Container(5301).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),2) + Container(5302).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),3) + Container(5303).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),4) + Container(5304).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),5) + Container(5305).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),6) + Container(5306).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),7) + Container(5307).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),8) + Container(5308).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),9) + Container(5309).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),10) + Container(5310).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),11) + Container(5311).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),12) + Container(5312).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),1) + Container(5401).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),2) + Container(5402).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),3) + Container(5403).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),1) + Container(5501).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),2) + Container(5502).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),1) + Container(5601).Scrolling] | [String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),2) + Container(5602).Scrolling]</expression>
+	<expression name="HazzaHeroHasLogo">[String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),1) + !String.IsEmpty(Container(5101).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),2) + !String.IsEmpty(Container(5102).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),3) + !String.IsEmpty(Container(5103).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),4) + !String.IsEmpty(Container(5104).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),5) + !String.IsEmpty(Container(5105).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),6) + !String.IsEmpty(Container(5106).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),7) + !String.IsEmpty(Container(5107).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),8) + !String.IsEmpty(Container(5108).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),9) + !String.IsEmpty(Container(5109).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),10) + !String.IsEmpty(Container(5110).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),11) + !String.IsEmpty(Container(5111).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),12) + !String.IsEmpty(Container(5112).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),1) + !String.IsEmpty(Container(5201).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),2) + !String.IsEmpty(Container(5202).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),3) + !String.IsEmpty(Container(5203).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),4) + !String.IsEmpty(Container(5204).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),5) + !String.IsEmpty(Container(5205).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),6) + !String.IsEmpty(Container(5206).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),7) + !String.IsEmpty(Container(5207).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),8) + !String.IsEmpty(Container(5208).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),9) + !String.IsEmpty(Container(5209).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),10) + !String.IsEmpty(Container(5210).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),11) + !String.IsEmpty(Container(5211).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsEqual(Window(home).Property(Hazza.Row.movies),12) + !String.IsEmpty(Container(5212).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),1) + !String.IsEmpty(Container(5301).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),2) + !String.IsEmpty(Container(5302).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),3) + !String.IsEmpty(Container(5303).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),4) + !String.IsEmpty(Container(5304).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),5) + !String.IsEmpty(Container(5305).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),6) + !String.IsEmpty(Container(5306).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),7) + !String.IsEmpty(Container(5307).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),8) + !String.IsEmpty(Container(5308).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),9) + !String.IsEmpty(Container(5309).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),10) + !String.IsEmpty(Container(5310).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),11) + !String.IsEmpty(Container(5311).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsEqual(Window(home).Property(Hazza.Row.tv),12) + !String.IsEmpty(Container(5312).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),1) + !String.IsEmpty(Container(5401).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),2) + !String.IsEmpty(Container(5402).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),3) + !String.IsEmpty(Container(5403).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),1) + !String.IsEmpty(Container(5501).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsEqual(Window(home).Property(Hazza.Row.years),2) + !String.IsEmpty(Container(5502).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),1) + !String.IsEmpty(Container(5601).ListItem.Art(clearlogo))] | [String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsEqual(Window(home).Property(Hazza.Row.search),2) + !String.IsEmpty(Container(5602).ListItem.Art(clearlogo))]</expression>
 	<variable name="HazzaThisDecade">
 		<value condition="Integer.IsGreaterOrEqual(System.Date(yyyy),2030)">2030</value>
 		<value condition="Integer.IsGreaterOrEqual(System.Date(yyyy),2020)">2020</value>
@@ -209,54 +436,7 @@
 			<defaultcontrol>5101</defaultcontrol>
 			<visible>String.IsEqual(Window(home).Property(Hazza.Tab),home)</visible>
 			<animation effect="fade" start="0" end="100" time="150">Visible</animation>
-			<include content="HazzaHero">
-				<param name="id" value="5101" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.home),1)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5102" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.home),2)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5103" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.home),3)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5104" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.home),4)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5105" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.home),5)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5106" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.home),6)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5107" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.home),7)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5108" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.home),8)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5109" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.home),9)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5110" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.home),10)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5111" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.home),11)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5112" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.home),12)" />
-			</include>
+			<animation effect="fade" start="100" end="0" time="60">Hidden</animation>
 			<control type="group">
 				<top>462</top>
 				<animation effect="slide" end="0,-372" time="200" tween="cubic" easing="out" condition="Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2)">Conditional</animation>
@@ -275,7 +455,9 @@
 					<param name="top" value="0" />
 					<param name="label" value="$VAR[HazzaLabel_5101]" />
 					<param name="path" value="$VAR[HazzaPath_5101]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),2)" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),2)" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),2)" />
+					<param name="sort" value="" />
 					<param name="row" value="1" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.home)" />
 					<param name="rowname" value="Hazza.Row.home" />
@@ -293,7 +475,9 @@
 					<param name="top" value="372" />
 					<param name="label" value="Trending TV" />
 					<param name="path" value="$VAR[HazzaPath_5102]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),3)" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),3)" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),3)" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="2" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.home)" />
 					<param name="rowname" value="Hazza.Row.home" />
@@ -311,7 +495,9 @@
 					<param name="top" value="744" />
 					<param name="label" value="$VAR[HazzaLabel_5103]" />
 					<param name="path" value="$VAR[HazzaPath_5103]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),1)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),1)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),1)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="3" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.home)" />
 					<param name="rowname" value="Hazza.Row.home" />
@@ -329,7 +515,9 @@
 					<param name="top" value="1154" />
 					<param name="label" value="$VAR[HazzaLabel_5104]" />
 					<param name="path" value="$VAR[HazzaPath_5104]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),2)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="4" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.home)" />
 					<param name="rowname" value="Hazza.Row.home" />
@@ -347,7 +535,9 @@
 					<param name="top" value="1564" />
 					<param name="label" value="$VAR[HazzaLabel_5105]" />
 					<param name="path" value="$VAR[HazzaPath_5105]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),3)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="5" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.home)" />
 					<param name="rowname" value="Hazza.Row.home" />
@@ -365,7 +555,9 @@
 					<param name="top" value="1974" />
 					<param name="label" value="$VAR[HazzaLabel_5106]" />
 					<param name="path" value="$VAR[HazzaPath_5106]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),4)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="6" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.home)" />
 					<param name="rowname" value="Hazza.Row.home" />
@@ -383,7 +575,9 @@
 					<param name="top" value="2384" />
 					<param name="label" value="$VAR[HazzaLabel_5107]" />
 					<param name="path" value="$VAR[HazzaPath_5107]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),5)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="7" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.home)" />
 					<param name="rowname" value="Hazza.Row.home" />
@@ -401,7 +595,9 @@
 					<param name="top" value="2794" />
 					<param name="label" value="$VAR[HazzaLabel_5108]" />
 					<param name="path" value="$VAR[HazzaPath_5108]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),6)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="8" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.home)" />
 					<param name="rowname" value="Hazza.Row.home" />
@@ -419,7 +615,9 @@
 					<param name="top" value="3204" />
 					<param name="label" value="$VAR[HazzaLabel_5109]" />
 					<param name="path" value="$VAR[HazzaPath_5109]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7)]] + $EXP[HazzaRows10]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7)]] + $EXP[HazzaRows10]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),7)]] + $EXP[HazzaRows10]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="9" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.home)" />
 					<param name="rowname" value="Hazza.Row.home" />
@@ -437,7 +635,9 @@
 					<param name="top" value="3614" />
 					<param name="label" value="$VAR[HazzaLabel_5110]" />
 					<param name="path" value="$VAR[HazzaPath_5110]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8)]] + $EXP[HazzaRows10]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8)]] + $EXP[HazzaRows10]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),8)]] + $EXP[HazzaRows10]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="10" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.home)" />
 					<param name="rowname" value="Hazza.Row.home" />
@@ -455,7 +655,9 @@
 					<param name="top" value="4024" />
 					<param name="label" value="$VAR[HazzaLabel_5111]" />
 					<param name="path" value="$VAR[HazzaPath_5111]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9)]] + $EXP[HazzaRows12]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9)]] + $EXP[HazzaRows12]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),9)]] + $EXP[HazzaRows12]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="11" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.home)" />
 					<param name="rowname" value="Hazza.Row.home" />
@@ -473,7 +675,9 @@
 					<param name="top" value="4434" />
 					<param name="label" value="$VAR[HazzaLabel_5112]" />
 					<param name="path" value="$VAR[HazzaPath_5112]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10)]] + $EXP[HazzaRows12]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10)]] + $EXP[HazzaRows12]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsGreater(Window(home).Property(Hazza.Row.home),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.home),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.home),10)]] + $EXP[HazzaRows12]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="12" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.home)" />
 					<param name="rowname" value="Hazza.Row.home" />
@@ -541,54 +745,7 @@
 			<defaultcontrol>5201</defaultcontrol>
 			<visible>String.IsEqual(Window(home).Property(Hazza.Tab),movies)</visible>
 			<animation effect="fade" start="0" end="100" time="150">Visible</animation>
-			<include content="HazzaHero">
-				<param name="id" value="5201" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.movies),1)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5202" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.movies),2)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5203" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.movies),3)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5204" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.movies),4)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5205" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.movies),5)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5206" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.movies),6)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5207" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.movies),7)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5208" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.movies),8)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5209" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.movies),9)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5210" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.movies),10)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5211" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.movies),11)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5212" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.movies),12)" />
-			</include>
+			<animation effect="fade" start="100" end="0" time="60">Hidden</animation>
 			<control type="group">
 				<top>462</top>
 				<animation effect="slide" end="0,-372" time="200" tween="cubic" easing="out" condition="Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),2)">Conditional</animation>
@@ -607,7 +764,9 @@
 					<param name="top" value="0" />
 					<param name="label" value="$VAR[HazzaLabel_5201]" />
 					<param name="path" value="$VAR[HazzaPath_5201]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),2)" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),2)" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),2)" />
+					<param name="sort" value="" />
 					<param name="row" value="1" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.movies)" />
 					<param name="rowname" value="Hazza.Row.movies" />
@@ -625,7 +784,9 @@
 					<param name="top" value="372" />
 					<param name="label" value="Popular Today" />
 					<param name="path" value="$VAR[HazzaPath_5202]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),3)" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),3)" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),3)" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="2" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.movies)" />
 					<param name="rowname" value="Hazza.Row.movies" />
@@ -643,7 +804,9 @@
 					<param name="top" value="782" />
 					<param name="label" value="Rated Highly" />
 					<param name="path" value="$VAR[HazzaPath_5203]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),1)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),1)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),1)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="3" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.movies)" />
 					<param name="rowname" value="Hazza.Row.movies" />
@@ -661,7 +824,9 @@
 					<param name="top" value="1192" />
 					<param name="label" value="Action" />
 					<param name="path" value="$VAR[HazzaPath_5204]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),2)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),2)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),2)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="4" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.movies)" />
 					<param name="rowname" value="Hazza.Row.movies" />
@@ -679,7 +844,9 @@
 					<param name="top" value="1602" />
 					<param name="label" value="Comedy" />
 					<param name="path" value="$VAR[HazzaPath_5205]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),3)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),3)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),3)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="5" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.movies)" />
 					<param name="rowname" value="Hazza.Row.movies" />
@@ -697,7 +864,9 @@
 					<param name="top" value="2012" />
 					<param name="label" value="Drama" />
 					<param name="path" value="$VAR[HazzaPath_5206]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),4)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),4)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),4)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="6" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.movies)" />
 					<param name="rowname" value="Hazza.Row.movies" />
@@ -715,7 +884,9 @@
 					<param name="top" value="2422" />
 					<param name="label" value="Thriller" />
 					<param name="path" value="$VAR[HazzaPath_5207]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),5)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),5)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),5)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="7" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.movies)" />
 					<param name="rowname" value="Hazza.Row.movies" />
@@ -733,7 +904,9 @@
 					<param name="top" value="2832" />
 					<param name="label" value="Science Fiction" />
 					<param name="path" value="$VAR[HazzaPath_5208]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),6)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),6)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),6)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="8" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.movies)" />
 					<param name="rowname" value="Hazza.Row.movies" />
@@ -751,7 +924,9 @@
 					<param name="top" value="3242" />
 					<param name="label" value="Horror" />
 					<param name="path" value="$VAR[HazzaPath_5209]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),7)]] + $EXP[HazzaRows10]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),7)]] + $EXP[HazzaRows10]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),7)]] + $EXP[HazzaRows10]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="9" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.movies)" />
 					<param name="rowname" value="Hazza.Row.movies" />
@@ -769,7 +944,9 @@
 					<param name="top" value="3652" />
 					<param name="label" value="Crime" />
 					<param name="path" value="$VAR[HazzaPath_5210]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),8)]] + $EXP[HazzaRows10]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),8)]] + $EXP[HazzaRows10]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),8)]] + $EXP[HazzaRows10]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="10" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.movies)" />
 					<param name="rowname" value="Hazza.Row.movies" />
@@ -787,7 +964,9 @@
 					<param name="top" value="4062" />
 					<param name="label" value="Animation" />
 					<param name="path" value="$VAR[HazzaPath_5211]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),9)]] + $EXP[HazzaRows12]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),9)]] + $EXP[HazzaRows12]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),9)]] + $EXP[HazzaRows12]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="11" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.movies)" />
 					<param name="rowname" value="Hazza.Row.movies" />
@@ -805,7 +984,9 @@
 					<param name="top" value="4472" />
 					<param name="label" value="Documentary" />
 					<param name="path" value="$VAR[HazzaPath_5212]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),10)]] + $EXP[HazzaRows12]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),10)]] + $EXP[HazzaRows12]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),movies) + Integer.IsGreater(Window(home).Property(Hazza.Row.movies),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.movies),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.movies),10)]] + $EXP[HazzaRows12]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="12" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.movies)" />
 					<param name="rowname" value="Hazza.Row.movies" />
@@ -873,54 +1054,7 @@
 			<defaultcontrol>5301</defaultcontrol>
 			<visible>String.IsEqual(Window(home).Property(Hazza.Tab),tv)</visible>
 			<animation effect="fade" start="0" end="100" time="150">Visible</animation>
-			<include content="HazzaHero">
-				<param name="id" value="5301" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.tv),1)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5302" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.tv),2)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5303" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.tv),3)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5304" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.tv),4)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5305" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.tv),5)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5306" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.tv),6)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5307" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.tv),7)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5308" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.tv),8)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5309" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.tv),9)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5310" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.tv),10)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5311" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.tv),11)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5312" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.tv),12)" />
-			</include>
+			<animation effect="fade" start="100" end="0" time="60">Hidden</animation>
 			<control type="group">
 				<top>462</top>
 				<animation effect="slide" end="0,-372" time="200" tween="cubic" easing="out" condition="Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),2)">Conditional</animation>
@@ -939,7 +1073,9 @@
 					<param name="top" value="0" />
 					<param name="label" value="$VAR[HazzaLabel_5301]" />
 					<param name="path" value="$VAR[HazzaPath_5301]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),2)" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),2)" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),2)" />
+					<param name="sort" value="" />
 					<param name="row" value="1" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.tv)" />
 					<param name="rowname" value="Hazza.Row.tv" />
@@ -957,7 +1093,9 @@
 					<param name="top" value="372" />
 					<param name="label" value="Popular Today" />
 					<param name="path" value="$VAR[HazzaPath_5302]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),3)" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),3)" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),3)" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="2" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.tv)" />
 					<param name="rowname" value="Hazza.Row.tv" />
@@ -975,7 +1113,9 @@
 					<param name="top" value="782" />
 					<param name="label" value="Rated Highly" />
 					<param name="path" value="$VAR[HazzaPath_5303]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),1)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),1)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),4) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),2) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),1)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="3" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.tv)" />
 					<param name="rowname" value="Hazza.Row.tv" />
@@ -993,7 +1133,9 @@
 					<param name="top" value="1192" />
 					<param name="label" value="Action &amp; Adventure" />
 					<param name="path" value="$VAR[HazzaPath_5304]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),2)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),2)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),5) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),3) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),2)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="4" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.tv)" />
 					<param name="rowname" value="Hazza.Row.tv" />
@@ -1011,7 +1153,9 @@
 					<param name="top" value="1602" />
 					<param name="label" value="Comedy" />
 					<param name="path" value="$VAR[HazzaPath_5305]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),3)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),3)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),6) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),4) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),3)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="5" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.tv)" />
 					<param name="rowname" value="Hazza.Row.tv" />
@@ -1029,7 +1173,9 @@
 					<param name="top" value="2012" />
 					<param name="label" value="Drama" />
 					<param name="path" value="$VAR[HazzaPath_5306]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),4)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),4)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),7) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),5) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),4)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="6" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.tv)" />
 					<param name="rowname" value="Hazza.Row.tv" />
@@ -1047,7 +1193,9 @@
 					<param name="top" value="2422" />
 					<param name="label" value="Crime" />
 					<param name="path" value="$VAR[HazzaPath_5307]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),5)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),5)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),8) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),6) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),5)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="7" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.tv)" />
 					<param name="rowname" value="Hazza.Row.tv" />
@@ -1065,7 +1213,9 @@
 					<param name="top" value="2832" />
 					<param name="label" value="Sci-Fi &amp; Fantasy" />
 					<param name="path" value="$VAR[HazzaPath_5308]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),6)]]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),6)]]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),9) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),7) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),6)]]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="8" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.tv)" />
 					<param name="rowname" value="Hazza.Row.tv" />
@@ -1083,7 +1233,9 @@
 					<param name="top" value="3242" />
 					<param name="label" value="Animation" />
 					<param name="path" value="$VAR[HazzaPath_5309]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),7)]] + $EXP[HazzaRows10]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),7)]] + $EXP[HazzaRows10]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),10) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),8) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),7)]] + $EXP[HazzaRows10]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="9" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.tv)" />
 					<param name="rowname" value="Hazza.Row.tv" />
@@ -1101,7 +1253,9 @@
 					<param name="top" value="3652" />
 					<param name="label" value="Documentary" />
 					<param name="path" value="$VAR[HazzaPath_5310]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),8)]] + $EXP[HazzaRows10]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),8)]] + $EXP[HazzaRows10]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),11) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),9) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),8)]] + $EXP[HazzaRows10]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="10" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.tv)" />
 					<param name="rowname" value="Hazza.Row.tv" />
@@ -1119,7 +1273,9 @@
 					<param name="top" value="4062" />
 					<param name="label" value="Mystery" />
 					<param name="path" value="$VAR[HazzaPath_5311]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),9)]] + $EXP[HazzaRows12]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),9)]] + $EXP[HazzaRows12]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),12) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),10) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),9)]] + $EXP[HazzaRows12]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="11" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.tv)" />
 					<param name="rowname" value="Hazza.Row.tv" />
@@ -1137,7 +1293,9 @@
 					<param name="top" value="4472" />
 					<param name="label" value="Family" />
 					<param name="path" value="$VAR[HazzaPath_5312]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),10)]] + $EXP[HazzaRows12]" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),10)]] + $EXP[HazzaRows12]" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),tv) + Integer.IsGreater(Window(home).Property(Hazza.Row.tv),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.tv),13) + [Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),11) | [!$EXP[HazzaLite] + Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.tv),10)]] + $EXP[HazzaRows12]" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="12" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.tv)" />
 					<param name="rowname" value="Hazza.Row.tv" />
@@ -1205,18 +1363,7 @@
 			<defaultcontrol>5401</defaultcontrol>
 			<visible>String.IsEqual(Window(home).Property(Hazza.Tab),favourites)</visible>
 			<animation effect="fade" start="0" end="100" time="150">Visible</animation>
-			<include content="HazzaHero">
-				<param name="id" value="5401" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),1)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5402" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),2)" />
-			</include>
-			<include content="HazzaHero">
-				<param name="id" value="5403" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.favourites),3)" />
-			</include>
+			<animation effect="fade" start="100" end="0" time="60">Hidden</animation>
 			<control type="group">
 				<top>462</top>
 				<animation effect="slide" end="0,-410" time="200" tween="cubic" easing="out" condition="Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.favourites),2)">Conditional</animation>
@@ -1227,6 +1374,8 @@
 					<param name="label" value="Movies" />
 					<param name="path" value="$VAR[HazzaPath_5401]" />
 					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.favourites),0)" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsGreater(Window(home).Property(Hazza.Row.favourites),0)" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="1" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.favourites)" />
 					<param name="rowname" value="Hazza.Row.favourites" />
@@ -1245,6 +1394,8 @@
 					<param name="label" value="TV" />
 					<param name="path" value="$VAR[HazzaPath_5402]" />
 					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.favourites),0)" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsGreater(Window(home).Property(Hazza.Row.favourites),0)" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="2" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.favourites)" />
 					<param name="rowname" value="Hazza.Row.favourites" />
@@ -1263,6 +1414,8 @@
 					<param name="label" value="Based on your Faves" />
 					<param name="path" value="$VAR[HazzaPath_5403]" />
 					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.favourites),0)" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),favourites) + Integer.IsGreater(Window(home).Property(Hazza.Row.favourites),0)" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="3" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.favourites)" />
 					<param name="rowname" value="Hazza.Row.favourites" />
@@ -1312,14 +1465,7 @@
 			<defaultcontrol>5501</defaultcontrol>
 			<visible>String.IsEqual(Window(home).Property(Hazza.Tab),years)</visible>
 			<animation effect="fade" start="0" end="100" time="150">Visible</animation>
-			<include content="HazzaHeroCompact">
-				<param name="id" value="5501" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.years),1)" />
-			</include>
-			<include content="HazzaHeroCompact">
-				<param name="id" value="5502" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.years),2)" />
-			</include>
+			<animation effect="fade" start="100" end="0" time="60">Hidden</animation>
 			<control type="group">
 				<top>462</top>
 				<animation effect="slide" end="0,-410" time="200" tween="cubic" easing="out" condition="Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.years),2)">Conditional</animation>
@@ -1328,7 +1474,9 @@
 					<param name="top" value="0" />
 					<param name="label" value="Movies from $INFO[Window(home).Property(Hazza.Year)]" />
 					<param name="path" value="$VAR[HazzaPath_5501]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.years),2) + !String.IsEmpty(Window(home).Property(Hazza.Year))" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.years),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.years),2) + !String.IsEmpty(Window(home).Property(Hazza.Year))" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsGreater(Window(home).Property(Hazza.Row.years),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.years),2) + !String.IsEmpty(Window(home).Property(Hazza.Year))" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="1" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.years)" />
 					<param name="rowname" value="Hazza.Row.years" />
@@ -1346,7 +1494,9 @@
 					<param name="top" value="410" />
 					<param name="label" value="TV from $INFO[Window(home).Property(Hazza.Year)]" />
 					<param name="path" value="$VAR[HazzaPath_5502]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.years),3) + !String.IsEmpty(Window(home).Property(Hazza.Year))" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.years),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.years),3) + !String.IsEmpty(Window(home).Property(Hazza.Year))" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),years) + Integer.IsGreater(Window(home).Property(Hazza.Row.years),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.years),3) + !String.IsEmpty(Window(home).Property(Hazza.Year))" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="2" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.years)" />
 					<param name="rowname" value="Hazza.Row.years" />
@@ -1394,14 +1544,7 @@
 			<defaultcontrol>5601</defaultcontrol>
 			<visible>String.IsEqual(Window(home).Property(Hazza.Tab),search)</visible>
 			<animation effect="fade" start="0" end="100" time="150">Visible</animation>
-			<include content="HazzaHeroCompact">
-				<param name="id" value="5601" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.search),1)" />
-			</include>
-			<include content="HazzaHeroCompact">
-				<param name="id" value="5602" />
-				<param name="when" value="Integer.IsEqual(Window(home).Property(Hazza.Row.search),2)" />
-			</include>
+			<animation effect="fade" start="100" end="0" time="60">Hidden</animation>
 			<control type="group">
 				<top>462</top>
 				<animation effect="slide" end="0,-410" time="200" tween="cubic" easing="out" condition="Integer.IsGreaterOrEqual(Window(home).Property(Hazza.Row.search),2)">Conditional</animation>
@@ -1410,7 +1553,9 @@
 					<param name="top" value="0" />
 					<param name="label" value="Movies" />
 					<param name="path" value="$VAR[HazzaPath_5601]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),2) + !String.IsEmpty(Skin.String(Hazza.Search))" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.search),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),2) + !String.IsEmpty(Skin.String(Hazza.Search))" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsGreater(Window(home).Property(Hazza.Row.search),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),2) + !String.IsEmpty(Skin.String(Hazza.Search))" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="1" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.search)" />
 					<param name="rowname" value="Hazza.Row.search" />
@@ -1428,7 +1573,9 @@
 					<param name="top" value="410" />
 					<param name="label" value="TV" />
 					<param name="path" value="$VAR[HazzaPath_5602]" />
-					<param name="near" value="Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),3) + !String.IsEmpty(Skin.String(Hazza.Search))" />
+					<param name="near" value="Integer.IsGreater(Window(home).Property(Hazza.Row.search),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),3) + !String.IsEmpty(Skin.String(Hazza.Search))" />
+					<param name="show" value="String.IsEqual(Window(home).Property(Hazza.Tab),search) + Integer.IsGreater(Window(home).Property(Hazza.Row.search),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),3) + !String.IsEmpty(Skin.String(Hazza.Search))" />
+					<param name="sort" value="programcount" />
 					<param name="row" value="2" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.search)" />
 					<param name="rowname" value="Hazza.Row.search" />

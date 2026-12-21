@@ -10,7 +10,7 @@
 		<value>8</value>
 	</variable>
 
-	<!-- Hero panel -->
+	<!-- Hero panel: what it shows is worked out in Includes_HazzaRows.xml -->
 	<include name="HazzaHeroParts">
 		<control type="image">
 			<left>640</left>
@@ -19,8 +19,8 @@
 			<height>720</height>
 			<aspectratio aligny="top">scale</aspectratio>
 			<fadetime>200</fadetime>
-			<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(fanart)]</texture>
-			<visible>!Container($PARAM[id]).Scrolling</visible>
+			<texture background="true">$VAR[HazzaHeroFanart]</texture>
+			<visible>![$EXP[HazzaHeroMoving]]</visible>
 			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
 		</control>
 		<control type="image">
@@ -44,7 +44,7 @@
 			<height>$PARAM[logo_height]</height>
 			<aspectratio align="left" aligny="bottom">keep</aspectratio>
 			<fadetime>150</fadetime>
-			<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(clearlogo)]</texture>
+			<texture background="true">$VAR[HazzaHeroLogo]</texture>
 		</control>
 		<control type="label">
 			<left>80</left>
@@ -53,8 +53,8 @@
 			<height>$PARAM[logo_height]</height>
 			<aligny>bottom</aligny>
 			<font>hazza_hero</font>
-			<label>$INFO[Container($PARAM[id]).ListItem.Title]</label>
-			<visible>String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo))</visible>
+			<label>$VAR[HazzaHeroTitle]</label>
+			<visible>![$EXP[HazzaHeroHasLogo]]</visible>
 		</control>
 		<control type="label">
 			<left>80</left>
@@ -63,7 +63,7 @@
 			<height>32</height>
 			<font>hazza_meta</font>
 			<textcolor>text_secondary</textcolor>
-			<label>$INFO[Container($PARAM[id]).ListItem.Year]$INFO[Container($PARAM[id]).ListItem.Rating,   •   ]$INFO[Container($PARAM[id]).ListItem.Duration(mins),   •   , min]$INFO[Container($PARAM[id]).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container($PARAM[id]).ListItem.Mpaa,   •   ]$INFO[Container($PARAM[id]).ListItem.Genre,   •   ]</label>
+			<label>$VAR[HazzaHeroMeta]</label>
 		</control>
 		<control type="textbox">
 			<left>80</left>
@@ -72,14 +72,13 @@
 			<height>$PARAM[plot_height]</height>
 			<font>hazza_body</font>
 			<textcolor>text_primary</textcolor>
-			<label>$INFO[Container($PARAM[id]).ListItem.Plot]</label>
+			<label>$VAR[HazzaHeroPlot]</label>
 		</control>
 	</include>
 	<include name="HazzaHero">
 		<control type="group">
-			<visible>$PARAM[when]</visible>
+			<visible>![String.IsEqual(Window(home).Property(Hazza.Tab),years) | String.IsEqual(Window(home).Property(Hazza.Tab),search)]</visible>
 			<include content="HazzaHeroParts">
-				<param name="id" value="$PARAM[id]" />
 				<param name="logo_top" value="136" />
 				<param name="logo_height" value="150" />
 				<param name="meta_top" value="308" />
@@ -90,9 +89,8 @@
 	</include>
 	<include name="HazzaHeroCompact">
 		<control type="group">
-			<visible>$PARAM[when]</visible>
+			<visible>[String.IsEqual(Window(home).Property(Hazza.Tab),years) | String.IsEqual(Window(home).Property(Hazza.Tab),search)]</visible>
 			<include content="HazzaHeroParts">
-				<param name="id" value="$PARAM[id]" />
 				<param name="logo_top" value="262" />
 				<param name="logo_height" value="90" />
 				<param name="meta_top" value="364" />
@@ -119,6 +117,7 @@
 			</control>
 			<control type="group">
 				<visible>$PARAM[near]</visible>
+				<animation effect="fade" start="100" end="0" time="60">Hidden</animation>
 				<control type="image">
 					<left>80</left>
 					<top>50</top>
@@ -145,10 +144,11 @@
 					<onfocus>SetProperty($PARAM[rowname],$PARAM[row],home)</onfocus>
 					<onfocus>SetProperty(Hazza.List,$PARAM[id],home)</onfocus>
 					<onclick>Action(Info)</onclick>
-					<itemlayout width="$PARAM[item_width]" height="$PARAM[list_height]">
+					<itemlayout width="$PARAM[item_width]" height="$PARAM[list_height]" condition="$PARAM[show]">
 						<include content="$PARAM[card]" />
 					</itemlayout>
-					<focusedlayout width="$PARAM[item_width]" height="$PARAM[list_height]">
+					<itemlayout width="$PARAM[item_width]" height="$PARAM[list_height]" condition="![$PARAM[show]]" />
+					<focusedlayout width="$PARAM[item_width]" height="$PARAM[list_height]" condition="$PARAM[show]">
 						<control type="group">
 							<animation effect="zoom" start="100" end="106" time="150" tween="cubic" easing="out" center="$PARAM[center]">Focus</animation>
 							<animation effect="zoom" start="106" end="100" time="150" tween="cubic" easing="out" center="$PARAM[center]">UnFocus</animation>
@@ -163,7 +163,8 @@
 							</control>
 						</control>
 					</focusedlayout>
-					<content limit="200">$PARAM[path]</content>
+					<focusedlayout width="$PARAM[item_width]" height="$PARAM[list_height]" condition="![$PARAM[show]]" />
+					<content limit="200" sortby="$PARAM[sort]">$PARAM[path]</content>
 				</control>
 				<include content="HazzaArrow">
 					<param name="id" value="$PARAM[id]1" />
@@ -193,6 +194,8 @@
 			<param name="label" value="$PARAM[label]" />
 			<param name="path" value="$PARAM[path]" />
 			<param name="near" value="$PARAM[near]" />
+			<param name="show" value="$PARAM[show]" />
+			<param name="sort" value="$PARAM[sort]" />
 			<param name="row" value="$PARAM[row]" />
 			<param name="prop" value="$PARAM[prop]" />
 			<param name="rowname" value="$PARAM[rowname]" />
@@ -220,6 +223,8 @@
 			<param name="label" value="$PARAM[label]" />
 			<param name="path" value="$PARAM[path]" />
 			<param name="near" value="$PARAM[near]" />
+			<param name="show" value="$PARAM[show]" />
+			<param name="sort" value="$PARAM[sort]" />
 			<param name="row" value="$PARAM[row]" />
 			<param name="prop" value="$PARAM[prop]" />
 			<param name="rowname" value="$PARAM[rowname]" />
@@ -276,6 +281,10 @@
 			<param name="width" value="220" />
 		</include>
 	</include>
+	<variable name="HazzaCardArt">
+		<value condition="!String.IsEmpty(ListItem.Art(card))">$INFO[ListItem.Art(card)]</value>
+		<value>$INFO[ListItem.Art(fanart)]</value>
+	</variable>
 	<include name="HazzaCard_large">
 		<control type="image">
 			<left>24</left>
@@ -291,7 +300,7 @@
 			<height>292</height>
 			<aspectratio>scale</aspectratio>
 			<fadetime>150</fadetime>
-			<texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+			<texture background="true">$VAR[HazzaCardArt]</texture>
 		</control>
 		<control type="image">
 			<left>24</left>
@@ -711,15 +720,34 @@
 		<value condition="!String.IsEmpty(Window(home).Property(Hazza.InfoMore))">Episodes</value>
 		<value>More like this</value>
 	</variable>
+	<!-- Rows that were only just fetched have no running time, trailer or logo yet. The title page looks them up in list 5900. -->
+	<!-- (The list keeps the last title's details until the new ones arrive, hence the check that they belong together.) -->
+	<expression name="HazzaLookedUp">!String.IsEmpty(ListItem.Property(HazzaBasic)) + String.IsEqual(Container(5900).ListItem.UniqueID(tmdb),ListItem.UniqueID(tmdb))</expression>
+	<variable name="HazzaDetailsPath">
+		<value condition="!String.IsEmpty(ListItem.Property(HazzaBasic)) + String.IsEqual(ListItem.DBType,movie)">plugin://script.hazza.helper/row/?info=details&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
+		<value condition="!String.IsEmpty(ListItem.Property(HazzaBasic)) + String.IsEqual(ListItem.DBType,tvshow)">plugin://script.hazza.helper/row/?info=details&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
+	</variable>
+	<variable name="HazzaInfoLogo">
+		<value condition="!String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Art(clearlogo)]</value>
+		<value condition="$EXP[HazzaLookedUp]">$INFO[Container(5900).ListItem.Art(clearlogo)]</value>
+	</variable>
+	<variable name="HazzaInfoTrailer">
+		<value condition="!String.IsEmpty(ListItem.Trailer)">$INFO[ListItem.Trailer]</value>
+		<value condition="$EXP[HazzaLookedUp]">$INFO[Container(5900).ListItem.Trailer]</value>
+	</variable>
+	<variable name="HazzaInfoMeta">
+		<value condition="$EXP[HazzaLookedUp]">$INFO[ListItem.Year]$INFO[ListItem.Rating,   •   ]$INFO[Container(5900).ListItem.Duration(mins),   •   , min]$INFO[Container(5900).ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[Container(5900).ListItem.Mpaa,   •   ]$INFO[ListItem.Genre,   •   ]</value>
+		<value>$INFO[ListItem.Year]$INFO[ListItem.Rating,   •   ]$INFO[ListItem.Duration(mins),   •   , min]$INFO[ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[ListItem.Mpaa,   •   ]$INFO[ListItem.Genre,   •   ]</value>
+	</variable>
 	<variable name="HazzaSeasonsPath">
-		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://plugin.video.themoviedb.helper/?info=seasons&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;fanarttv=true&amp;nextpage=false&amp;widget=true</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://script.hazza.helper/row/?info=seasons&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]</value>
 	</variable>
 	<variable name="HazzaEpisodesPath">
-		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;season=$INFO[Window(home).Property(Hazza.Season)]&amp;fanarttv=true&amp;nextpage=false&amp;widget=true</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://script.hazza.helper/row/?info=episodes&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;season=$INFO[Window(home).Property(Hazza.Season)]</value>
 	</variable>
 	<variable name="HazzaMorePath">
-		<value condition="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.MoreLike)]</value>
-		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.UniqueID(tmdb)) + !String.IsEmpty(Window(home).Property(Hazza.InfoMore))">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;fanarttv=true&amp;nextpage=false&amp;widget=true&amp;length=$INFO[Window(home).Property(Hazza.MoreLike)]</value>
+		<value condition="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://script.hazza.helper/row/?info=recommendations&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;length=$INFO[Window(home).Property(Hazza.MoreLike)]</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.UniqueID(tmdb)) + !String.IsEmpty(Window(home).Property(Hazza.InfoMore))">plugin://script.hazza.helper/row/?info=recommendations&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;length=$INFO[Window(home).Property(Hazza.MoreLike)]</value>
 	</variable>
 	<variable name="HazzaHelperStatus">
 		<value condition="System.AddonIsEnabled(script.hazza.helper)">$INFO[System.AddonVersion(script.hazza.helper)]</value>

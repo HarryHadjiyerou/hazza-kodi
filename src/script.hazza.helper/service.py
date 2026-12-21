@@ -1,17 +1,21 @@
 """Runs once at login, then exits. Tells the skin what is in Favourites and what can be continued, picks the rows
-for the next start, and installs two small files if they are missing or out of date:
+for the next start, gets this visit's and the next one's rows ready while nobody is pressing anything (see rows.py),
+and installs two small files if they are missing or out of date:
 
 - the player file that lets TMDb Helper send playback to Red Light
 - the key map: holding OK opens Red Light's source list, and Esc works like Back on Home
 """
 import sqlite3
+from itertools import chain
 
 import xbmc
 import xbmcaddon
 import xbmcvfs
 
+import faves
 import favourites
 import progress
+import rows
 import variety
 
 RESOURCES = xbmcaddon.Addon().getAddonInfo("path") + "/resources/"
@@ -46,11 +50,38 @@ def install(source, folder):
     return True
 
 
+def prepare(now, later):
+    """Everything that the tabs are likely to show, the open ones first."""
+    wanted = variety.lists(now)
+    try:
+        owned = favourites.load()
+        wanted.update({query: ("poster",) for query in faves.seeds(owned)})
+        for kind in favourites.KINDS:
+            favourites.row(kind)  # makes the cards that are missing
+        for item in favourites.cards().values():  # favourites whose card was made from the quick version
+            if rows.is_basic(item):
+                full = rows.load("info=details&tmdb_type=%s&tmdb_id=%s"
+                                 % ("movie" if item["kind"] == "movie" else "tv", item["tmdb"]))
+                if full and not rows.is_basic(full[0]):
+                    favourites.remember(full[0])
+    except sqlite3.Error as error:
+        log("favourites: %s" % error)
+    basic = rows.tidy()[:20]
+    for query, names in chain(variety.lists(later).items() if later else (), ((query, ("poster",)) for query in basic)):
+        wanted.setdefault(query, names)
+    log("%d rows made ready" % rows.warm(wanted, xbmc.Monitor()))
+
+
 def main():
+    now, later = variety.current(), {}
+
+    def roll():
+        later.update(variety.roll())
+
     if not xbmc.getCondVisibility("System.HasAddon(plugin.video.redlight)"):
         log("Red Light is not installed, so films and episodes can't play", xbmc.LOGWARNING)
     for name, task in (("favourites", lambda: favourites.publish(favourites.load())), ("progress", progress.publish),
-                       ("rows", variety.roll)):
+                       ("rows", roll)):
         try:
             task()
         except sqlite3.Error as error:
@@ -64,6 +95,8 @@ def main():
         log("%s %s" % (source, "installed" if changed else "is up to date"))
         if changed and source.startswith("keymaps/"):
             xbmc.executebuiltin("Action(reloadkeymaps)")
+    if xbmc.getSkinDir() == "skin.hazza":
+        prepare(now, later)
 
 
 main()

@@ -8,7 +8,7 @@
 	<onload>ClearProperty(Hazza.MoreLike,home)</onload>
 	<onload>SetProperty(Hazza.This,;$INFO[ListItem.DBType]:$INFO[ListItem.UniqueID(tmdb)];,home)</onload>
 	<onunload>ClearProperty(Hazza.InfoMore,home)</onunload>
-	<onunload>SetProperty(Hazza.Trailer,"$INFO[ListItem.Trailer]",home)</onunload>
+	<onunload>SetProperty(Hazza.Trailer,"$VAR[HazzaInfoTrailer]",home)</onunload>
 	<controls>
 		<control type="group">
 			<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
@@ -46,7 +46,7 @@
 				<width>620</width>
 				<height>150</height>
 				<aspectratio align="left" aligny="bottom">keep</aspectratio>
-				<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+				<texture background="true">$VAR[HazzaInfoLogo]</texture>
 			</control>
 			<control type="label">
 				<left>80</left>
@@ -56,7 +56,7 @@
 				<aligny>bottom</aligny>
 				<font>hazza_hero</font>
 				<label>$INFO[ListItem.Title]</label>
-				<visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
+				<visible>String.IsEmpty(ListItem.Art(clearlogo)) + ![[$EXP[HazzaLookedUp]] + !String.IsEmpty(Container(5900).ListItem.Art(clearlogo))]</visible>
 			</control>
 			<control type="label">
 				<left>80</left>
@@ -65,7 +65,7 @@
 				<height>32</height>
 				<font>hazza_meta</font>
 				<textcolor>text_secondary</textcolor>
-				<label>$VAR[HazzaEpisodeOf]$INFO[ListItem.Year]$INFO[ListItem.Rating,   •   ]$INFO[ListItem.Duration(mins),   •   , min]$INFO[ListItem.Property(TotalSeasons),   •   Seasons: ]$INFO[ListItem.Mpaa,   •   ]$INFO[ListItem.Genre,   •   ]</label>
+				<label>$VAR[HazzaEpisodeOf]$VAR[HazzaInfoMeta]</label>
 			</control>
 			<control type="textbox">
 				<left>80</left>
@@ -76,6 +76,17 @@
 				<textcolor>text_primary</textcolor>
 				<label>$INFO[ListItem.Plot]</label>
 				<autoscroll delay="6000" time="3000" repeat="8000">!System.Platform.Android</autoscroll>
+			</control>
+
+			<!-- Not seen: what is still missing from a title that was only just fetched -->
+			<control type="list" id="5900">
+				<left>-20</left>
+				<top>0</top>
+				<width>10</width>
+				<height>10</height>
+				<itemlayout width="10" height="10" />
+				<focusedlayout width="10" height="10" />
+				<content>$VAR[HazzaDetailsPath]</content>
 			</control>
 
 			<control type="grouplist" id="5000">
@@ -104,6 +115,13 @@
 					<param name="id" value="11" />
 					<param name="label" value="Play trailer" />
 					<param name="when" value="!String.IsEmpty(ListItem.Trailer)" />
+				</include>
+				<include content="HazzaTitleButton">
+					<param name="id" value="465" />
+					<param name="label" value="Play trailer" />
+					<param name="when" value="String.IsEmpty(ListItem.Trailer) + [$EXP[HazzaLookedUp]] + !String.IsEmpty(Container(5900).ListItem.Trailer)" />
+					<onclick>PlayMedia($INFO[Container(5900).ListItem.Trailer])</onclick>
+					<onclick>Dialog.Close(movieinformation)</onclick>
 				</include>
 				<include>HazzaFavouriteButton</include>
 				<include content="HazzaTitleButton">

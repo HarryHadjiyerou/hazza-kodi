@@ -3,6 +3,7 @@
 The picks go into skin settings and are used the next time Kodi starts, so Home never has to wait for this.
 """
 import json
+import os
 import random
 import sqlite3
 
@@ -12,11 +13,10 @@ import xbmcvfs
 
 import favourites
 import progress
+import rows as store
 
 HISTORY = "special://profile/addon_data/script.hazza.helper/history.json"
 FIRST, SLOTS = 3, 10  # Home's rows 3 to 12; the first two stay put
-TMDB = "plugin://plugin.video.themoviedb.helper/?"
-TAIL = "&fanarttv=true&nextpage=false&widget=true"
 GENRES = [  # title, kind, TMDb number, fewest votes, last page that is always full
     ("Action", "movie", 28, 200, 6), ("Adventure", "movie", 12, 200, 6), ("Animation", "movie", 16, 200, 5),
     ("Comedy", "movie", 35, 200, 6), ("Crime", "movie", 80, 200, 6), ("Documentary", "movie", 99, 50, 4),
@@ -32,7 +32,7 @@ PAGES = {"movies": 4, "tv": 3, "rated_movies": 8, "rated_tv": 6}  # shared by th
 
 
 def discover(kind, query, page, sort="popularity.desc"):
-    return "%sinfo=discover&tmdb_type=%s&%s&sort_by=%s&page=%d%s" % (TMDB, kind, query, sort, page, TAIL)
+    return "%sinfo=discover&tmdb_type=%s&%s&sort_by=%s&page=%d" % (store.ROW, kind, query, sort, page)
 
 
 def genre(entry, page, by_rating=False):
@@ -71,8 +71,8 @@ def because(rng):
             continue
         for kind, tmdb_id, title in rng.sample(found, min(2 - len(rows), len(found))):
             used.add((kind, tmdb_id))
-            rows.append((words + title, "%sinfo=recommendations&tmdb_type=%s&tmdb_id=%s%s"
-                         % (TMDB, "movie" if kind == "movie" else "tv", tmdb_id, TAIL)))
+            rows.append((words + title, "%sinfo=recommendations&tmdb_type=%s&tmdb_id=%s"
+                         % (store.ROW, "movie" if kind == "movie" else "tv", tmdb_id)))
     return rows
 
 
@@ -104,10 +104,32 @@ def read_history():
         return []
 
 
+def current():
+    """The skin settings that decide which rows this visit has."""
+    names = ["Hazza.Home.%d.Path" % slot for slot in range(FIRST, FIRST + SLOTS)] + ["Hazza.Page." + name for name in PAGES]
+    return {name: xbmc.getInfoLabel("Skin.String(%s)" % name) for name in names}
+
+
+def lists(values):
+    """What the rows of Home, Movies and TV load, in that order: {TMDb Helper parameters: pictures on the cards}."""
+    with open(os.path.join(os.path.dirname(__file__), "resources", "rows.json"), encoding="utf-8") as f:
+        fixed = json.load(f)
+    picked = [values.get("Hazza.Home.%d.Path" % slot, "") for slot in range(FIRST, FIRST + SLOTS)]
+    if all(path.startswith(store.ROW) for path in picked):
+        fixed["home"] = fixed["home"][:FIRST - 1] + [[path[len(store.ROW):], "poster"] for path in picked]
+    found = {}
+    for tab in ("home", "movies", "tv"):
+        for query, style in fixed[tab]:
+            for name in PAGES:
+                query = query.replace("{%s}" % name, values.get("Hazza.Page." + name) or "1")
+            found.setdefault(query, ("card", "clearlogo") if style == "large" else ("poster",))
+    return found
+
+
 def roll(now=False):
-    """Stores fresh picks for the next start; now=True also puts them on screen."""
+    """Stores fresh picks for the next start and returns them; now=True also puts them on screen."""
     if xbmc.getSkinDir() != "skin.hazza":
-        return
+        return {}
     rng, past = random.Random(), read_history()
     rows, picks = pick(rng, sum(past, []))
     values = {}
@@ -129,3 +151,4 @@ def roll(now=False):
     with xbmcvfs.File(HISTORY, "w") as f:
         f.write(json.dumps((past + [picks])[-2:]))
     xbmc.log("[Hazza] rows for %s: %s" % ("now" if now else "next start", ", ".join(title for title, _ in rows)), xbmc.LOGINFO)
+    return values

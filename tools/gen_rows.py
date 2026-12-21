@@ -2,13 +2,16 @@
 
 Every path was checked against TMDb Helper 5.4.16 and Red Light 3.3.9 (see docs/PHASE0_REPORT.md).
 """
+import json
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-OUT = Path(__file__).resolve().parent.parent / "src/skin.hazza/xml/Includes_HazzaRows.xml"
-TMDB = "plugin://plugin.video.themoviedb.helper/?"
+SRC = Path(__file__).resolve().parent.parent / "src"
+OUT = SRC / "skin.hazza/xml/Includes_HazzaRows.xml"
+LIST = SRC / "script.hazza.helper/resources/rows.json"  # tells the helper which rows to get ready
+ROW = "plugin://script.hazza.helper/row/?"  # hands the rest to TMDb Helper and keeps the answer (rows.py)
+HELPER = "plugin://script.hazza.helper/?"
 RED = "plugin://plugin.video.redlight/?"
-TAIL = "&fanarttv=true&nextpage=false&widget=true"  # fanarttv=true also brings logo, trailer and runtime
 FIRST_YEAR, LAST_YEAR = 1970, 2039
 
 
@@ -17,7 +20,7 @@ def prop(name):
 
 
 def tmdb(info, kind, extra=""):
-    return f"{TMDB}info={info}&tmdb_type={kind}{extra}{TAIL}"
+    return f"{ROW}info={info}&tmdb_type={kind}{extra}"
 
 
 def disc(kind, extra):
@@ -31,6 +34,7 @@ def genre(kind, gid, votes=200, varies=True):
 
 
 YEAR = f"$INFO[{prop('Year')}]"
+FAV = f"$INFO[{prop('FavKey')}]"
 FIND = "$INFO[Skin.String(Hazza.Search)]"
 # Red Light's own lists, which need no account: (Skin setting that says there is something to show, title, path),
 # then the stand-in for when there isn't. The helper's progress.py keeps those settings up to date.
@@ -92,9 +96,10 @@ ROWS = {
         ("Family", genre("tv", 10751, 100)),
     ],
     "favourites": [
-        ("Movies", RED + "mode=build_movie_list&action=favorites_movies"),
-        ("TV", RED + "mode=build_tvshow_list&action=favorites_tvshows"),
-        ("Based on your Faves", "plugin://script.hazza.helper/?info=based_on_faves"),
+        # The key changes with the list, which is what makes these rows load again
+        ("Movies", HELPER + f"info=favourites&kind=movie&v={FAV}"),
+        ("TV", HELPER + f"info=favourites&kind=tvshow&v={FAV}"),
+        ("Based on your Faves", HELPER + f"info=based_on_faves&v={FAV}"),
     ],
     "years": [
         (f"Movies from {YEAR}", disc("movie", f"primary_release_year={YEAR}&vote_count.gte=20")),
@@ -124,6 +129,15 @@ SHORT = "".join(f"\t\t\t\t<onclick>ClearProperty({name},home)</onclick>\n"
                 for name in ("Hazza.More.5501", "Hazza.More.5502", "Hazza.MoreRow"))
 
 
+# The panel at the top shows the focused title. There is one for all rows, so only one big picture is in memory.
+HERO = {name: value.replace("(id)", "({id})") for name, value in {
+    "Fanart": "$INFO[Container(id).ListItem.Art(fanart)]", "Logo": "$INFO[Container(id).ListItem.Art(clearlogo)]",
+    "Title": "$INFO[Container(id).ListItem.Title]", "Plot": "$INFO[Container(id).ListItem.Plot]",
+    "Meta": "$INFO[Container(id).ListItem.Year]$INFO[Container(id).ListItem.Rating,   •   ]"
+            "$INFO[Container(id).ListItem.Duration(mins),   •   , min]$INFO[Container(id).ListItem.Property(TotalSeasons),   •   Seasons: ]"
+            "$INFO[Container(id).ListItem.Mpaa,   •   ]$INFO[Container(id).ListItem.Genre,   •   ]"}.items()}
+
+
 def variable(name, *values):
     body = "".join(f'\t\t<value{f' condition="{c}"' if c else ""}>{escape(v)}</value>\n' for c, v in values)
     return f'\t<variable name="{name}">\n{body}\t</variable>\n'
@@ -136,14 +150,14 @@ def include(name, params, extra="", depth=3):
     return f'{pad}<include content="{name}">\n{body}{extra}{pad}</include>\n'
 
 
-def build_tab(number, tab, rows, variables):
+def build_tab(number, tab, rows, variables, heroes, moving, logos):
     gid, row_prop, count = 5000 + number * 100, prop(f"Row.{tab}"), len(rows)
-    lists, heroes, tops, y = "", "", [], 0
+    lists, tops, y = "", [], 0
     for r, (title, *rest) in enumerate(rows, 1):
         cid = gid + r
-        # Only the open tab's rows near the focused one get a path. Hiding a row isn't enough:
+        # Only rows near the focused one get a path, and none until the tab is opened. Hiding a row isn't enough:
         # Kodi loads every list in a window when it opens, visible or not.
-        near = f"Integer.IsLessOrEqual({row_prop},{r + 1})"
+        near = f"Integer.IsGreater({row_prop},0) + Integer.IsLessOrEqual({row_prop},{r + 1})"
         if r > 2:
             near += (f" + [Integer.IsGreaterOrEqual({row_prop},{r - 1}) | "
                      f"[!$EXP[HazzaLite] + Integer.IsGreaterOrEqual({row_prop},{r - 2})]]")
@@ -152,7 +166,15 @@ def build_tab(number, tab, rows, variables):
         near += GATE.get(tab, "")
         if tab in COUNTED and r > 8:
             near += " + " + LIMITS[8 if r < 11 else 10]
-        load = f"String.IsEqual({prop('Tab')},{tab}) + {near}"
+        # Once loaded, a row keeps its path: Kodi would run the whole list again if it came back. The cards of rows
+        # that are out of sight are swapped for empty ones ("show"), which is the only way to give their memory back.
+        load = f"[[{near}] | Integer.IsGreater(Container({cid}).NumItems,0)]" + GATE.get(tab, "")
+        show = f"String.IsEqual({prop('Tab')},{tab}) + {near}"
+        here = f"String.IsEqual({prop('Tab')},{tab}) + Integer.IsEqual({row_prop},{r})"
+        for name, value in HERO.items():
+            heroes[name].append((here, value.format(id=cid)))
+        moving.append(f"[{here} + Container({cid}).Scrolling]")
+        logos.append(f"[{here} + !String.IsEmpty(Container({cid}).ListItem.Art(clearlogo))]")
         style = rest[1] if len(rest) > 1 else rest[0] if isinstance(title, tuple) else "poster"
         if isinstance(title, tuple):
             (setting, label1, path1), (label2, path2) = title
@@ -171,14 +193,15 @@ def build_tab(number, tab, rows, variables):
         paths = [(when, path if path.startswith(RED) else path + more) for when, path in paths]
         variables.append(variable(f"HazzaPath_{cid}", *paths))
         lists += include(f"HazzaRow_{style}", {
-            "id": cid, "top": y, "label": label, "path": f"$VAR[HazzaPath_{cid}]", "near": near,
+            "id": cid, "top": y, "label": label, "path": f"$VAR[HazzaPath_{cid}]", "near": near, "show": show,
+            # Kodi reloads unsorted rows whenever a video starts or stops. Only "Continue Watching" needs that; the rest
+            # are "sorted" by something that is the same for every title.
+            "sort": "" if isinstance(title, tuple) else "programcount",
             "row": r, "prop": row_prop, "rowname": f"Hazza.Row.{tab}",
             "nav": 9000 + number, "up": cid - 1 if r > 1 else ABOVE.get(tab, 9000 + number), "down": cid + 1 if r < count else cid,
             **dict(zip(("up_if", "up_else"), SKIP_UP.get((tab, r), ("true", cid)))),
             **dict(zip(("down_if", "down_else"), SKIP_DOWN.get((tab, r), (LIMITS.get(r, "true") if tab in COUNTED and r < count else "true", cid)))),
             "first": FIRST.get(tab, 1)}, depth=4)
-        heroes += include("HazzaHeroCompact" if tab in ABOVE else "HazzaHero",
-                          {"id": cid, "when": f"Integer.IsEqual({row_prop},{r})"})
         tops.append(y)
         y += PITCH[style]
     slides = "".join(
@@ -197,7 +220,9 @@ def build_tab(number, tab, rows, variables):
     return (f'\t<include name="HazzaTab_{tab}">\n\t\t<control type="group" id="{gid}">\n'
             f'\t\t\t<defaultcontrol>{gid + 1}</defaultcontrol>\n'
             f'\t\t\t<visible>String.IsEqual({prop("Tab")},{tab})</visible>\n'
-            f'\t\t\t<animation effect="fade" start="0" end="100" time="150">Visible</animation>\n{heroes}'
+            f'\t\t\t<animation effect="fade" start="0" end="100" time="150">Visible</animation>\n'
+            # Keeps the tab alive just long enough to let go of its pictures
+            f'\t\t\t<animation effect="fade" start="100" end="0" time="60">Hidden</animation>\n'
             f'\t\t\t<control type="group">\n\t\t\t\t<top>462</top>\n{slides}{lists}\t\t\t</control>\n'
             + guard(91, top, height, 420, -90, -1, f"Integer.IsGreater({row_prop},1)")
             + guard(92, 880, 200, 1030, 90, 1, (f"[Integer.IsLess({row_prop},8) | [Integer.IsLess({row_prop},10) + {LIMITS[8]}] | [Integer.IsLess({row_prop},{count}) + {LIMITS[10]}]]"
@@ -207,8 +232,8 @@ def build_tab(number, tab, rows, variables):
 
 
 def main():
-    variables = []
-    tabs = "".join(build_tab(n, tab, rows, variables) for n, (tab, rows) in enumerate(ROWS.items(), 1))
+    variables, heroes, moving, logos = [], {name: [] for name in HERO}, [], []
+    tabs = "".join(build_tab(n, tab, rows, variables, heroes, moving, logos) for n, (tab, rows) in enumerate(ROWS.items(), 1))
     now = "Integer.IsGreaterOrEqual(System.Date(yyyy),{})"
     decades = range(LAST_YEAR // 10 * 10, FIRST_YEAR - 1, -10)
     years = "".join(
@@ -230,10 +255,21 @@ def main():
     OUT.write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<!-- Generated by tools/gen_rows.py: change the table there, not this file -->\n<includes>\n'
-        + "".join(variables) + f'\t<variable name="HazzaThisDecade">\n{this_decade}\t</variable>\n' + tabs
+        + "".join(variables) + "".join(variable(f"HazzaHero{name}", *values) for name, values in heroes.items())
+        + f'\t<expression name="HazzaHeroMoving">{" | ".join(moving)}</expression>\n'
+        + f'\t<expression name="HazzaHeroHasLogo">{" | ".join(logos)}</expression>\n'
+        + f'\t<variable name="HazzaThisDecade">\n{this_decade}\t</variable>\n' + tabs
         + f'\t<include name="HazzaYearItems">\n\t\t<content>\n{years}\t\t</content>\n\t</include>\n'
         + f'\t<include name="HazzaDecadeItems">\n\t\t<content>\n{chips}\t\t</content>\n\t</include>\n</includes>\n',
         encoding="utf-8")
+    def plain(path):
+        for name in ("movies", "tv", "rated_movies", "rated_tv"):
+            path = path.replace(page(name), "&page={%s}" % name)
+        return path.removeprefix(ROW)
+
+    ready = {tab: [[plain(row[0][1][1]), "large"] if isinstance(row[0], tuple) else [plain(row[1]), row[2] if len(row) > 2 else "poster"]
+                   for row in ROWS[tab]] for tab in COUNTED}
+    LIST.write_text(json.dumps(ready, indent=1), encoding="utf-8")
     print(OUT.name, OUT.stat().st_size, "bytes,", sum(map(len, ROWS.values())), "rows")
 
 

@@ -5,11 +5,6 @@
 	<onload condition="String.IsEqual(Skin.String(Hazza.Profile),lite) | [String.IsEmpty(Skin.String(Hazza.Profile)) + System.Platform.Android]">SetProperty(Hazza.Profile,lite,home)</onload>
 	<onload condition="String.IsEqual(Skin.String(Hazza.Profile),standard) | [String.IsEmpty(Skin.String(Hazza.Profile)) + !System.Platform.Android]">SetProperty(Hazza.Profile,standard,home)</onload>
 	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Row.home))">SetProperty(Hazza.Row.home,1,home)</onload>
-	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Row.movies))">SetProperty(Hazza.Row.movies,1,home)</onload>
-	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Row.tv))">SetProperty(Hazza.Row.tv,1,home)</onload>
-	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Row.favourites))">SetProperty(Hazza.Row.favourites,1,home)</onload>
-	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Row.years))">SetProperty(Hazza.Row.years,1,home)</onload>
-	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Row.search))">SetProperty(Hazza.Row.search,1,home)</onload>
 	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Decade))">SetProperty(Hazza.Decade,$VAR[HazzaThisDecade],home)</onload>
 	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Year))">SetProperty(Hazza.Year,$INFO[System.Date(yyyy)],home)</onload>
 	<onload condition="String.IsEmpty(Window(home).Property(Hazza.Tab))">SetProperty(Hazza.Tab,home,home)</onload>
@@ -48,6 +43,8 @@
 			<include>FullScreenDimensions</include>
 			<texture colordiffuse="bg">hazza/white.png</texture>
 		</control>
+		<include>HazzaHero</include>
+		<include>HazzaHeroCompact</include>
 		<include>HazzaTab_home</include>
 		<include>HazzaTab_movies</include>
 		<include>HazzaTab_tv</include>

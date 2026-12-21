@@ -33,14 +33,14 @@ If Kodi says **Could not connect to repository**, close Kodi fully, open it agai
 ## Good to know
 
 - Red Light's own windows, such as its source list, keep their own look.
+- Rows are saved on the device, so they open at once. They are chosen when Kodi starts, and one that has never been shown takes a moment the first time. For a few minutes after Kodi starts, Hazza gets the other rows ready whenever nothing is being pressed, then stops.
 - Favourites and Continue Watching come from Red Light on that device, so each device has its own.
-- Rows are chosen when Kodi starts, so a new row can take a moment to load the first time.
 - Clicks while you move around are Kodi's own. To silence them, go to Settings › System › Audio and set **Play GUI sounds** to **Never**.
 - Hazza hosts no films or TV. Titles and artwork come from TMDb, through the TMDb Helper add-on.
 
 ## Making changes
 
-Edit the files in `src/`, raise the version in that add-on's `addon.xml`, then run `python tools/build.py`. It writes the site in `docs/`, which GitHub Pages serves. The rows are listed in `tools/gen_rows.py`.
+Edit the files in `src/`, raise the version in that add-on's `addon.xml`, then run `python tools/build.py`. It writes the site in `docs/`, which GitHub Pages serves. The rows are listed in `tools/gen_rows.py`; run it after changing them.
 
 ## Licences
 

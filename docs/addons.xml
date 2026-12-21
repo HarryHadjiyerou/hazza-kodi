@@ -19,7 +19,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.hazza.helper" version="0.4.0" name="Hazza Helper" provider-name="Harry">
+<addon id="script.hazza.helper" version="0.5.0" name="Hazza Helper" provider-name="Harry">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="plugin.video.themoviedb.helper" version="5.4.16"/>
@@ -33,16 +33,16 @@
 		<platform>all</platform>
 		<license>GPL-2.0-or-later</license>
 		<summary lang="en_GB">Small helper for the Hazza skin</summary>
-		<description lang="en_GB">Plays films and episodes through Red Light, opens its source list when you hold OK, keeps Favourites up to date, suggests titles based on them and picks fresh rows for Home. Nothing keeps running in the background.</description>
+		<description lang="en_GB">Plays films and episodes through Red Light, opens its source list when you hold OK, keeps Favourites up to date, suggests titles based on them and picks fresh rows for Home. After Kodi starts it gets rows ready while nothing is being pressed, then stops.</description>
 		<assets>
 			<icon>icon.png</icon>
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.hazza" version="0.4.0" name="Hazza" provider-name="Harry">
+<addon id="skin.hazza" version="0.5.0" name="Hazza" provider-name="Harry">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="script.hazza.helper" version="0.4.0"/>
+		<import addon="script.hazza.helper" version="0.5.0"/>
 		<import addon="plugin.video.themoviedb.helper" version="5.4.16"/>
 		<import addon="plugin.video.youtube" version="7.0.0"/>
 	</requires>

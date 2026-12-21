@@ -19,9 +19,10 @@ import xbmcgui
 
 import favourites
 import progress
+import rows
 import variety
 
-ART = ("poster", "fanart", "clearlogo", "landscape", "thumb")
+ART = ("poster", "fanart", "card", "clearlogo", "landscape", "thumb")
 RED_LIGHT = "plugin.video.redlight"
 TITLE_PLAY = "5010"
 TITLE_LISTS = ("5802", "5901")
@@ -32,18 +33,19 @@ def reader(list_id=""):
     return lambda name: xbmc.getInfoLabel("%s.%s" % (prefix, name))
 
 
+def number(text, kind):
+    try:
+        return kind(text.replace(",", ""))
+    except ValueError:
+        return kind(0)
+
+
 def open_title(list_id):
     info = reader(list_id)
-
-    def number(text, kind):
-        try:
-            return kind(text.replace(",", ""))
-        except ValueError:
-            return kind(0)
-
     item = xbmcgui.ListItem(info("Label"), path=info("FileNameAndPath"))
     item.setArt({name: info("Art(%s)" % name) for name in ART if info("Art(%s)" % name)})
-    item.setProperty("TotalSeasons", info("Property(TotalSeasons)"))
+    for name in ("TotalSeasons", "HazzaBasic"):
+        item.setProperty(name, info("Property(%s)" % name))
     tag = item.getVideoInfoTag()
     tag.setMediaType(info("DBType"))
     tag.setTitle(info("Title") or info("Label"))
@@ -88,6 +90,25 @@ def play(found, autoplay):
     xbmc.executebuiltin("RunPlugin(plugin://%s/?%s)" % (RED_LIGHT, link))
 
 
+def card(info, kind, tmdb_id, title):
+    """The open title as it will look on the Favourites tab. What the title page had to look up is in list 5900."""
+    looked_up = reader("5900")
+    same = looked_up("UniqueID(tmdb)") == tmdb_id  # the list can still hold the title before this one
+
+    def find(name):
+        return info(name) or (looked_up(name) if same else "")
+
+    found = {
+        "kind": kind, "tmdb": tmdb_id, "title": title, "label": title,
+        "path": info("FileNameAndPath") or info("FolderPath"),
+        "plot": info("Plot"), "year": number(info("Year"), int), "rating": number(info("Rating"), float),
+        "runtime": number(find("Duration(mins)"), int) * 60, "mpaa": find("Mpaa"),
+        "genre": [genre for genre in info("Genre").split(" / ") if genre], "trailer": find("Trailer"),
+        "seasons": find("Property(TotalSeasons)"),
+        "art": rows.pictures({name: find("Art(%s)" % name) for name in ("poster", "fanart", "clearlogo")})}
+    return {name: value for name, value in found.items() if value}
+
+
 def favourite():
     """The title page's Favourites button: adds at once, asks before removing."""
     info = reader()
@@ -96,14 +117,13 @@ def favourite():
         return
     try:
         if (kind, tmdb_id) not in [row[:2] for row in favourites.load()]:
+            favourites.remember(card(info, kind, tmdb_id, title))
             favourites.add(kind, tmdb_id, title)
         elif xbmcgui.Dialog().yesno(title, "Remove from Favourites?", nolabel="Keep", yeslabel="Remove"):
             favourites.remove(kind, tmdb_id)
         else:
             return
-        favourites.publish(favourites.load())
-        if xbmc.getInfoLabel("Window(home).Property(Hazza.Tab)") == "favourites":
-            xbmc.executebuiltin("UpdateLibrary(video,special://skin/foo)")  # reloads the rows behind the title page
+        favourites.publish(favourites.load())  # this also makes the rows on the Favourites tab load again
     except sqlite3.Error as error:
         # The database isn't what Hazza expects, so leave it to Red Light
         xbmc.log("[Hazza] favourites: %s" % error, xbmc.LOGWARNING)
