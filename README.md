@@ -15,11 +15,13 @@ You need Kodi 21 and Red Light, already set up.
 
 3. **Install the repository.** Go to Settings › Add-ons › **Install from zip file** › **hazza** and choose `repository.hazza-1.0.0.zip`.
 4. **Install the skin.** Go to **Install from repository** › **Hazza Repository** › **Look and feel** › **Skin** › **Hazza** › **Install**. Kodi also installs what it needs: Hazza Helper, TMDb Helper and YouTube.
-5. **Switch to it.** Answer **Yes** when Kodi asks to keep the skin.
+5. **Switch to it.** Kodi asks whether to switch to this skin, then whether to keep it. Choose **Yes** both times. **No** is highlighted to start with.
 6. **Restart Kodi.** This finishes the setup.
 7. **Set the size limits.** In Hazza, choose the cog, then Interface › Skin › **Configure skin**. Set the largest film to `15000` (15 GB) and the largest TV episode to `10000` (10 GB). Until you do, Red Light can pick a file of any size.
 
 Kodi updates Hazza by itself after that.
+
+If Kodi says **Could not connect to repository**, close Kodi fully, open it again and retry from step 4.
 
 ## Using it
 
