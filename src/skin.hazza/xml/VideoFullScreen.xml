@@ -4,8 +4,6 @@
 	<!-- Back normally leaves a video playing behind the menus. A trailer stops instead, on a timer:
 	     stopping it right here would make Kodi go back twice, to a blank screen. -->
 	<onunload condition="!String.IsEmpty(Player.Filenameandpath) + String.IsEqual(Player.Filenameandpath,Window(home).Property(Hazza.Trailer))">AlarmClock(HazzaTrailer,PlayerControl(Stop),00:00,silent)</onunload>
-	<!-- Once Red Light has saved your place, check whether there is something to continue -->
-	<onunload condition="!String.IsEqual(Player.Filenameandpath,Window(home).Property(Hazza.Trailer))">AlarmClock(HazzaProgress,RunScript(script.hazza.helper,progress),00:05,silent)</onunload>
 	<controls>
 		<control type="group" id="0">
 			<control type="label" id="10">

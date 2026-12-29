@@ -129,10 +129,8 @@
 				<param name="next" value="9007" />
 				<onclick>SetProperty(Hazza.Tab,search,home)</onclick>
 				<onclick>SetProperty(Hazza.Row.search,1,home)</onclick>
-				<onclick>Skin.SetString(Hazza.Search)</onclick>
-				<onclick>ClearProperty(Hazza.More.5601,home)</onclick>
-				<onclick>ClearProperty(Hazza.More.5602,home)</onclick>
-				<onclick>ClearProperty(Hazza.MoreRow,home)</onclick>
+				<include>HazzaSearchClear</include>
+				<onclick>AlarmClock(HazzaSearchOpen,SetFocus(5650,0,absolute),00:00,silent)</onclick>
 			</include>
 			<include content="HazzaNavIcon">
 				<param name="id" value="9007" />

@@ -19,7 +19,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.hazza.helper" version="0.5.0" name="Hazza Helper" provider-name="Harry">
+<addon id="script.hazza.helper" version="0.6.0" name="Hazza Helper" provider-name="Harry">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 		<import addon="plugin.video.themoviedb.helper" version="5.4.16"/>
@@ -39,10 +39,10 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.hazza" version="0.5.0" name="Hazza" provider-name="Harry">
+<addon id="skin.hazza" version="0.6.0" name="Hazza" provider-name="Harry">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="script.hazza.helper" version="0.5.0"/>
+		<import addon="script.hazza.helper" version="0.6.0"/>
 		<import addon="plugin.video.themoviedb.helper" version="5.4.16"/>
 		<import addon="plugin.video.youtube" version="7.0.0"/>
 	</requires>

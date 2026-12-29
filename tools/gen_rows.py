@@ -3,6 +3,7 @@
 Every path was checked against TMDb Helper 5.4.16 and Red Light 3.3.9 (see docs/PHASE0_REPORT.md).
 """
 import json
+import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -11,7 +12,6 @@ OUT = SRC / "skin.hazza/xml/Includes_HazzaRows.xml"
 LIST = SRC / "script.hazza.helper/resources/rows.json"  # tells the helper which rows to get ready
 ROW = "plugin://script.hazza.helper/row/?"  # hands the rest to TMDb Helper and keeps the answer (rows.py)
 HELPER = "plugin://script.hazza.helper/?"
-RED = "plugin://plugin.video.redlight/?"
 FIRST_YEAR, LAST_YEAR = 1970, 2039
 
 
@@ -35,14 +35,27 @@ def genre(kind, gid, votes=200, varies=True):
 
 YEAR = f"$INFO[{prop('Year')}]"
 FAV = f"$INFO[{prop('FavKey')}]"
-FIND = "$INFO[Skin.String(Hazza.Search)]"
-# Red Light's own lists, which need no account: (Skin setting that says there is something to show, title, path),
-# then the stand-in for when there isn't. The helper's progress.py keeps those settings up to date.
-CONTINUE = (("Hazza.Continue", "Continue Watching", RED + "mode=build_continue_watching"),
+FIND = f"$INFO[{prop('Query')}]"
+
+
+def kept(name):
+    """Red Light's own lists, which need no account, as the helper last kept them (progress.py). The skin must never ask
+    Red Light itself: that is slow, and it crashes Kodi when two rows do it at once. The setting is empty when there is
+    nothing to show, and changes with the list, which makes the row load again."""
+    return f"Hazza.Kept.{name}", HELPER + f"info=progress&list={name}&v=$INFO[Skin.String(Hazza.Kept.{name})]"
+
+
+def first(name, title):
+    setting, path = kept(name)
+    return setting, title, path
+
+
+# What to show, then the stand-in for when there is nothing
+CONTINUE = (first("continue", "Continue Watching"),
             ("Trending Films", tmdb("trending_week", "movie")))
-FILMS = (("Hazza.Films", "Continue Watching", RED + "mode=build_movie_list&action=in_progress_movies"),
+FILMS = (first("films", "Continue Watching"),
          ("Trending Films", tmdb("trending_week", "movie")))
-NEXT_UP = (("Hazza.NextUp", "Next Up", RED + "mode=build_next_episode"),
+NEXT_UP = (first("nextup", "Next Up"),
            ("Trending TV", tmdb("trending_week", "tv")))
 
 
@@ -106,21 +119,23 @@ ROWS = {
         (f"TV from {YEAR}", disc("tv", f"first_air_date_year={YEAR}&vote_count.gte=5")),
     ],
     "search": [
-        ("Movies", tmdb("search", "movie", f"&query={FIND}")),
-        ("TV", tmdb("search", "tv", f"&query={FIND}")),
+        ("Movies", HELPER + f"info=search&kind=movie&query={FIND}"),
+        ("TV", HELPER + f"info=search&kind=tvshow&query={FIND}"),
     ],
 }
 PITCH = {"large": 372, "poster": 410}       # row height including its title and the gap below
-ABOVE = {"years": 5552, "search": 5651}     # what Up reaches from a tab's first row, if not the nav
-# Favourites rows can be empty, so Up and Down step over them: row -> (when to use the normal target, or else this one)
-SKIP_UP = {("favourites", 2): ("$EXP[HazzaFavMovies]", 9004), ("favourites", 3): ("$EXP[HazzaFavTV]", 5401)}
-SKIP_DOWN = {("favourites", 1): ("$EXP[HazzaFavTV]", 5403)}
+ABOVE = {"years": 5552}     # what Up reaches from a tab's first row, if not the nav
+# Favourites and Search rows can be empty, so Up and Down step over them: row -> (when to use the normal target, or else this one)
+SKIP_UP = {("favourites", 2): ("$EXP[HazzaFavMovies]", 9004), ("favourites", 3): ("$EXP[HazzaFavTV]", 5401),
+           ("search", 2): ("Integer.IsGreater(Container(5601).NumItems,0)", 9006)}
+SKIP_DOWN = {("favourites", 1): ("$EXP[HazzaFavTV]", 5403),
+             ("search", 1): ("Integer.IsGreater(Container(5602).NumItems,0)", 5601)}
 # Tabs that follow the "rows" setting (8, 10 or 12), and what must be true for a row past each limit
 COUNTED = ("home", "movies", "tv")
 LIMITS = {8: "$EXP[HazzaRows10]", 10: "$EXP[HazzaRows12]"}
 PICKED = range(3, 13)                       # the Home rows that the helper picks
 FIRST = {"favourites": "$VAR[HazzaFirstFav]"}  # the row a tab opens on, if not 1
-GATE = {"search": " + !String.IsEmpty(Skin.String(Hazza.Search))",
+GATE = {"search": f" + !String.IsEmpty({prop('Query')})",
         "years": f" + !String.IsEmpty({prop('Year')})"}
 
 
@@ -171,10 +186,16 @@ def build_tab(number, tab, rows, variables, heroes, moving, logos):
         load = f"[[{near}] | Integer.IsGreater(Container({cid}).NumItems,0)]" + GATE.get(tab, "")
         show = f"String.IsEqual({prop('Tab')},{tab}) + {near}"
         here = f"String.IsEqual({prop('Tab')},{tab}) + Integer.IsEqual({row_prop},{r})"
-        for name, value in HERO.items():
-            heroes[name].append((here, value.format(id=cid)))
-        moving.append(f"[{here} + Container({cid}).Scrolling]")
-        logos.append(f"[{here} + !String.IsEmpty(Container({cid}).ListItem.Art(clearlogo))]")
+        if tab != "search":  # its keyboard is where the big picture would be
+            for name, value in HERO.items():
+                heroes[name].append((here, value.format(id=cid)))
+            moving.append(f"[{here} + Container({cid}).Scrolling]")
+            logos.append(f"[{here} + !String.IsEmpty(Container({cid}).ListItem.Art(clearlogo))]")
+            if tab in COUNTED and r == 1:  # until the first row is there, the next one fills the screen
+                waiting = f"{here} + Integer.IsEqual(Container({cid}).NumItems,0)"
+                for name, value in HERO.items():
+                    heroes[name].insert(-1, (waiting, value.format(id=cid + 1)))
+                logos.append(f"[{waiting} + !String.IsEmpty(Container({cid + 1}).ListItem.Art(clearlogo))]")
         style = rest[1] if len(rest) > 1 else rest[0] if isinstance(title, tuple) else "poster"
         if isinstance(title, tuple):
             (setting, label1, path1), (label2, path2) = title
@@ -190,15 +211,27 @@ def build_tab(number, tab, rows, variables, heroes, moving, logos):
             paths = ((f"{load} + {ready}", path1), (load, path2))
         # At a row's end, the hazza_more timer (Timers.xml) asks for more pages of that one row
         more = f"&length=$INFO[{prop(f'More.{cid}')}]"
-        paths = [(when, path if path.startswith(RED) else path + more) for when, path in paths]
+        paths = [(when, path if re.search("info=(progress|search)", path) else path + more) for when, path in paths]
+        if tab in COUNTED and r <= 2:  # the hazza_rescue timer asks again when one of these stays empty
+            paths = [(when, path + f"&again=$INFO[{prop(f'Again.{cid}')}]") for when, path in paths]
+        if tab == "search":
+            # The TV row waits for the films row, which finds both (search.py). Results stay up until the next ones are in.
+            kind = "movie" if r == 1 else "tvshow"
+            load = near + ("" if r == 1 else f" + String.IsEqual({prop('Found.movie')},{prop('Query')})")
+            paths = [(load, paths[0][1])]
+            # (Kodi doesn't load rows that are hidden, so only the cards wait for the results.)
+            near, show = f"!String.IsEmpty({prop('Query')})", f"!String.IsEmpty({prop(f'Found.{kind}')})"
         variables.append(variable(f"HazzaPath_{cid}", *paths))
         lists += include(f"HazzaRow_{style}", {
             "id": cid, "top": y, "label": label, "path": f"$VAR[HazzaPath_{cid}]", "near": near, "show": show,
-            # Kodi reloads unsorted rows whenever a video starts or stops. Only "Continue Watching" needs that; the rest
-            # are "sorted" by something that is the same for every title.
-            "sort": "" if isinstance(title, tuple) else "programcount",
+            # Kodi reloads unsorted rows whenever a video starts or stops. None of these need that, so they are "sorted" by
+            # something that is the same for every title.
+            "sort": "programcount",
+            # The search rows sit to the right of the keyboard, one above the other
+            **(dict(width=1244, arrow=1236, past="false", left=5650, heading=show) if tab == "search" else
+               dict(width=1864, arrow=1856, past=f"Integer.IsGreater({row_prop},{r})", left="noop", heading="true")),
             "row": r, "prop": row_prop, "rowname": f"Hazza.Row.{tab}",
-            "nav": 9000 + number, "up": cid - 1 if r > 1 else ABOVE.get(tab, 9000 + number), "down": cid + 1 if r < count else cid,
+            "nav": 5650 if tab == "search" else 9000 + number, "up": cid - 1 if r > 1 else ABOVE.get(tab, 9000 + number), "down": cid + 1 if r < count else cid,
             **dict(zip(("up_if", "up_else"), SKIP_UP.get((tab, r), ("true", cid)))),
             **dict(zip(("down_if", "down_else"), SKIP_DOWN.get((tab, r), (LIMITS.get(r, "true") if tab in COUNTED and r < count else "true", cid)))),
             "first": FIRST.get(tab, 1)}, depth=4)
@@ -207,6 +240,8 @@ def build_tab(number, tab, rows, variables, heroes, moving, logos):
     slides = "".join(
         f'\t\t\t\t<animation effect="slide" end="0,-{tops[r] - tops[r - 1]}" time="200" tween="cubic" easing="out" '
         f'condition="Integer.IsGreaterOrEqual({row_prop},{r + 1})">Conditional</animation>\n' for r in range(1, count))
+    if tab == "search":
+        slides = ""
 
     def guard(suffix, top, height, icon_top, angle, step, more):
         """Mouse only: covers the hero or the peeking row, so hovering there can't make rows run away."""
@@ -216,6 +251,7 @@ def build_tab(number, tab, rows, variables, heroes, moving, logos):
                                            "angle": angle, "group": gid, "nav": 9000 + number, "more": more,
                                            "rowname": f"Hazza.Row.{tab}", "first": FIRST.get(tab, 1)}, clicks)
 
+    place = "\t\t\t\t<left>620</left>\n\t\t\t\t<top>150</top>\n" if tab == "search" else "\t\t\t\t<top>462</top>\n"
     top, height = (250, 200) if tab in ABOVE else (130, 320)
     return (f'\t<include name="HazzaTab_{tab}">\n\t\t<control type="group" id="{gid}">\n'
             f'\t\t\t<defaultcontrol>{gid + 1}</defaultcontrol>\n'
@@ -223,11 +259,11 @@ def build_tab(number, tab, rows, variables, heroes, moving, logos):
             f'\t\t\t<animation effect="fade" start="0" end="100" time="150">Visible</animation>\n'
             # Keeps the tab alive just long enough to let go of its pictures
             f'\t\t\t<animation effect="fade" start="100" end="0" time="60">Hidden</animation>\n'
-            f'\t\t\t<control type="group">\n\t\t\t\t<top>462</top>\n{slides}{lists}\t\t\t</control>\n'
-            + guard(91, top, height, 420, -90, -1, f"Integer.IsGreater({row_prop},1)")
+            f'\t\t\t<control type="group">\n{place}{slides}{lists}\t\t\t</control>\n'
+            + ("" if tab == "search" else guard(91, top, height, 420, -90, -1, f"Integer.IsGreater({row_prop},1)")
             + guard(92, 880, 200, 1030, 90, 1, (f"[Integer.IsLess({row_prop},8) | [Integer.IsLess({row_prop},10) + {LIMITS[8]}] | [Integer.IsLess({row_prop},{count}) + {LIMITS[10]}]]"
                                              if tab in COUNTED else f"Integer.IsLess({row_prop},{count})")
-                    + (f" + Integer.IsGreater(Container({gid + 2}).NumItems,0)" if count == 2 else ""))
+                    + (f" + Integer.IsGreater(Container({gid + 2}).NumItems,0)" if count == 2 else "")))
             + f'\t\t\t<include>HazzaExtras_{tab}</include>\n\t\t</control>\n\t</include>\n')
 
 

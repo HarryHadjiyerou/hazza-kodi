@@ -16,6 +16,7 @@ import xbmcvfs
 
 FOLDER = xbmcvfs.translatePath("special://profile/addon_data/script.hazza.helper/")
 KEPT = FOLDER + "rows/"
+PROGRESS = FOLDER + "progress.json"  # Continue Watching and Next Up, made by progress.py
 ROW = "plugin://script.hazza.helper/row/?"
 SOURCE = "plugin://plugin.video.themoviedb.helper/?"
 DAY = 86400
@@ -61,6 +62,7 @@ def slim(item):
         "plot": item.get("plot"), "year": item.get("year"), "rating": round(item.get("rating") or 0, 1),
         "runtime": item.get("runtime"), "mpaa": item.get("mpaa"), "genre": item.get("genre"),
         "trailer": item.get("trailer"), "seasons": item.get("customproperties", {}).get("totalseasons"),
+        "progress": item.get("customproperties", {}).get("watchedprogress"),
         "art": pictures(art), "played": item.get("playcount"), "show": item.get("showtitle")}
     found = {name: value for name, value in found.items() if value}
     if kind in ("season", "episode"):
@@ -68,13 +70,18 @@ def slim(item):
     return found
 
 
-def listing(directory, extra=(), end=None):
+def ask(directory, extra=(), end=None):
+    """What another add-on lists, or None if it failed."""
     params = {"directory": directory, "media": "video", "properties": FIELDS + list(extra)}
     if end:
         params["limits"] = {"start": 0, "end": end}
     request = {"jsonrpc": "2.0", "id": 1, "method": "Files.GetDirectory", "params": params}
-    found = json.loads(xbmc.executeJSONRPC(json.dumps(request))).get("result", {}).get("files") or []
-    return [slim(item) for item in found]
+    result = json.loads(xbmc.executeJSONRPC(json.dumps(request))).get("result")
+    return None if result is None else result.get("files") or []
+
+
+def listing(directory, extra=(), end=None):
+    return [slim(item) for item in ask(directory, extra, end) or []]
 
 
 def fetch(query, full):
@@ -98,6 +105,20 @@ def read(query):
         return saved["items"], saved["full"], time.time() - os.path.getmtime(path)
     except (OSError, ValueError, KeyError):
         return None
+
+
+def read_json(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            saved = json.load(f)
+        return saved if isinstance(saved, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def read_progress():
+    saved = read_json(PROGRESS)
+    return saved if isinstance(saved.get("lists"), dict) else {}
 
 
 def write(path, data):
@@ -149,6 +170,10 @@ def list_item(item):
     li.setArt(get("art", {}))
     if get("seasons"):
         li.setProperty("TotalSeasons", str(item["seasons"]))
+    if get("progress"):
+        li.setProperty("WatchedProgress", str(item["progress"]))
+    if get("continuing"):
+        li.setProperty("HazzaContinuing", "1")  # its title page offers to take it off Continue Watching
     if is_basic(item):
         li.setProperty("HazzaBasic", "1")  # the title page looks up the rest
     tag = li.getVideoInfoTag()

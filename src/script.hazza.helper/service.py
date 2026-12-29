@@ -1,14 +1,19 @@
-"""Runs once at login, then exits. Tells the skin what is in Favourites and what can be continued, picks the rows
+"""Runs once at login, then exits. It first leaves Kodi alone for a while: other add-ons start at the same time, and on a
+Fire TV that is enough to hold up Home. Then it tells the skin what is in Favourites and what can be continued, picks the rows
 for the next start, gets this visit's and the next one's rows ready while nobody is pressing anything (see rows.py),
 and installs two small files if they are missing or out of date:
 
 - the player file that lets TMDb Helper send playback to Red Light
 - the key map: holding OK opens Red Light's source list, and Esc works like Back on Home
 """
+import xbmc
+
+if xbmc.Monitor().waitForAbort(15):
+    raise SystemExit
+
 import sqlite3
 from itertools import chain
 
-import xbmc
 import xbmcaddon
 import xbmcvfs
 
@@ -50,6 +55,17 @@ def install(source, folder):
     return True
 
 
+def bring_progress_up_to_date():
+    """Asks Red Light what there is to continue, at a moment when nobody is pressing anything if there is one soon."""
+    monitor = xbmc.Monitor()
+    for _ in range(20):
+        if xbmc.getGlobalIdleTime() >= 5:
+            break
+        if monitor.waitForAbort(3):
+            return
+    progress.refresh()
+
+
 def prepare(now, later):
     """Everything that the tabs are likely to show, the open ones first."""
     wanted = variety.lists(now)
@@ -80,8 +96,7 @@ def main():
 
     if not xbmc.getCondVisibility("System.HasAddon(plugin.video.redlight)"):
         log("Red Light is not installed, so films and episodes can't play", xbmc.LOGWARNING)
-    for name, task in (("favourites", lambda: favourites.publish(favourites.load())), ("progress", progress.publish),
-                       ("rows", roll)):
+    for name, task in (("favourites", lambda: favourites.publish(favourites.load())), ("rows", roll)):
         try:
             task()
         except sqlite3.Error as error:
@@ -96,6 +111,10 @@ def main():
         if changed and source.startswith("keymaps/"):
             xbmc.executebuiltin("Action(reloadkeymaps)")
     if xbmc.getSkinDir() == "skin.hazza":
+        try:
+            bring_progress_up_to_date()
+        except sqlite3.Error as error:
+            log("progress: %s" % error)
         prepare(now, later)
 
 

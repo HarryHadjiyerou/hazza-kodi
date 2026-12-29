@@ -28,13 +28,15 @@ If Kodi says **Could not connect to repository**, close Kodi fully, open it agai
 - **OK** on a title opens its page. **Play** starts the best source within your size limit.
 - **Hold OK** on a film or episode to choose the source yourself.
 - **Back** in a row returns to the tabs at the top.
+- **Search** starts empty each time and shows results as you type.
+- To take something off Continue Watching, open it from that row and choose **Remove from Continue Watching**. Your place in it is kept, and it comes back if you watch it again.
 - Keep scrolling right and a row loads more titles, up to 200.
 
 ## Good to know
 
 - Red Light's own windows, such as its source list, keep their own look.
 - Rows are saved on the device, so they open at once. They are chosen when Kodi starts, and one that has never been shown takes a moment the first time. For a few minutes after Kodi starts, Hazza gets the other rows ready whenever nothing is being pressed, then stops.
-- Favourites and Continue Watching come from Red Light on that device, so each device has its own.
+- Favourites and Continue Watching come from Red Light on that device, so each device has its own. Hazza keeps a copy of Continue Watching and brings it up to date a few seconds after a video stops. The first time, it shows Trending until that copy is made.
 - Clicks while you move around are Kodi's own. To silence them, go to Settings › System › Audio and set **Play GUI sounds** to **Never**.
 - Hazza hosts no films or TV. Titles and artwork come from TMDb, through the TMDb Helper add-on.
 

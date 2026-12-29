@@ -5,7 +5,9 @@ RunScript(script.hazza.helper,play[,<list id>])      plays the film or episode s
 RunScript(script.hazza.helper,sources)               opens Red Light's source list, which has no size limit
 RunScript(script.hazza.helper,hold)                  long press on OK: the same, for whatever is focused
 RunScript(script.hazza.helper,favourite)             adds the open title to Red Light's favourites, or removes it
-RunScript(script.hazza.helper,progress)              checks again whether there is anything to continue
+RunScript(script.hazza.helper,remove)                takes the open title off Continue Watching
+RunScript(script.hazza.helper,progress)              brings Continue Watching up to date after a video
+RunScript(script.hazza.helper,type)                  opens Kodi's keyboard for the Search tab
 RunScript(script.hazza.helper,reroll)                puts new rows on Home now
 
 Without a list id the film or episode is the one the open title page is about.
@@ -87,6 +89,7 @@ def play(found, autoplay):
     link = urlencode({"mode": "playback.media", **found, "autoplay": "true" if autoplay else "false"})
     xbmc.log("[Hazza] Red Light: " + link, xbmc.LOGINFO)
     xbmc.executebuiltin("Dialog.Close(movieinformation,true)", True)
+    progress.make_way()
     xbmc.executebuiltin("RunPlugin(plugin://%s/?%s)" % (RED_LIGHT, link))
 
 
@@ -131,6 +134,19 @@ def favourite():
         xbmc.executebuiltin("RunPlugin(plugin://%s/?%s)" % (RED_LIGHT, link))
 
 
+def remove():
+    """The title page's Remove from Continue Watching button."""
+    info = reader()
+    found = playable(info)
+    if not found:
+        return
+    title = info("TVShowTitle") or info("Title") or info("Label")
+    if xbmcgui.Dialog().yesno(title, "Remove from Continue Watching? It comes back if you watch it again.",
+                              nolabel="Keep", yeslabel="Remove"):
+        xbmc.executebuiltin("Dialog.Close(movieinformation,true)", True)
+        progress.remove("movie" if found["media_type"] == "movie" else "tvshow", found["tmdb_id"])
+
+
 def hold():
     found = None
     if xbmc.getSkinDir() == "skin.hazza":
@@ -154,11 +170,14 @@ def main(action="", list_id=""):
         hold()
     elif action == "favourite":
         favourite()
-    elif action == "progress":
+    elif action in ("progress", "remove"):
         try:
-            progress.publish()
+            remove() if action == "remove" else progress.after_playing()
         except sqlite3.Error as error:
             xbmc.log("[Hazza] progress: %s" % error, xbmc.LOGWARNING)
+    elif action == "type":
+        import search
+        search.type_it()
     elif action == "reroll":
         variety.roll(now=True)
         xbmc.executebuiltin("SetProperty(Hazza.Row.home,1,home)")

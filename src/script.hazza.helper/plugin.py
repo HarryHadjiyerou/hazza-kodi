@@ -1,6 +1,8 @@
 """The skin's rows.
 
 plugin://script.hazza.helper/row/?<TMDb Helper's own parameters>[&length=<how many pages>]   see rows.py
+plugin://script.hazza.helper/?info=progress&list=<continue|films|nextup>                      see progress.py
+plugin://script.hazza.helper/?info=search&kind=<movie|tvshow>&query=<text>                    see search.py
 plugin://script.hazza.helper/?info=favourites&kind=<movie|tvshow>                             see favourites.py
 plugin://script.hazza.helper/?info=based_on_faves[&length=<how many lots of 20>]              see faves.py
 """
@@ -22,9 +24,12 @@ import rows
 def items(path, query):
     length = re.search(r"&length=(\d+)", query)
     length = int(length.group(1)) if length else 1
-    query = re.sub(r"&length=\d*", "", query)
+    query = re.sub(r"&(length|again)=\d*", "", query)
     if path.endswith("/row/"):
         return rows.pages(re.sub(r"&page=(?=&|$)", "", query), length)
+    if "info=progress" in query:
+        kept = rows.read_progress().get("lists", {}).get(re.search(r"&list=(\w*)", query).group(1), [])
+        return [{**item, "continuing": True} for item in kept]
     import sqlite3  # these are slow to load, and most rows do without
 
     import favourites
@@ -42,7 +47,11 @@ def items(path, query):
 
 def main():
     handle, query = int(sys.argv[1]), sys.argv[2].lstrip("?")
-    if query:
+    searched = re.match(r"info=search&kind=(\w+)&query=(.*)", query)
+    if searched:
+        import search
+        xbmcplugin.addDirectoryItems(handle, [rows.list_item(item) for item in search.results(*searched.groups())])
+    elif query:
         xbmcplugin.addDirectoryItems(handle, [rows.list_item(item) for item in items(sys.argv[0], query)])
     else:
         for title, info in (("Favourite films", "favourites&kind=movie"), ("Favourite TV", "favourites&kind=tvshow"),
@@ -50,6 +59,8 @@ def main():
             xbmcplugin.addDirectoryItem(handle, "plugin://script.hazza.helper/?info=" + info, xbmcgui.ListItem(title), True)
     xbmcplugin.setContent(handle, "videos")
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+    if searched:
+        search.done(*searched.groups())
 
 
 main()

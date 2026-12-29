@@ -75,7 +75,7 @@
 				<font>hazza_body</font>
 				<textcolor>text_primary</textcolor>
 				<label>$INFO[ListItem.Plot]</label>
-				<autoscroll delay="6000" time="3000" repeat="8000">!System.Platform.Android</autoscroll>
+				<autoscroll delay="5000" time="2500" repeat="5000">true</autoscroll>
 			</control>
 
 			<!-- Not seen: what is still missing from a title that was only just fetched -->
@@ -129,6 +129,12 @@
 					<param name="label" value="Select source" />
 					<param name="when" value="System.AddonIsEnabled(plugin.video.redlight) + !String.IsEmpty(ListItem.UniqueID(tmdb)) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)]" />
 					<onclick>RunScript(script.hazza.helper,sources)</onclick>
+				</include>
+				<include content="HazzaTitleButton">
+					<param name="id" value="466" />
+					<param name="label" value="Remove from Continue Watching" />
+					<param name="when" value="!String.IsEmpty(ListItem.Property(HazzaContinuing))" />
+					<onclick>RunScript(script.hazza.helper,remove)</onclick>
 				</include>
 				<include content="HazzaTitleButton">
 					<param name="id" value="463" />
