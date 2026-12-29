@@ -21,6 +21,7 @@ import faves
 import favourites
 import progress
 import rows
+import search
 import variety
 
 RESOURCES = xbmcaddon.Addon().getAddonInfo("path") + "/resources/"
@@ -68,6 +69,7 @@ def bring_progress_up_to_date():
 
 def prepare(now, later):
     """Everything that the tabs are likely to show, the open ones first."""
+    search.learn(chain(favourites.cards().values(), rows.every_card()))
     wanted = variety.lists(now)
     try:
         owned = favourites.load()
@@ -85,7 +87,10 @@ def prepare(now, later):
     basic = rows.tidy()[:20]
     for query, names in chain(variety.lists(later).items() if later else (), ((query, ("poster",)) for query in basic)):
         wanted.setdefault(query, names)
-    log("%d rows made ready" % rows.warm(wanted, xbmc.Monitor()))
+    ready = rows.warm(wanted, xbmc.Monitor())
+    log("%d rows made ready" % ready)
+    if ready and not xbmc.Player().isPlayingVideo() and not xbmc.Monitor().abortRequested():
+        search.learn(chain(favourites.cards().values(), rows.every_card()))
 
 
 def main():

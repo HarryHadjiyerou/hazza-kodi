@@ -190,10 +190,10 @@
 		<value condition="[[Integer.IsGreater(Window(home).Property(Hazza.Row.years),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.years),3) + !String.IsEmpty(Window(home).Property(Hazza.Year))] | Integer.IsGreater(Container(5502).NumItems,0)] + !String.IsEmpty(Window(home).Property(Hazza.Year))">plugin://script.hazza.helper/row/?info=discover&amp;tmdb_type=tv&amp;first_air_date_year=$INFO[Window(home).Property(Hazza.Year)]&amp;vote_count.gte=5&amp;sort_by=popularity.desc&amp;length=$INFO[Window(home).Property(Hazza.More.5502)]</value>
 	</variable>
 	<variable name="HazzaPath_5601">
-		<value condition="Integer.IsGreater(Window(home).Property(Hazza.Row.search),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),2) + !String.IsEmpty(Window(home).Property(Hazza.Query))">plugin://script.hazza.helper/?info=search&amp;kind=movie&amp;query=$INFO[Window(home).Property(Hazza.Query)]</value>
+		<value condition="Integer.IsGreater(Window(home).Property(Hazza.Row.search),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),2) + !String.IsEmpty(Window(home).Property(Hazza.Query))">plugin://script.hazza.helper/?info=search&amp;kind=movie&amp;query=$INFO[Window(home).Property(Hazza.Query)]&amp;full=$INFO[Window(home).Property(Hazza.Full)]</value>
 	</variable>
 	<variable name="HazzaPath_5602">
-		<value condition="Integer.IsGreater(Window(home).Property(Hazza.Row.search),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),3) + !String.IsEmpty(Window(home).Property(Hazza.Query)) + String.IsEqual(Window(home).Property(Hazza.Found.movie),Window(home).Property(Hazza.Query))">plugin://script.hazza.helper/?info=search&amp;kind=tvshow&amp;query=$INFO[Window(home).Property(Hazza.Query)]</value>
+		<value condition="Integer.IsGreater(Window(home).Property(Hazza.Row.search),0) + Integer.IsLessOrEqual(Window(home).Property(Hazza.Row.search),3) + !String.IsEmpty(Window(home).Property(Hazza.Query))">plugin://script.hazza.helper/?info=search&amp;kind=tvshow&amp;query=$INFO[Window(home).Property(Hazza.Query)]&amp;full=$INFO[Window(home).Property(Hazza.Full)]</value>
 	</variable>
 	<variable name="HazzaHeroFanart">
 		<value condition="String.IsEqual(Window(home).Property(Hazza.Tab),home) + Integer.IsEqual(Window(home).Property(Hazza.Row.home),1) + Integer.IsEqual(Container(5101).NumItems,0)">$INFO[Container(5102).ListItem.Art(fanart)]</value>
@@ -1770,7 +1770,7 @@
 					<param name="arrow" value="1236" />
 					<param name="past" value="false" />
 					<param name="left" value="5650" />
-					<param name="heading" value="!String.IsEmpty(Window(home).Property(Hazza.Found.movie))" />
+					<param name="heading" value="!String.IsEmpty(Window(home).Property(Hazza.Found.movie)) + Integer.IsGreater(Container(5601).NumItems,0)" />
 					<param name="row" value="1" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.search)" />
 					<param name="rowname" value="Hazza.Row.search" />
@@ -1795,7 +1795,7 @@
 					<param name="arrow" value="1236" />
 					<param name="past" value="false" />
 					<param name="left" value="5650" />
-					<param name="heading" value="!String.IsEmpty(Window(home).Property(Hazza.Found.tvshow))" />
+					<param name="heading" value="!String.IsEmpty(Window(home).Property(Hazza.Found.tvshow)) + Integer.IsGreater(Container(5602).NumItems,0)" />
 					<param name="row" value="2" />
 					<param name="prop" value="Window(home).Property(Hazza.Row.search)" />
 					<param name="rowname" value="Hazza.Row.search" />

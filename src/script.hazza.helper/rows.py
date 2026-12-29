@@ -219,6 +219,12 @@ def tidy():
     return [query for _, query in sorted(basic, reverse=True)]
 
 
+def every_card():
+    """The cards of all kept rows."""
+    for name in os.listdir(KEPT) if os.path.exists(KEPT) else ():
+        yield from read_json(KEPT + name).get("items", [])
+
+
 def warm(queries, monitor):
     """Gets rows and their first pictures ready, one at a time, while nobody is pressing anything. It ends when all is
     ready, when a video starts, or after waiting for ten minutes altogether; the next start carries on from there.

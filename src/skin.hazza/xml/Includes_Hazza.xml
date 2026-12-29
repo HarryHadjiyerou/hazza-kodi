@@ -695,8 +695,8 @@
 		</include>
 	</include>
 	<!-- Search: a QWERTY keyboard of its own, so that results can come in beside it while you type. The letters are kept one by one
-	     in Hazza.Key.1 to 24, which is what makes deleting possible without a script. A moment after the last letter, the
-	     alarm hands the text to the rows (Hazza.Query): one second from three letters on, two seconds for two. -->
+	     in Hazza.Key.1 to 24, which is what makes deleting possible without a script. The text goes to the
+	     rows (Hazza.Query) at once, or if they are still busy with the letter before (Hazza.Looking), a second later. -->
 	<variable name="HazzaTyped">
 		<value>$INFO[Window(home).Property(Hazza.Key.1)]$INFO[Window(home).Property(Hazza.Key.2)]$INFO[Window(home).Property(Hazza.Key.3)]$INFO[Window(home).Property(Hazza.Key.4)]$INFO[Window(home).Property(Hazza.Key.5)]$INFO[Window(home).Property(Hazza.Key.6)]$INFO[Window(home).Property(Hazza.Key.7)]$INFO[Window(home).Property(Hazza.Key.8)]$INFO[Window(home).Property(Hazza.Key.9)]$INFO[Window(home).Property(Hazza.Key.10)]$INFO[Window(home).Property(Hazza.Key.11)]$INFO[Window(home).Property(Hazza.Key.12)]$INFO[Window(home).Property(Hazza.Key.13)]$INFO[Window(home).Property(Hazza.Key.14)]$INFO[Window(home).Property(Hazza.Key.15)]$INFO[Window(home).Property(Hazza.Key.16)]$INFO[Window(home).Property(Hazza.Key.17)]$INFO[Window(home).Property(Hazza.Key.18)]$INFO[Window(home).Property(Hazza.Key.19)]$INFO[Window(home).Property(Hazza.Key.20)]$INFO[Window(home).Property(Hazza.Key.21)]$INFO[Window(home).Property(Hazza.Key.22)]$INFO[Window(home).Property(Hazza.Key.23)]$INFO[Window(home).Property(Hazza.Key.24)]</value>
 	</variable>
@@ -727,6 +727,8 @@
 		<onclick>ClearProperty(Hazza.Key.24,home)</onclick>
 		<onclick>ClearProperty(Hazza.Typed,home)</onclick>
 		<onclick>ClearProperty(Hazza.Query,home)</onclick>
+		<onclick>ClearProperty(Hazza.Full,home)</onclick>
+		<onclick>ClearProperty(Hazza.Looking,home)</onclick>
 		<onclick>ClearProperty(Hazza.Found.movie,home)</onclick>
 		<onclick>ClearProperty(Hazza.Found.tvshow,home)</onclick>
 		<onclick>CancelAlarm(HazzaSearch,true)</onclick>
@@ -759,8 +761,9 @@
 			<onclick condition="!String.IsEmpty(Window(home).Property(Hazza.Key.23)) + String.IsEmpty(Window(home).Property(Hazza.Key.24))">SetProperty(Hazza.Key.24,$PARAM[letter],home)</onclick>
 			<onclick>SetProperty(Hazza.Typed,"$VAR[HazzaTyped]",home)</onclick>
 			<onclick>CancelAlarm(HazzaSearch,true)</onclick>
-			<onclick condition="!String.IsEmpty(Window(home).Property(Hazza.Key.1)) + String.IsEmpty(Window(home).Property(Hazza.Key.2))">AlarmClock(HazzaSearch,SetProperty(Hazza.Query,$INFO[Window(home).Property(Hazza.Typed)],home),00:02,silent)</onclick>
-			<onclick condition="!String.IsEmpty(Window(home).Property(Hazza.Key.2))">AlarmClock(HazzaSearch,SetProperty(Hazza.Query,$INFO[Window(home).Property(Hazza.Typed)],home),00:01,silent)</onclick>
+			<onclick condition="String.IsEmpty(Window(home).Property(Hazza.Looking)) + !String.IsEmpty(Window(home).Property(Hazza.Key.1))">SetProperty(Hazza.Query,$INFO[Window(home).Property(Hazza.Typed)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(home).Property(Hazza.Looking)) + !String.IsEmpty(Window(home).Property(Hazza.Key.1))">SetProperty(Hazza.Looking,1,home)</onclick>
+			<onclick condition="!String.IsEmpty(Window(home).Property(Hazza.Key.1))">AlarmClock(HazzaSearch,SetProperty(Hazza.Query,$INFO[Window(home).Property(Hazza.Typed)],home),00:01,silent)</onclick>
 		</definition>
 	</include>
 	<include name="HazzaSearchDelete">
@@ -790,8 +793,9 @@
 			<onclick condition="!String.IsEmpty(Window(home).Property(Hazza.Key.24))">ClearProperty(Hazza.Key.24,home)</onclick>
 			<onclick>SetProperty(Hazza.Typed,"$VAR[HazzaTyped]",home)</onclick>
 			<onclick>CancelAlarm(HazzaSearch,true)</onclick>
-			<onclick condition="!String.IsEmpty(Window(home).Property(Hazza.Key.3)) + String.IsEmpty(Window(home).Property(Hazza.Key.4))">AlarmClock(HazzaSearch,SetProperty(Hazza.Query,$INFO[Window(home).Property(Hazza.Typed)],home),00:02,silent)</onclick>
-			<onclick condition="!String.IsEmpty(Window(home).Property(Hazza.Key.4))">AlarmClock(HazzaSearch,SetProperty(Hazza.Query,$INFO[Window(home).Property(Hazza.Typed)],home),00:01,silent)</onclick>
+			<onclick condition="String.IsEmpty(Window(home).Property(Hazza.Looking)) + !String.IsEmpty(Window(home).Property(Hazza.Key.3))">SetProperty(Hazza.Query,$INFO[Window(home).Property(Hazza.Typed)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(home).Property(Hazza.Looking)) + !String.IsEmpty(Window(home).Property(Hazza.Key.3))">SetProperty(Hazza.Looking,1,home)</onclick>
+			<onclick condition="!String.IsEmpty(Window(home).Property(Hazza.Key.3))">AlarmClock(HazzaSearch,SetProperty(Hazza.Query,$INFO[Window(home).Property(Hazza.Typed)],home),00:01,silent)</onclick>
 			<onclick condition="String.IsEmpty(Window(home).Property(Hazza.Key.3))">ClearProperty(Hazza.Query,home)</onclick>
 			<onclick condition="String.IsEmpty(Window(home).Property(Hazza.Key.3))">ClearProperty(Hazza.Found.movie,home)</onclick>
 			<onclick condition="String.IsEmpty(Window(home).Property(Hazza.Key.3))">ClearProperty(Hazza.Found.tvshow,home)</onclick>
@@ -1126,8 +1130,8 @@
 	</include>
 	<variable name="HazzaSearchHint">
 		<value condition="String.IsEmpty(Window(home).Property(Hazza.Query))">Results show here as you type</value>
-		<value condition="String.IsEmpty(Window(home).Property(Hazza.Found.movie))">Searching…</value>
-		<value condition="String.IsEqual(Window(home).Property(Hazza.Found.tvshow),Window(home).Property(Hazza.Query)) + !Container(5601).IsUpdating + !Container(5602).IsUpdating + Integer.IsEqual(Container(5601).NumItems,0) + Integer.IsEqual(Container(5602).NumItems,0)">Nothing found for “$INFO[Window(home).Property(Hazza.Query)]”</value>
+		<value condition="!String.IsEqual(Window(home).Property(Hazza.Full),Window(home).Property(Hazza.Query)) + Integer.IsEqual(Container(5601).NumItems,0)">Searching…</value>
+		<value condition="String.IsEqual(Window(home).Property(Hazza.Full),Window(home).Property(Hazza.Query)) + !Container(5601).IsUpdating + !Container(5602).IsUpdating + Integer.IsEqual(Container(5601).NumItems,0) + Integer.IsEqual(Container(5602).NumItems,0)">Nothing found for “$INFO[Window(home).Property(Hazza.Query)]”</value>
 	</variable>
 	<variable name="HazzaEpisodeOf">
 		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle,,   •   ]</value>

@@ -119,8 +119,8 @@ ROWS = {
         (f"TV from {YEAR}", disc("tv", f"first_air_date_year={YEAR}&vote_count.gte=5")),
     ],
     "search": [
-        ("Movies", HELPER + f"info=search&kind=movie&query={FIND}"),
-        ("TV", HELPER + f"info=search&kind=tvshow&query={FIND}"),
+        ("Movies", HELPER + f"info=search&kind=movie&query={FIND}&full=$INFO[{prop('Full')}]"),
+        ("TV", HELPER + f"info=search&kind=tvshow&query={FIND}&full=$INFO[{prop('Full')}]"),
     ],
 }
 PITCH = {"large": 372, "poster": 410}       # row height including its title and the gap below
@@ -215,10 +215,9 @@ def build_tab(number, tab, rows, variables, heroes, moving, logos):
         if tab in COUNTED and r <= 2:  # the hazza_rescue timer asks again when one of these stays empty
             paths = [(when, path + f"&again=$INFO[{prop(f'Again.{cid}')}]") for when, path in paths]
         if tab == "search":
-            # The TV row waits for the films row, which finds both (search.py). Results stay up until the next ones are in.
+            # Results stay up until the next ones are in. Both rows load again when the rest was looked up (search.py).
             kind = "movie" if r == 1 else "tvshow"
-            load = near + ("" if r == 1 else f" + String.IsEqual({prop('Found.movie')},{prop('Query')})")
-            paths = [(load, paths[0][1])]
+            paths = [(near, paths[0][1])]
             # (Kodi doesn't load rows that are hidden, so only the cards wait for the results.)
             near, show = f"!String.IsEmpty({prop('Query')})", f"!String.IsEmpty({prop(f'Found.{kind}')})"
         variables.append(variable(f"HazzaPath_{cid}", *paths))
@@ -228,7 +227,7 @@ def build_tab(number, tab, rows, variables, heroes, moving, logos):
             # something that is the same for every title.
             "sort": "programcount",
             # The search rows sit to the right of the keyboard, one above the other
-            **(dict(width=1244, arrow=1236, past="false", left=5650, heading=show) if tab == "search" else
+            **(dict(width=1244, arrow=1236, past="false", left=5650, heading=show + f" + Integer.IsGreater(Container({cid}).NumItems,0)") if tab == "search" else
                dict(width=1864, arrow=1856, past=f"Integer.IsGreater({row_prop},{r})", left="noop", heading="true")),
             "row": r, "prop": row_prop, "rowname": f"Hazza.Row.{tab}",
             "nav": 5650 if tab == "search" else 9000 + number, "up": cid - 1 if r > 1 else ABOVE.get(tab, 9000 + number), "down": cid + 1 if r < count else cid,

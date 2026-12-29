@@ -28,7 +28,7 @@ If Kodi says **Could not connect to repository**, close Kodi fully, open it agai
 - **OK** on a title opens its page. **Play** starts the best source within your size limit.
 - **Hold OK** on a film or episode to choose the source yourself.
 - **Back** in a row returns to the tabs at the top.
-- **Search** starts empty each time and shows results as you type.
+- **Search** starts empty each time and shows results as you type: first the titles that are already on the device, then the rest a few seconds later.
 - To take something off Continue Watching, open it from that row and choose **Remove from Continue Watching**. Your place in it is kept, and it comes back if you watch it again.
 - Keep scrolling right and a row loads more titles, up to 200.
 

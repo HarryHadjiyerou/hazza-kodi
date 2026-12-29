@@ -47,7 +47,7 @@ def items(path, query):
 
 def main():
     handle, query = int(sys.argv[1]), sys.argv[2].lstrip("?")
-    searched = re.match(r"info=search&kind=(\w+)&query=(.*)", query)
+    searched = re.match(r"info=search&kind=(\w+)&query=(.*?)(?:&full=.*)?$", query)
     if searched:
         import search
         xbmcplugin.addDirectoryItems(handle, [rows.list_item(item) for item in search.results(*searched.groups())])
@@ -60,7 +60,7 @@ def main():
     xbmcplugin.setContent(handle, "videos")
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
     if searched:
-        search.done(*searched.groups())
+        search.carry_on(*searched.groups())
 
 
 main()
